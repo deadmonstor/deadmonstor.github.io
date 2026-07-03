@@ -2,6 +2,7 @@ window.BLOG_POSTS = window.BLOG_POSTS || {};
 
 (function() {
     const posts = [
+        "assets/js/posts/s&box2.js",
         "assets/js/posts/s&box.js",
         "assets/js/posts/roslyn.js",
         "assets/js/posts/acorn2d.js",

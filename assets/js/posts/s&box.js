@@ -142,9 +142,12 @@ When the ratelimit is dropped your message is dropped, there is an optional conv
 Honestly I am having so much fun looking at this engine, I have currently got 5 PRs open and I am looking at more things to improve. 
 The networking has a lot of improvements that could be made and I am looking to make some of them soon! So maybe another blog post.
 
+EDIT: These PR's have been merged into the engine and even got a shoutout in the blog!
+[https://sbox.game/news/update-26-07-01#networking-improvements](https://sbox.game/news/update-26-07-01#networking-improvements)
+
 <br>
 
-# Links:
+## Links
 
 s&box: [https://sbox.facepunch.com/](https://sbox.facepunch.com/)
 Code: [https://github.com/Facepunch/sbox-public/](https://github.com/Facepunch/sbox-public/)
