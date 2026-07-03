@@ -393,10 +393,11 @@
       title: post.title,
       description: post.description,
       image: post.headerImage,
-      url: `blog.html?post=${key}`
+      url: `blog.html?${key}`,
+      key: key
     })).sort((a, b) => {
-      const dateA = Date.parse(window.BLOG_POSTS[a.url.split('=')[1]].date) || 0;
-      const dateB = Date.parse(window.BLOG_POSTS[b.url.split('=')[1]].date) || 0;
+      const dateA = Date.parse(window.BLOG_POSTS[a.key].date) || 0;
+      const dateB = Date.parse(window.BLOG_POSTS[b.key].date) || 0;
       return dateB - dateA;
     });
   }
@@ -488,7 +489,7 @@
       summary: "Developed a custom 2D multiplayer engine using C++",
       date: "2024",
       links: [
-        { url: "blog.html?post=acorn2d", text: "Read More" }
+        { url: "blog.html?acorn2d", text: "Read More" }
       ]
     },
     {
@@ -499,7 +500,7 @@
       summary: "Developed a multiple backend system for creating a game with C# backend and Unity frontend.",
       date: "2023",
       links: [
-        { url: "blog.html?post=mmo", text: "Read More" }
+        { url: "blog.html?mmo", text: "Read More" }
       ]
     },
     {
@@ -519,7 +520,7 @@
       summary: "Developed a custom networking solution for Unity using C# with a <a href=\"https://bennilsson.github.io/\" target=\"_blank\">friend</a>",
       date: "2022",
       links: [
-        { url: "blog.html?post=roslyn", text: "Read More" }
+        { url: "blog.html?roslyn", text: "Read More" }
       ]
     },
     {
@@ -530,7 +531,7 @@
       summary: "Developed an online multiplayer tower defence game within Unity using C#.",
       date: "2023",
       links: [
-        { url: "blog.html?post=towerdefence", text: "Read More" }
+        { url: "blog.html?towerdefence", text: "Read More" }
       ]
     },
     {
@@ -541,7 +542,7 @@
       summary: "Created custom content for Garry's Mod using Lua.",
       date: "2015",
       links: [
-        { url: "blog.html?post=gmod", text: "Read More" }
+        { url: "blog.html?gmod", text: "Read More" }
       ]
     }
   ];
@@ -632,8 +633,8 @@
       title: "BSc Computer Games Development",
       description: "Developed diverse projects: MMO backend, mobile/console games (C++/C#, Unreal/Unity), networked AI, OpenGL, and engine development.",
       links: [
-        { url: "blog.html?post=mmo", text: "MMO Backend" },
-        { url: "blog.html?post=towerdefence", text: "Tower Defence" }
+        { url: "blog.html?mmo", text: "MMO Backend" },
+        { url: "blog.html?towerdefence", text: "Tower Defence" }
       ]
     },
     {
@@ -643,7 +644,7 @@
       title: "Personal projects",
       description: "Started game development creating custom Garry's Mod content (Lua). Gained foundational coding/optimisation skills. Content reached thousands, solidifying career path.",
       links: [
-        { url: "blog.html?post=gmod", text: "Garry's Mod Content" }
+        { url: "blog.html?gmod", text: "Garry's Mod Content" }
       ]
     }
   ];
@@ -755,13 +756,13 @@
       }
     });
     if (window.BLOG_POSTS) {
-      var isBlogPage = window.location.pathname.endsWith('blog.html');
+      var isBlogPage = window.location.pathname.endsWith('blog.html') || window.location.pathname.endsWith('blog');
       var params = new URLSearchParams(window.location.search);
-      var currentPostId = params.get('post');
+      var currentPostId = params.get('post') || window.location.search.substring(1).split('&')[0].split('=')[0] || window.location.hash.substring(1);
       var posts = getDynamicBlogPosts();
       if (isBlogPage && currentPostId) {
         posts = posts.filter(function (post) {
-          return post.url !== ('blog.html?post=' + currentPostId);
+          return post.key !== currentPostId;
         });
       }
       renderBlogPosts(posts);

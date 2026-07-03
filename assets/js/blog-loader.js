@@ -144,12 +144,25 @@ function addEditFunctionality(contentElement) {
 
 document.addEventListener('DOMContentLoaded', function() {
     const urlParams = new URLSearchParams(window.location.search);
-    const postId = urlParams.get('post');
+    let postId = urlParams.get('post');
+
+    if (!postId) {
+        const firstKey = window.location.search.substring(1).split('&')[0].split('=')[0];
+        if (firstKey && window.BLOG_POSTS && window.BLOG_POSTS[firstKey]) {
+            postId = firstKey;
+        } 
+        else if (window.location.hash) {
+            postId = window.location.hash.substring(1);
+        }
+    }
 
     if (postId) {
         loadBlogPost(postId);
     } else {
-        document.getElementById('blog-title').textContent = 'No Post Specified';
+        const blogTitleElement = document.getElementById('blog-title');
+        const blogContentElement = document.getElementById('blog-content');
+        if (blogTitleElement) blogTitleElement.textContent = 'No Post Specified';
+        if (blogContentElement) blogContentElement.innerHTML = '<div style="text-align:center;padding:2em;"><h2>No post selected.</h2><p><a href=\'index.html#blog\'>Return to the blog list</a>.</p></div>';
     }
 });
 })();
