@@ -157,7 +157,7 @@ function renderPage(post, posts, baseTemplate) {
   const description = escapeHtml(post.description);
   const article = configureYoutubeEmbeds(markdownToHtml(post.content))
     .replace(/<img(?![^>]*\bloading=)/g, '<img loading="lazy" decoding="async"');
-  const header = `\t<div id="header" style="background-image: url('${post.headerImage}'); position: relative; margin-top: 90px;">\n\t\t<div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(20,20,20,0.85); z-index: 1;"></div>\n\t\t<div class="overlay-blog" style="position: relative; z-index: 2;">\n\t\t\t<div class="container"><div class="row"><div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">\n\t\t\t\t<div class="post-heading text-center"><h1 class="f-white" id="blog-title">${escapeHtml(post.title)}</h1><span class="meta" id="blog-meta">Posted on ${escapeHtml(post.date)}</span></div>\n\t\t\t</div></div></div>\n\t\t</div>\n\t</div>`;
+  const header = `<div id="header" style="background-image: url('${post.headerImage}'); position: relative;">`;
   const sidebar = `<nav class="blog-sidebar" aria-label="Article contents"><h2>On this page</h2><ul class="toc-list"><li><a href="#article">${escapeHtml(post.title)}</a></li></ul></nav>`;
   const otherPosts = relatedPosts(posts, post);
   let page = baseTemplate
@@ -165,7 +165,7 @@ function renderPage(post, posts, baseTemplate) {
     .replace(/<link rel="canonical" href="[^"]*">/, `<link rel="canonical" href="${canonical}">`)
     .replace(/<meta name="description"\s+content="[^"]*">/, `<meta name="description" content="${description}">`)
     .replace('</head>', `\t<link rel="preconnect" href="https://fonts.googleapis.com">\n\t<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n\t<meta name="author" content="Joshua Mobley">\n\t<meta property="og:title" content="${title}">\n\t<meta property="og:description" content="${description}">\n\t<meta property="og:type" content="article">\n\t<meta property="og:url" content="${canonical}">\n\t<meta property="og:image" content="${image}">\n\t<meta name="twitter:card" content="summary_large_image">\n\t<meta name="twitter:title" content="${title}">\n\t<meta name="twitter:description" content="${description}">\n\t<meta name="twitter:image" content="${image}">\n\t<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Article', headline: post.title, description: post.description, author: { '@type': 'Person', name: 'Joshua Mobley', url: siteUrl + '/' }, datePublished: post.date, image: [image], mainEntityOfPage: canonical })}</script>\n</head>`)
-    .replace("<div id=\"header\" style=\"background-image: url(''); position: relative; margin-top: 90px;\">", `<div id="header" style="background-image: url('${post.headerImage}'); position: relative; margin-top: 90px;">`)
+    .replace("<div id=\"header\" style=\"background-image: url(''); position: relative;\">", header)
     .replace('<h1 class="f-white" id="blog-title">Loading...</h1>', `<h1 class="f-white" id="blog-title">${escapeHtml(post.title)}</h1>`)
     .replace('<span class="meta" id="blog-meta">Loading...</span>', `<span class="meta" id="blog-meta">Posted on ${escapeHtml(post.date)}</span>`)
     .replace(/<nav class="blog-sidebar">[\s\S]*?<\/nav>/, sidebar)
@@ -188,7 +188,7 @@ for (const post of posts) {
   fs.writeFileSync(path.join(outputDir, `${post.slug}.html`), renderPage(post, posts, template));
 }
 
-const urls = [siteUrl + '/', ...posts.map(post => `${siteUrl}/blog/${post.slug}.html`)];
+const urls = [siteUrl + '/', siteUrl + '/blog.html', ...posts.map(post => `${siteUrl}/blog/${post.slug}.html`)];
 fs.writeFileSync(path.join(root, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(url => `  <url><loc>${url}</loc></url>`).join('\n')}\n</urlset>\n`);
 fs.writeFileSync(path.join(root, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${siteUrl}/sitemap.xml\n`);
 console.log(`Generated ${posts.length} blog pages, sitemap.xml, and robots.txt.`);

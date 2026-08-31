@@ -144,6 +144,8 @@
 			color: #e0e0e0;
 			overflow-x: auto;
 			border-radius: 5px;
+			max-width: 100%;
+			box-sizing: border-box;
 		}
 
 		.post-content pre code {
@@ -203,6 +205,12 @@
 			border: none;
 			border-radius: 5px;
 			box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+		}
+
+		.post-content {
+			min-width: 0;
+			max-width: 100%;
+			overflow-wrap: anywhere;
 		}
 
 		.related-posts {
@@ -305,10 +313,21 @@
 
 		#header .overlay-blog {
 			background: rgba(40, 40, 40, 0.28);
-			padding-bottom: 1.5rem;
+			padding-bottom: 0;
 			min-height: 320px;
 			display: flex;
 			align-items: flex-end;
+		}
+
+		.blog-page #navigation {
+			position: sticky;
+			top: 0;
+			border-bottom: 0;
+		}
+
+		.blog-page #header {
+			margin-top: 0 !important;
+			margin-bottom: 0 !important;
 		}
 
 		#header .post-heading {
@@ -353,6 +372,36 @@
 			}
 		}
 
+		@media (max-width: 991px) {
+			#post .row,
+			#post .col-md-3,
+			#post .col-md-9,
+			.post-container,
+			.post-content {
+				width: 100%;
+				max-width: 100%;
+				min-width: 0;
+				box-sizing: border-box;
+			}
+
+			#post .col-md-3,
+			#post .col-md-9 {
+				float: none;
+				flex: 0 0 100%;
+			}
+
+			.video-wrapper,
+			.video-wrapper iframe {
+				width: 100%;
+				max-width: 100%;
+			}
+
+			.video-wrapper iframe {
+				height: auto;
+				aspect-ratio: 16 / 9;
+			}
+		}
+
 		#markdown-editor-textarea {
 			width: 100%;
 			font-family: monospace;
@@ -381,7 +430,7 @@
 	<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Designing a Scalable MMO: My Final Year Project","description":"Building a multiplayer online game for my final year project.","author":{"@type":"Person","name":"Joshua Mobley","url":"https://deadmonstor.github.io/"},"datePublished":"May 2025","image":["https://deadmonstor.github.io/assets/img/optimized/portfolio/portfolio-9.jpg"],"mainEntityOfPage":"https://deadmonstor.github.io/blog/designing-a-scalable-mmo-my-final-year-project.html"}</script>
 </head>
 
-<body>
+<body class="blog-page">
 	<div id="preloader">
 		<div id="status">
 			<div class="loader-revolve center">
@@ -389,9 +438,9 @@
 			</div>
 		</div>
 	</div>
-	<div id="navigation"></div>
+	<header id="navigation"></header>
 	<main id="main-content">
-	<div id="header" style="background-image: url('../assets/img/optimized/portfolio/portfolio-9.jpg'); position: relative; margin-top: 90px;">
+	<div id="header" style="background-image: url('../assets/img/optimized/portfolio/portfolio-9.jpg'); position: relative;">
 		<div
 			style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(20,20,20,0.85); z-index: 1;">
 		</div>
@@ -479,7 +528,7 @@
 		<div class="container text-center">
 			<div class="row">
 				<div class="col-md-12 text-center">
-					<h2>Other Blog Posts</h2>
+					<h2 id="blog-list-title">Other Blog Posts</h2>
 				</div>
 			</div>
 			<br>
@@ -493,13 +542,13 @@
 		<div class="container">
 			<div class="col-md-8 col-md-offset-2 text-center">
 				<ul class="social-icons-footer">
-					<li><a target="_blank" href="https://www.linkedin.com/in/joshua-mobley/" aria-label="LinkedIn"
+					<li><a target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/joshua-mobley/" aria-label="LinkedIn"
 							title="LinkedIn"><i class="fa fa-linkedin"></i></a></li>
-					<li><a target="_blank" href="https://twitter.com/deadmonstors" aria-label="Twitter"
+					<li><a target="_blank" rel="noopener noreferrer" href="https://twitter.com/deadmonstors" aria-label="Twitter"
 							title="Twitter"><i class="fa fa-twitter"></i></a></li>
-					<li><a target="_blank" href="https://github.com/deadmonstor" aria-label="GitHub" title="GitHub"><i
+					<li><a target="_blank" rel="noopener noreferrer" href="https://github.com/deadmonstor" aria-label="GitHub" title="GitHub"><i
 								class="fa fa-github"></i><span class="sr-only">GitHub</span></a></li>
-					<li><a target="_blank" href="https://steamcommunity.com/id/deadmonstor" aria-label="Steam"
+					<li><a target="_blank" rel="noopener noreferrer" href="https://steamcommunity.com/id/deadmonstor" aria-label="Steam"
 							title="Steam"><i class="fa fa-steam"></i></a></li>
 				</ul><br>
 

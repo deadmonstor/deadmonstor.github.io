@@ -1,6 +1,7 @@
 {
   "private": true,
   "scripts": {
-    "build:blog": "node scripts/generate-blog.js"
+    "build:blog": "node scripts/generate-blog.js",
+    "check:links": "node scripts/check-links.js"
   }
 }

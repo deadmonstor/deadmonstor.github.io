@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://deadmonstor.github.io/</loc></url>
+  <url><loc>https://deadmonstor.github.io/blog.html</loc></url>
   <url><loc>https://deadmonstor.github.io/blog/investigating-the-missing-sync-vars-in-s-and-box-s-deltasnapshot-system.html</loc></url>
   <url><loc>https://deadmonstor.github.io/blog/object-leaking-via-initial-snapshots-in-s-and-box.html</loc></url>
   <url><loc>https://deadmonstor.github.io/blog/optimizing-networked-state-sync-a-look-at-s-and-box-s-deltasnapshot-system.html</loc></url>

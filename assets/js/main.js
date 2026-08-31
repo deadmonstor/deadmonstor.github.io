@@ -23,10 +23,13 @@
       target: '.navbar-collapse',
       offset: 195
     });
-    $('#text-rotator').rotatetext({
-      fadeSpeed: 500,
-      pauseSpeed: 2000
-    });
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!prefersReducedMotion) {
+      $('#text-rotator').rotatetext({
+        fadeSpeed: 500,
+        pauseSpeed: 2000
+      });
+    }
     var arrowBounce = function () {
       var arrow = $(".arrow");
       if (arrow.hasClass("lift")) {
@@ -36,11 +39,11 @@
       }
     };
 
-    setInterval(arrowBounce, 800);
-    $('a.smoth-scroll').on('click', function (e) {
+    if (!prefersReducedMotion) setInterval(arrowBounce, 800);
+    $('a.smooth-scroll[href^="#"]').on('click', function (e) {
       var anchor = $(this);
       $('html, body').stop().animate({
-        scrollTop: $(anchor.attr('href')).offset().top - 50
+        scrollTop: $(anchor.attr('href')).offset().top - ($('#navigation').outerHeight() || 80)
       }, 1000);
       e.preventDefault();
     });
@@ -54,6 +57,8 @@
   ];
 
   function startBackgroundRotation() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
     let current = 0;
     let next = 1;
     let $bg1 = $('.bg-1');
@@ -453,16 +458,16 @@
       classes: "professional cplusplus unreal ",
       image: "assets/img/optimized/code.jpg",
       alt: "Unannounced AAA Project",
-      summary: "Worked on an unannounced AAA project focused on networking and performance using C++ and Unreal Engine.",
+      summary: "Networking and performance engineering on an unannounced AAA Unreal project in C++; details are confidential.",
       date: "2026 - Present",
       links: []
     },
     {
-      title: "Powerwash Simulator 2",
+      title: "PowerWash Simulator 2",
       classes: "professional csharp unity",
       image: "assets/img/optimized/portfolio/powerwash.png",
       alt: "Powerwash Simulator 2",
-      summary: "Worked on releasing Powerwash Simulator 2",
+      summary: "Contributed to the release of PowerWash Simulator 2 using C# and Unity.",
       date: "2025 - 2025",
       links: [
         { url: "https://store.steampowered.com/app/2968420/PowerWash_Simulator_2/", text: "Powerwash Simulator 2 Website" }
@@ -473,7 +478,7 @@
       classes: "professional cplusplus unreal ",
       image: "assets/img/optimized/portfolio/seaofthieves.jpg",
       alt: "Sea of Thieves",
-      summary: "Worked as a Software Engineer on the networking and performance aspects of Sea of Thieves using C++ and Unreal Engine.",
+      summary: "Networking and performance engineering for Sea of Thieves in C++ and Unreal Engine.",
       date: "2024 - 2025",
       links: [
         { url: "https://www.seaofthieves.com/", text: "Sea of Thieves Website" }
@@ -484,7 +489,7 @@
       classes: "professional csharp custom-engine ",
       image: "assets/img/optimized/fable.jpg",
       alt: "Fable",
-      summary: "Worked on creating and maintaining internal toolsets for Playground Games on the Fable project using C# and WPF.",
+      summary: "Built and maintained C# and WPF tools for content creators working on Fable.",
       date: "2022",
       links: [
         { url: "https://www.xbox.com/en-GB/games/fable", text: "Fable Website" },
@@ -495,7 +500,7 @@
       classes: "professional csharp custom-engine ",
       image: "assets/img/optimized/forza.jpg",
       alt: "Forza Horizon",
-      summary: "Worked on various aspects of Forza Horizon using C# and custom engine tools.",
+      summary: "Contributed to game and engine tooling for Forza Horizon using C#.",
       date: "2022",
       links: [
         { url: "https://forza.net/", text: "Forza Horizon Website" },
@@ -506,7 +511,7 @@
       classes: "personalprojects cplusplus lua custom-engine ",
       image: "assets/img/optimized/portfolio/portfolio-12.png",
       alt: "Acorn2D Custom Engine",
-      summary: "Developed a custom 2D multiplayer engine using C++",
+      summary: "Built a custom 2D multiplayer engine and supporting tools in C++.",
       date: "2024",
       links: [
         { url: "blog/building-acorn2d-tools-from-a-custom-multiplayer-engine.html", text: "Read Acorn2D article" }
@@ -517,7 +522,7 @@
       classes: "universityprojects csharp custom-engine unity ",
       image: "assets/img/optimized/portfolio/portfolio-9.jpg",
       alt: "MMO Services/Sharded Backend",
-      summary: "Developed a multiple backend system for creating a game with C# backend and Unity frontend.",
+      summary: "Designed a sharded C# multiplayer backend with a Unity client for an MMO project.",
       date: "2023",
       links: [
         { url: "blog/designing-a-scalable-mmo-my-final-year-project.html", text: "Read MMO backend article" }
@@ -528,7 +533,7 @@
       classes: "universityprojects cplusplus custom-engine ",
       image: "assets/img/optimized/portfolio/portfolio-7.jpg",
       alt: "Into the Crypt",
-      summary: "Worked on various aspects of the game engine and game development using C++ and OpenGL.",
+      summary: "Built engine and gameplay systems using C++ and OpenGL.",
       date: "2023",
       links: []
     },
@@ -537,7 +542,7 @@
       classes: "personalprojects unity csharp ",
       image: "assets/img/optimized/portfolio/portfolio-14.png",
       alt: "Pinecone Networking",
-      summary: "Developed a custom networking solution for Unity using C# with a <a href=\"https://bennilsson.github.io/\" target=\"_blank\">friend</a>",
+      summary: "Built a custom Unity networking solution in C# with a collaborator.",
       date: "2022",
       links: [
         { url: "blog/using-roslyn-source-generators-to-create-a-networking-library.html", text: "Read Roslyn article" }
@@ -548,18 +553,18 @@
       classes: "universityprojects unity csharp ",
       image: "assets/img/optimized/portfolio/portfolio-0.jpg",
       alt: "Online Multiplayer Tower Defence",
-      summary: "Developed an online multiplayer tower defence game within Unity using C#.",
+      summary: "Built an online co-op tower defence game in Unity and C#.",
       date: "2023",
       links: [
         { url: "blog/online-co-op-tower-defence-multiplayer-and-optimization.html", text: "Read tower defence article" }
       ]
     },
     {
-      title: "Garry's mod Content Creation",
+      title: "Garry's Mod Content Creation",
       classes: "personalprojects otherengine lua ",
       image: "assets/img/gmod.jpg",
       alt: "Garry's mod Content Creation",
-      summary: "Created custom content for Garry's Mod using Lua.",
+      summary: "Created Lua content for Garry's Mod that reached thousands of players.",
       date: "2015",
       links: [
         { url: "blog/how-garrys-mod-kickstarted-my-game-dev-journey.html", text: "Read Garry's Mod article" }
@@ -572,6 +577,10 @@
     if (!container) return;
     let html = '<div id="port-image" class="container"><div class="row">';
     projects.forEach((proj, i) => {
+      const linkMarkup = proj.links.map(link => {
+        const externalAttrs = /^https?:\/\//i.test(link.url) ? ' target="_blank" rel="noopener noreferrer"' : '';
+        return `<a href="${link.url}"${externalAttrs} aria-label="${proj.title}: ${link.text}">${link.text}</a>`;
+      }).join('');
       html += `
           <div class="${proj.classes} grid mix col-md-4 col-sm-6 col-xs-12">
             <h3 class="title">${proj.title}</h3>
@@ -581,7 +590,7 @@
                 <div class="project-summary">${proj.summary}</div>
                 <div class="project-date">Date: ${proj.date}</div>
                 <div class="project-links">
-                  ${proj.links.map(link => `<a href="${link.url}" aria-label="${proj.title}: ${link.text}">${link.text}</a>`).join('')}
+                  ${linkMarkup}
                 </div>
               </figcaption>
             </figure>
@@ -597,20 +606,42 @@
 
     const filterButtons = document.querySelectorAll('.filter');
     const projectItems = document.querySelectorAll('#port-image .mix');
+    const filterStatus = document.getElementById('project-filter-status');
+    const activeFilters = {
+      type: 'all',
+      technology: 'all'
+    };
+
+    function updateProjectFilters() {
+      let visibleCount = 0;
+      projectItems.forEach(item => {
+        const matchesType = activeFilters.type === 'all' || item.matches(activeFilters.type);
+        const matchesTechnology = activeFilters.technology === 'all' || item.matches(activeFilters.technology);
+        const visible = matchesType && matchesTechnology;
+        item.style.display = visible ? 'block' : 'none';
+        if (visible) visibleCount += 1;
+      });
+      if (filterStatus) {
+        filterStatus.textContent = `${visibleCount} project${visibleCount === 1 ? '' : 's'} shown`;
+      }
+    }
+
     filterButtons.forEach(button => {
       button.addEventListener('click', function () {
         const filter = button.dataset.filter || 'all';
+        const group = button.dataset.filterGroup || 'type';
+        activeFilters[group] = filter;
         filterButtons.forEach(item => {
-          const active = item === button;
-          item.classList.toggle('active', active);
-          item.setAttribute('aria-pressed', active ? 'true' : 'false');
+          if (item.dataset.filterGroup === group) {
+            const active = item === button;
+            item.classList.toggle('active', active);
+            item.setAttribute('aria-pressed', active ? 'true' : 'false');
+          }
         });
-        projectItems.forEach(item => {
-          item.style.display = filter === 'all' || item.matches(filter) ? 'block' : 'none';
-        });
+        updateProjectFilters();
       });
     });
-    document.querySelector('.filter.active')?.click();
+    updateProjectFilters();
   });
 
   const experienceList = [
@@ -619,10 +650,10 @@
       company: "Flix Interactive",
       companyUrl: "https://www.flixinteractive.com/",
       title: "Software Engineer Level 1",
-      description: "Software Engineer L1. Focused on networking and performance for major game updates within strict performance budgets.",
+      description: "Building and optimising networked gameplay systems for major game updates while working within strict CPU, memory, and bandwidth budgets.",
       links: [
         { url: "https://www.seaofthieves.com/", text: "Sea of Thieves" },
-        { url: "https://store.steampowered.com/app/2968420/PowerWash_Simulator_2/", text: "Powerwash Simulator 2" },
+        { url: "https://store.steampowered.com/app/2968420/PowerWash_Simulator_2/", text: "PowerWash Simulator 2" },
         { url: "https://www.flixinteractive.com/", text: "Flix Interactive" }
       ]
     },
@@ -631,7 +662,7 @@
       company: "Idle Fields",
       companyUrl: "https://store.steampowered.com/app/1807570/Idle_Fields/",
       title: "Developer",
-      description: "Co-developing 'Idle Fields' using C# and Unity.",
+      description: "Co-developing Idle Fields, a Unity game built in C#.",
       links: [
         { url: "https://store.steampowered.com/app/1807570/Idle_Fields/", text: "Idle Fields on Steam!" }
       ]
@@ -641,7 +672,7 @@
       company: "Flix Interactive",
       companyUrl: "https://www.flixinteractive.com/",
       title: "Junior Engineer",
-      description: "Junior Engineer on Sea of Thieves (C++, Unreal Engine). Contributed to major updates, focusing on networking, performance, and engine modifications.",
+      description: "Contributed to major Sea of Thieves updates in C++ and Unreal Engine, with a focus on networking, performance, and engine modifications.",
       links: [
         { url: "https://www.seaofthieves.com/", text: "Sea of Thieves" }
       ]
@@ -651,7 +682,7 @@
       company: "Playground Games",
       companyUrl: "https://www.playground-games.com/",
       title: "Associate Engineer (Placement)",
-      description: "University Placement on the Fable project. Developed and maintained internal tools that were used cross-project (C#, WPF), collaborating with content creators to improve workflows and fix bugs.",
+      description: "Built and maintained cross-project C# and WPF tools for Fable, collaborating with content creators to improve workflows and fix bugs.",
       links: [
         { url: "https://www.playground-games.com/", text: "Playground Games" },
         { url: "https://www.xbox.com/en-GB/games/fable", text: "Fable" }
@@ -673,7 +704,7 @@
       company: "Garry's Mod",
       companyUrl: "https://gmod.facepunch.com/",
       title: "Personal projects",
-      description: "Started game development creating custom Garry's Mod content (Lua). Gained foundational coding/optimisation skills. Content reached thousands, solidifying career path.",
+      description: "Created custom Garry's Mod content in Lua that reached thousands of players and formed the foundation of my game development career.",
       links: [
         { url: "blog/how-garrys-mod-kickstarted-my-game-dev-journey.html", text: "Garry's Mod Content" }
       ]
@@ -706,10 +737,10 @@
             <div class="vtimeline-block">
               <span class="vtimeline-date">${exp.date}</span>
               <div data-date="${exp.date}" class="vtimeline-content">
-                <h3>${exp.companyUrl ? `<a target=\"_blank\" href=\"${exp.companyUrl}\">${exp.company}</a>` : exp.company}</h3>
+            <h3>${exp.companyUrl ? `<a target=\"_blank\" rel=\"noopener noreferrer\" href=\"${exp.companyUrl}\">${exp.company}</a>` : exp.company}</h3>
                 ${exp.title ? `<h4 class="vtimeline-title">${exp.title}</h4>` : ''}
                 <p>${exp.description}</p>
-                ${exp.links && exp.links.length ? `<div class='exp-blog-links'>Related Links: ${exp.links.map(link => `<a href="${link.url}" ${link.url.startsWith("https://") ? "target=_blank" : ""} class="exp-blog-button">${link.text}</a>`).join(' ')}</div>` : ''}
+                ${exp.links && exp.links.length ? `<div class='exp-blog-links'>Related Links: ${exp.links.map(link => `<a href="${link.url}" ${link.url.startsWith("https://") ? "target=\"_blank\" rel=\"noopener noreferrer\"" : ""} class="exp-blog-button">${link.text}</a>`).join(' ')}</div>` : ''}
               </div>
             </div>
           </div>
@@ -727,17 +758,19 @@
     const page = window.location.pathname.split('/').pop() || 'index.html';
     const isIndex = page === 'index.html' || page === '';
     const siteRoot = window.location.pathname.includes('/blog/') ? '../' : '';
+    const blogHref = isIndex ? '#blog' : `${siteRoot}blog.html`;
     const navLinks = [
       { name: 'Home', href: isIndex ? '#home' : `${siteRoot}index.html#home`, id: 'home' },
       { name: 'About', href: isIndex ? '#about' : `${siteRoot}index.html#about`, id: 'about' },
       { name: 'Experiences', href: isIndex ? '#experience' : `${siteRoot}index.html#experience`, id: 'experience' },
       { name: 'Portfolio', href: isIndex ? '#portfolio' : `${siteRoot}index.html#portfolio`, id: 'portfolio' },
-      { name: 'Blog', href: isIndex ? '#blog' : `${siteRoot}index.html#blog`, id: 'blog' },
+      { name: 'Blog', href: blogHref, id: 'blog' },
       { name: 'Contact', href: isIndex ? '#contact' : `${siteRoot}index.html#contact`, id: 'contact' },
     ];
     let active = window.location.hash.replace('#', '') || (isIndex ? 'home' : 'blog');
     if (!isIndex) active = 'blog';
     return `
+        <nav class="primary-navigation" aria-label="Primary">
         <div class="container">
           <div class="row">
             <div class="col-sm-3">
@@ -749,16 +782,16 @@
               <div class="navigation-menu">
                 <div class="navbar">
                   <div class="navbar-header">
-                    <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+                    <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse" aria-controls="site-navigation" aria-expanded="false">
                       <span class="sr-only">Toggle navigation</span>
                       <span class="icon-bar"></span>
                       <span class="icon-bar"></span>
                       <span class="icon-bar"></span>
                     </button>
                   </div>
-                  <div class="navbar-collapse collapse">
+                  <div id="site-navigation" class="navbar-collapse collapse">
                     <ul class="nav navbar-nav navbar-right">
-                      ${navLinks.map(link => `<li><a class="smoth-scroll${active === link.id ? ' active' : ''}" href="${link.href}">${link.name}</a></li>`).join('')}
+                      ${navLinks.map(link => `<li><a class="smooth-scroll${active === link.id ? ' active' : ''}" href="${link.href}">${link.name}</a></li>`).join('')}
                     </ul>
                   </div>
                 </div>
@@ -766,18 +799,19 @@
             </div>
           </div>
         </div>
+        </nav>
       `;
   }
 
   document.addEventListener('DOMContentLoaded', function () {
     var nav = document.getElementById('navigation');
     if (nav) nav.innerHTML = getNavbarHtml();
-    $(document).on('click', 'a.smoth-scroll', function (e) {
+    $(document).on('click', 'a.smooth-scroll[href^="#"]', function (e) {
       var anchor = $(this);
       var href = anchor.attr('href');
       if (href && href.startsWith('#') && $(href).length) {
         $('html, body').stop().animate({
-          scrollTop: $(href).offset().top - 50
+          scrollTop: $(href).offset().top - ($('#navigation').outerHeight() || 80)
         }, 1000);
         e.preventDefault();
       }
@@ -803,7 +837,7 @@
     if (window.location.hash && $(window.location.hash).length) {
       setTimeout(function () {
         $('html, body').stop().animate({
-          scrollTop: $(window.location.hash).offset().top - 50
+          scrollTop: $(window.location.hash).offset().top - ($('#navigation').outerHeight() || 80)
         }, 800);
       }, 200);
     }

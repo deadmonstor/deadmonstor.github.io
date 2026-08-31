@@ -82,7 +82,7 @@
 			</div>
 		</div>
 	</div>
-	<div id="navigation"></div>
+	<header id="navigation"></header>
 	<main id="main-content">
 	<div id="home">
 		<div class="home-bg-container">
@@ -99,14 +99,19 @@
 							</div>
 
 							<div>
-								<h1>Hi, I'm Joshua Mobley</h1>
-								<h2 id="text-rotator">
-									<div>Networking Programmer</div>
-									<div>C++ Programmer</div>
-									<div>C# Programmer</div>
-									<div>Tools Engineer</div>
-								</h2>
+							<h1>Hi, I'm Joshua Mobley</h1>
+							<h2 id="text-rotator" aria-label="Game Networking and Performance Engineer" aria-live="polite">
+								<div>Game Networking &amp; Performance Engineer</div>
+								<div>C++ Programmer</div>
+								<div>C# Programmer</div>
+								<div>Tools Engineer</div>
+							</h2>
+							<p class="hero-intro">I build networked gameplay, engine, and tools systems for games.</p>
+							<div class="hero-actions">
+								<a href="#portfolio" class="btn btn-light smooth-scroll">View selected work</a>
+								<a href="assets/CV.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-dark">Download CV</a>
 							</div>
+						</div>
 						</div>
 					</div>
 				</div>
@@ -118,13 +123,13 @@
 			<div class="row">
 
 				<div class="description col-md-6 col-sm-6 col-xs-12 text-center center">
-					<h2>Hello, I'm Josh Mobley</h2>
+					<h2>About me</h2>
 					<h3>Game Developer based in the UK</h3>
 					<p>Currently an Engineer @ Flix Interactive.<br>
-						I specialise in networked systems and performance optimisation.</p>
+						I specialise in networked systems, performance optimisation, and game development tooling.</p>
 					<p>
 						<a target="_blank" rel="noopener noreferrer" href="assets/CV.pdf"
-							class="btn btn-dark with-arrow smooth-scroll"
+							class="btn btn-dark with-arrow"
 							aria-label="Open resume (CV) PDF in a new tab">Download Resume
 							(CV)
 							<i class="fa fa-download"></i>
@@ -154,18 +159,18 @@
 	<section id="skills">
 		<div class="container">
 			<div class="row">
-				<div class="mySkills text-center">
-					<h2>My Skills</h2>
-				</div>
+			<div class="mySkills text-center">
+				<h2>Core skills</h2>
 			</div>
+		</div>
 
 			<div class="row text-center">
-				<div class="col-sm-4 curSkills">C#</div>
-				<div class="col-sm-4 curSkills">C++</div>
-				<div class="col-sm-4 curSkills">Lua</div>
-				<div class="col-sm-4 curSkills">Unreal</div>
-				<div class="col-sm-4 curSkills">Unity</div>
-				<div class="col-sm-4 curSkills">WPF</div>
+				<div class="col-sm-4 curSkills"><strong>C++ / C#</strong><span>Game and tools programming</span></div>
+				<div class="col-sm-4 curSkills"><strong>Networking</strong><span>Replication and multiplayer systems</span></div>
+				<div class="col-sm-4 curSkills"><strong>Performance</strong><span>Profiling and optimisation</span></div>
+				<div class="col-sm-4 curSkills"><strong>Unreal Engine</strong><span>Engine and gameplay systems</span></div>
+				<div class="col-sm-4 curSkills"><strong>Unity</strong><span>Gameplay and networked projects</span></div>
+				<div class="col-sm-4 curSkills"><strong>Tools / WPF</strong><span>Workflow and editor tooling</span></div>
 			</div>
 
 		</div>
@@ -174,7 +179,7 @@
 		<div class="container">
 			<div class="row">
 				<div class="col-md-12 text-center">
-					<h2>My experience</h2>
+					<h2>Experience</h2>
 				</div>
 
 				<div id="experience-list"></div>
@@ -191,18 +196,24 @@
 
 					<div class="col-md-12 col-sm-12">
 						<div class="filter-btn col-md-12 text-center">
-							<button class="filter active" data-filter="all">All</button>
-							<button class="filter" data-filter=".professional">Professional Games</button>
-							<button class="filter" data-filter=".universityprojects">University Projects</button>
-							<button class="filter lst-cld" data-filter=".personalprojects">Personal Projects</button>
-							<br><br>
-						<h3 class="col-md-12">Specification</h3>
-							<button class="filter" data-filter=".unity">Unity</button>
-							<button class="filter" data-filter=".unreal">Unreal</button>
-							<button class="filter" data-filter=".custom-engine">Custom</button>
-							<button class="filter" data-filter=".csharp">C#</button>
-							<button class="filter" data-filter=".cplusplus">C++</button>
-							<button class="filter lst-cld" data-filter=".lua">Lua</button>
+							<div class="filter-group" role="group" aria-label="Filter by project type">
+								<span class="filter-label">Project type</span>
+								<button class="filter filter-type active" data-filter-group="type" data-filter="all" aria-pressed="true">All</button>
+								<button class="filter filter-type" data-filter-group="type" data-filter=".professional" aria-pressed="false">Professional Games</button>
+								<button class="filter filter-type" data-filter-group="type" data-filter=".universityprojects" aria-pressed="false">University Projects</button>
+								<button class="filter filter-type" data-filter-group="type" data-filter=".personalprojects" aria-pressed="false">Personal Projects</button>
+							</div>
+							<div class="filter-group" role="group" aria-label="Filter by technology">
+								<span class="filter-label">Technology</span>
+								<button class="filter filter-technology active" data-filter-group="technology" data-filter="all" aria-pressed="true">All</button>
+								<button class="filter filter-technology" data-filter-group="technology" data-filter=".unity" aria-pressed="false">Unity</button>
+								<button class="filter filter-technology" data-filter-group="technology" data-filter=".unreal" aria-pressed="false">Unreal</button>
+								<button class="filter filter-technology" data-filter-group="technology" data-filter=".custom-engine" aria-pressed="false">Custom</button>
+								<button class="filter filter-technology" data-filter-group="technology" data-filter=".csharp" aria-pressed="false">C#</button>
+								<button class="filter filter-technology" data-filter-group="technology" data-filter=".cplusplus" aria-pressed="false">C++</button>
+								<button class="filter filter-technology" data-filter-group="technology" data-filter=".lua" aria-pressed="false">Lua</button>
+							</div>
+							<div id="project-filter-status" class="sr-only" aria-live="polite"></div>
 						</div>
 
 						<div id="project-list" class="container"></div>
@@ -216,9 +227,9 @@
 		<div class="container">
 			<div class="row text-center">
 				<div class="col-md-9 col-sm-6 col-xs-12">
-					<h2 style="color: white; text-shadow: 2px 2px black;">Future work</h2>
+					<h2 style="color: white; text-shadow: 2px 2px black;">Let's work together</h2>
 					<p style="color: white; text-shadow: 1.5px 1.5px black;padding-bottom:10px;">
-						If you like my work, feel free to contact me using the form below or via my social media links.
+						Interested in networked gameplay, engine systems, or performance-focused game development? Get in touch.
 					</p>
 				</div>
 
@@ -234,19 +245,21 @@
 		<div class="container text-center">
 			<div class="row">
 				<div class="col-md-12 text-center">
-					<h2>Blog Posts</h2>
+					<h2>Writing</h2>
 				</div>
 			</div>
 			<br>
 			<div id="blog-list"></div>
+			<p><a href="blog.html" class="btn btn-dark blog-removeunderline">View all posts</a></p>
 		</div>
 	</section>
 	<section id="contact">
 		<div class="container text-center">
 			<div class="row">
 				<div class="col-md-12 text-center">
-					<h2>Contact Me</h2>
-					<h3>Email: joshuamobley14@gmail.com</h3>
+					<h2>Get in touch</h2>
+					<p class="contact-copy">If you would like to discuss a role or project, email me directly.</p>
+					<p class="contact-actions"><a class="btn btn-light" href="mailto:joshuamobley14@gmail.com">Email Joshua Mobley</a></p>
 				</div>
 			</div>
 		</div>
@@ -257,13 +270,13 @@
 			<div class="col-md-12 text-center">
 				<h3>Get in Touch</h3>
 				<ul class="social-icons-footer">
-					<li><a target="_blank" href="https://www.linkedin.com/in/joshua-mobley/" aria-label="LinkedIn"><i
-								class="fa fa-linkedin"></i></a></li>
-					<li><a target="_blank" href="https://twitter.com/deadmonstors" aria-label="Twitter"><i
-								class="fa fa-twitter"></i></a></li>
-					<li><a target="_blank" href="https://github.com/deadmonstor" aria-label="GitHub"><i
-								class="fa fa-github"></i><span class="sr-only">GitHub</span></a></li>
-					<li><a target="_blank" href="https://steamcommunity.com/id/deadmonstor" aria-label="Steam"><i
+					<li><a target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/joshua-mobley/" aria-label="LinkedIn"><i
+							class="fa fa-linkedin"></i></a></li>
+					<li><a target="_blank" rel="noopener noreferrer" href="https://twitter.com/deadmonstors" aria-label="Twitter"><i
+							class="fa fa-twitter"></i></a></li>
+					<li><a target="_blank" rel="noopener noreferrer" href="https://github.com/deadmonstor" aria-label="GitHub"><i
+							class="fa fa-github"></i><span class="sr-only">GitHub</span></a></li>
+					<li><a target="_blank" rel="noopener noreferrer" href="https://steamcommunity.com/id/deadmonstor" aria-label="Steam"><i
 								class="fa fa-steam"></i></a></li>
 				</ul>
 				<p>©

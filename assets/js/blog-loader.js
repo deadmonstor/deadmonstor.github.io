@@ -180,9 +180,18 @@ document.addEventListener('DOMContentLoaded', function() {
         loadBlogPost(postId);
     } else {
         const blogTitleElement = document.getElementById('blog-title');
+        const blogMetaElement = document.getElementById('blog-meta');
         const blogContentElement = document.getElementById('blog-content');
-        if (blogTitleElement) blogTitleElement.textContent = 'No Post Specified';
-        if (blogContentElement) blogContentElement.innerHTML = '<div style="text-align:center;padding:2em;"><h2>No post selected.</h2><p><a href=\'index.html#blog\'>Return to the blog list</a>.</p></div>';
+        const headerElement = document.getElementById('header');
+        const postSection = document.getElementById('post');
+        const blogListTitle = document.getElementById('blog-list-title');
+        if (blogTitleElement) blogTitleElement.textContent = 'Technical Blog';
+        if (blogMetaElement) blogMetaElement.textContent = 'Game networking, performance, C++, and engine development.';
+        if (headerElement) headerElement.style.backgroundImage = "url('assets/img/optimized/code.jpg')";
+        if (postSection) postSection.hidden = true;
+        if (blogListTitle) blogListTitle.textContent = 'All blog posts';
+        if (blogContentElement) blogContentElement.replaceChildren();
+        document.title = 'Technical Blog | Joshua Mobley';
     }
 });
 })();

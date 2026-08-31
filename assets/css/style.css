@@ -577,6 +577,21 @@ body {
 	letter-spacing: 2px;
 }
 
+.hero-intro {
+	max-width: 42rem;
+	margin: 10px auto 22px;
+	color: #f0f0f0;
+	font-size: 18px;
+	line-height: 1.5;
+}
+
+.hero-actions {
+	display: flex;
+	justify-content: center;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
 .arrow {
 	color: #ffffff;
 	font-size: 3em;
@@ -614,6 +629,16 @@ body {
 #about {
 	padding: 110px 0 95px;
 	background: #1e1e1e;
+}
+
+#about,
+#skills,
+#experience,
+#portfolio,
+#testimonial,
+#blog,
+#contact {
+	scroll-margin-top: 90px;
 }
 
 #about h2 {
@@ -720,6 +745,22 @@ body {
 	color: #dbdbdb;
 }
 
+.curSkills strong,
+.curSkills span {
+	display: block;
+}
+
+.curSkills strong {
+	color: #dbdbdb;
+}
+
+.curSkills span {
+	margin-top: 6px;
+	color: #aaaaaa;
+	font-size: 14px;
+	line-height: 1.4;
+}
+
 .mySkills {
 	padding-bottom: 20px;
 }
@@ -806,6 +847,20 @@ body {
 	margin-top: 10px;
 	margin-bottom: 35px;
 
+}
+
+.filter-group {
+	margin-bottom: 14px;
+}
+
+.filter-label {
+	display: block;
+	margin-bottom: 7px;
+	color: #aaaaaa;
+	font-size: 0.85em;
+	font-weight: 600;
+	letter-spacing: 1px;
+	text-transform: uppercase;
 }
 
 
@@ -910,6 +965,26 @@ body {
 	opacity: 1;
 	transform: translateY(0);
 	pointer-events: auto;
+}
+
+.port-desc:focus-within figcaption {
+	opacity: 1;
+	transform: translateY(0);
+	pointer-events: auto;
+}
+
+@media (hover: none), (max-width: 767px) {
+	.port-desc figcaption {
+		position: static;
+		opacity: 1;
+		transform: none;
+		pointer-events: auto;
+		border-radius: 0 0 10px 10px;
+	}
+
+	.port-desc:hover {
+		transform: none;
+	}
 }
 
 
@@ -1287,12 +1362,22 @@ services-item p {
 }
 
 #contact {
-	padding: 55px 0 55px;
+	padding: 90px 0 100px;
 	background: #2a2a2a;
 }
 
 #contact h2 {
-	margin-bottom: 45px;
+	margin-bottom: 30px;
+
+}
+
+#contact .contact-copy {
+	margin-bottom: 22px;
+
+}
+
+#contact .contact-actions {
+	margin-bottom: 0;
 
 }
 
@@ -1414,7 +1499,7 @@ fieldset {
 	background-size: cover;
 	-o-background-size: cover;
 	background-position: center center;
-	margin-bottom: 50px;
+	margin-bottom: 0;
 }
 
 #header .site-heading,
@@ -2391,6 +2476,17 @@ code {
 #footer {
 	content-visibility: auto;
 	contain-intrinsic-size: 600px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		scroll-behavior: auto !important;
+		transition-duration: 0.01ms !important;
+	}
 }
 
 .port-desc img,

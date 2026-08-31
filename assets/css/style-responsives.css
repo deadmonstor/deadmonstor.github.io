@@ -83,7 +83,27 @@
 	}
 
 	.home-text h2 {
-		font-size: 1.6em;
+		font-size: clamp(1rem, 4.5vw, 1.6em);
+		line-height: 1.4;
+		letter-spacing: 1px;
+	}
+
+	.hero-intro {
+		font-size: 15px;
+		margin-top: 8px;
+		margin-bottom: 18px;
+	}
+
+	.hero-actions .btn {
+		margin-right: 0;
+	}
+
+	.curSkills {
+		padding-bottom: 32px;
+	}
+
+	.curSkills span {
+		font-size: 13px;
 	}
 
 	.arrow {
@@ -214,7 +234,7 @@
 	}
 
 	#contact {
-		padding: 70px 0 70px;
+		padding: 90px 0 100px;
 	}
 
 	.social-icons-footer li a {
