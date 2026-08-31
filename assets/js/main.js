@@ -387,13 +387,29 @@
     })(window.toggleMemeMode);
   })();
 
+  function getBlogPostUrl(key) {
+    const slugs = {
+      objectsnapshots: 'object-leaking-via-initial-snapshots-in-s-and-box',
+      's&box2': 'investigating-the-missing-sync-vars-in-s-and-box-s-deltasnapshot-system',
+      's&box': 'optimizing-networked-state-sync-a-look-at-s-and-box-s-deltasnapshot-system',
+      '01': 'object-pooling-in-multiplayer-performance-and-pitfalls',
+      mario: 'mario-a-platformer-remake-in-sdl',
+      towerdefence: 'online-co-op-tower-defence-multiplayer-and-optimization',
+      gmod: 'how-garrys-mod-kickstarted-my-game-dev-journey',
+      mmo: 'designing-a-scalable-mmo-my-final-year-project',
+      roslyn: 'using-roslyn-source-generators-to-create-a-networking-library',
+      acorn2d: 'building-acorn2d-tools-from-a-custom-multiplayer-engine'
+    };
+    return `blog/${slugs[key] || key}.html`;
+  }
+
   function getDynamicBlogPosts() {
     if (!window.BLOG_POSTS) return [];
     return Object.entries(window.BLOG_POSTS).map(([key, post]) => ({
       title: post.title,
       description: post.description,
       image: post.headerImage,
-      url: `blog.html?${key}`,
+      url: getBlogPostUrl(key),
       key: key
     })).sort((a, b) => {
       const dateA = Date.parse(window.BLOG_POSTS[a.key].date) || 0;
@@ -405,26 +421,53 @@
   function renderBlogPosts(posts) {
     const blogList = document.getElementById('blog-list');
     if (!blogList) return;
-    let html = '<div class="row">';
+    blogList.replaceChildren();
+
     posts.forEach((post, i) => {
-      if (i > 0 && i % 3 === 0) html += '</div><div class="row" style="margin-top: 30px;">';
-      html += `
-          <div class="col-md-4 col-sm-6">
-            <div class="blog-item">
-              <a href="${post.url}" class="blog-img">
-                <img src="${post.image}"${post.title.includes('Garry') ? ' style="height: 240px"' : ''}>
-              </a>
-              <div class="blog-desc">
-                <h4>${post.title}</h4>
-                <p>${post.description}</p>
-                <a href="${post.url}" class="btn btn-dark blog-removeunderline">View Blog</a>
-              </div>
-            </div>
-          </div>
-        `;
+      if (i % 3 === 0) {
+        var row = document.createElement('div');
+        row.className = 'row';
+        if (i > 0) row.style.marginTop = '30px';
+        blogList.appendChild(row);
+      }
+
+      var column = document.createElement('div');
+      column.className = 'col-md-4 col-sm-6';
+
+      var item = document.createElement('div');
+      item.className = 'blog-item';
+
+      var imageLink = document.createElement('a');
+      imageLink.href = post.url;
+      imageLink.className = 'blog-img';
+
+      var image = document.createElement('img');
+      image.src = post.image;
+      image.alt = post.title;
+      image.loading = 'lazy';
+      if (post.title.includes('Garry')) image.style.height = '240px';
+      imageLink.appendChild(image);
+
+      var description = document.createElement('div');
+      description.className = 'blog-desc';
+
+      var title = document.createElement('h4');
+      title.textContent = post.title;
+
+      var summary = document.createElement('p');
+      summary.textContent = post.description;
+
+      var readLink = document.createElement('a');
+      readLink.href = post.url;
+      readLink.className = 'btn btn-dark blog-removeunderline';
+      readLink.setAttribute('aria-label', `${post.title}: View Blog`);
+      readLink.textContent = 'View Blog';
+
+      description.append(title, summary, readLink);
+      item.append(imageLink, description);
+      column.appendChild(item);
+      blogList.lastElementChild.appendChild(column);
     });
-    html += '</div>';
-    blogList.innerHTML = html;
   }
 
   const projectList = [
@@ -489,7 +532,7 @@
       summary: "Developed a custom 2D multiplayer engine using C++",
       date: "2024",
       links: [
-        { url: "blog.html?acorn2d", text: "Read More" }
+        { url: "blog/building-acorn2d-tools-from-a-custom-multiplayer-engine.html", text: "Read More" }
       ]
     },
     {
@@ -500,7 +543,7 @@
       summary: "Developed a multiple backend system for creating a game with C# backend and Unity frontend.",
       date: "2023",
       links: [
-        { url: "blog.html?mmo", text: "Read More" }
+        { url: "blog/designing-a-scalable-mmo-my-final-year-project.html", text: "Read More" }
       ]
     },
     {
@@ -520,7 +563,7 @@
       summary: "Developed a custom networking solution for Unity using C# with a <a href=\"https://bennilsson.github.io/\" target=\"_blank\">friend</a>",
       date: "2022",
       links: [
-        { url: "blog.html?roslyn", text: "Read More" }
+        { url: "blog/using-roslyn-source-generators-to-create-a-networking-library.html", text: "Read More" }
       ]
     },
     {
@@ -531,7 +574,7 @@
       summary: "Developed an online multiplayer tower defence game within Unity using C#.",
       date: "2023",
       links: [
-        { url: "blog.html?towerdefence", text: "Read More" }
+        { url: "blog/online-co-op-tower-defence-multiplayer-and-optimization.html", text: "Read More" }
       ]
     },
     {
@@ -542,7 +585,7 @@
       summary: "Created custom content for Garry's Mod using Lua.",
       date: "2015",
       links: [
-        { url: "blog.html?gmod", text: "Read More" }
+        { url: "blog/how-garrys-mod-kickstarted-my-game-dev-journey.html", text: "Read More" }
       ]
     }
   ];
@@ -556,12 +599,12 @@
           <div class="${proj.classes} grid mix col-md-4 col-sm-6 col-xs-12">
             <h3 class="title">${proj.title}</h3>
             <figure class="port-desc">
-              <img src="${proj.image}" class="img-responsive" alt="${proj.alt}">
+              <img src="${proj.image}" class="img-responsive" alt="${proj.alt}" loading="lazy" decoding="async">
               <figcaption>
                 <div class="project-summary">${proj.summary}</div>
                 <div class="project-date">Date: ${proj.date}</div>
                 <div class="project-links">
-                  ${proj.links.map(link => `<a href="${link.url}"}>${link.text}</a>`).join('')}
+                  ${proj.links.map(link => `<a href="${link.url}" aria-label="${proj.title}: ${link.text}">${link.text}</a>`).join('')}
                 </div>
               </figcaption>
             </figure>
@@ -633,8 +676,8 @@
       title: "BSc Computer Games Development",
       description: "Developed diverse projects: MMO backend, mobile/console games (C++/C#, Unreal/Unity), networked AI, OpenGL, and engine development.",
       links: [
-        { url: "blog.html?mmo", text: "MMO Backend" },
-        { url: "blog.html?towerdefence", text: "Tower Defence" }
+        { url: "blog/designing-a-scalable-mmo-my-final-year-project.html", text: "MMO Backend" },
+        { url: "blog/online-co-op-tower-defence-multiplayer-and-optimization.html", text: "Tower Defence" }
       ]
     },
     {
@@ -644,7 +687,7 @@
       title: "Personal projects",
       description: "Started game development creating custom Garry's Mod content (Lua). Gained foundational coding/optimisation skills. Content reached thousands, solidifying career path.",
       links: [
-        { url: "blog.html?gmod", text: "Garry's Mod Content" }
+        { url: "blog/how-garrys-mod-kickstarted-my-game-dev-journey.html", text: "Garry's Mod Content" }
       ]
     }
   ];
@@ -695,13 +738,14 @@
   function getNavbarHtml() {
     const page = window.location.pathname.split('/').pop() || 'index.html';
     const isIndex = page === 'index.html' || page === '';
+    const siteRoot = window.location.pathname.includes('/blog/') ? '../' : '';
     const navLinks = [
-      { name: 'Home', href: isIndex ? '#home' : 'index.html#home', id: 'home' },
-      { name: 'About', href: isIndex ? '#about' : 'index.html#about', id: 'about' },
-      { name: 'Experiences', href: isIndex ? '#experience' : 'index.html#experience', id: 'experience' },
-      { name: 'Portfolio', href: isIndex ? '#portfolio' : 'index.html#portfolio', id: 'portfolio' },
-      { name: 'Blog', href: isIndex ? '#blog' : 'index.html#blog', id: 'blog' },
-      { name: 'Contact', href: isIndex ? '#contact' : 'index.html#contact', id: 'contact' },
+      { name: 'Home', href: isIndex ? '#home' : `${siteRoot}index.html#home`, id: 'home' },
+      { name: 'About', href: isIndex ? '#about' : `${siteRoot}index.html#about`, id: 'about' },
+      { name: 'Experiences', href: isIndex ? '#experience' : `${siteRoot}index.html#experience`, id: 'experience' },
+      { name: 'Portfolio', href: isIndex ? '#portfolio' : `${siteRoot}index.html#portfolio`, id: 'portfolio' },
+      { name: 'Blog', href: isIndex ? '#blog' : `${siteRoot}index.html#blog`, id: 'blog' },
+      { name: 'Contact', href: isIndex ? '#contact' : `${siteRoot}index.html#contact`, id: 'contact' },
     ];
     let active = window.location.hash.replace('#', '') || (isIndex ? 'home' : 'blog');
     if (!isIndex) active = 'blog';
@@ -710,7 +754,7 @@
           <div class="row">
             <div class="col-sm-3">
               <div class="logo">
-                <a href="index.html">Joshua Mobley</a>
+                <a href="${siteRoot}index.html">Joshua Mobley</a>
               </div>
             </div>
             <div class="col-sm-9">

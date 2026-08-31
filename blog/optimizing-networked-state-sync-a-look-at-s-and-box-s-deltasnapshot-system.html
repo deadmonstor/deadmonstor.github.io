@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Optimizing Networked State Sync: A Look at s&amp;box&#39;s DeltaSnapshot System | Joshua Mobley</title>
+	<meta name="robots" content="noindex">
+	<link rel="canonical" href="https://deadmonstor.github.io/blog/optimizing-networked-state-sync-a-look-at-s-and-box-s-deltasnapshot-system.html">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<meta name="description" content="Breaking down how s&amp;box&#39;s engine syncs networked object state efficiently.">
+	<script async src="https://www.googletagmanager.com/gtag/js?id=G-QPWGYQJDTC"></script>
+	<script>
+		window.dataLayer = window.dataLayer || [];
+		function gtag() { dataLayer.push(arguments); }
+		gtag('js', new Date());
+
+		gtag('config', 'G-QPWGYQJDTC');
+	</script>
+	<link rel="icon" href="../assets/img/favicon.ico" type="image/x-icon">
+	<link rel="stylesheet" href="../assets/css/bootstrap.min.css">
+	<link rel="stylesheet" href="../assets/css/font-awesome.min.css">
+	<link rel="stylesheet" href="../assets/css/magnific-popup.css">
+	<link rel="stylesheet" href="../assets/css/flexslider.css">
+	<link rel="stylesheet" href="../assets/css/aos.css">
+	<link href="../assets/css/prism.css" rel="stylesheet" />
+	<link rel="stylesheet" href="../assets/css/style.css">
+	<link rel="stylesheet" href="../assets/css/style-responsives.css">
+	<link href="https://fonts.googleapis.com/css?family=Hind:600|Lato:300,400&display=swap" rel="stylesheet">
+	<style>
+		.post-container {
+			max-width: 1000px;
+			margin: 0 auto;
+			padding: 20px;
+		}
+
+		.post-title {
+			margin-bottom: 30px;
+			color: #4a8cdb;
+		}
+
+		.post-meta {
+			margin-bottom: 30px;
+			font-style: italic;
+			color: #777;
+		}
+
+		.post-content {
+			line-height: 1.8;
+		}
+
+		.post-content h1 {
+			margin-top: 20px;
+			margin-bottom: 10px;
+			color: white;
+			font-size: 2.5em;
+		}
+
+		.post-content h2 {
+			margin-top: 25px;
+			margin-bottom: 12px;
+			color: #4a8cdb;
+		}
+
+		.post-content h2:first-child {
+			margin-top: 15px;
+		}
+
+		.post-content p {
+			margin-bottom: 12px;
+		}
+
+		.blog-sidebar {
+			position: sticky;
+			top: 100px;
+			padding: 20px;
+			background: #1e1e1e;
+			border-radius: 12px;
+			margin-top: 40px;
+			box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+			max-height: calc(100vh - 140px);
+			overflow-y: auto;
+			z-index: 10;
+		}
+
+		.blog-sidebar h4 {
+			color: #4a8cdb;
+			margin-bottom: 15px;
+			font-size: 1.1em;
+			text-transform: uppercase;
+			letter-spacing: 1px;
+		}
+
+		.toc-list {
+			list-style: none;
+			padding: 0;
+			margin: 0;
+		}
+
+		.toc-list li {
+			margin-bottom: 10px;
+		}
+
+		.toc-list .toc-h1 {
+			margin-left: 14px;
+		}
+
+		.toc-list a {
+			color: #b0b0b0;
+			text-decoration: none;
+			font-size: 0.9em;
+			transition: color 0.2s;
+			display: block;
+			line-height: 1.4;
+		}
+
+		.toc-list a:hover {
+			color: #4a8cdb;
+		}
+
+		.toc-list .toc-h1 a {
+			font-size: 0.8em;
+			opacity: 0.9;
+		}
+
+		.toc-list a.active {
+			color: #4a8cdb;
+			font-weight: bold;
+		}
+
+		@media (max-width: 991px) {
+			.blog-sidebar {
+				position: static;
+				margin-bottom: 20px;
+			}
+		}
+
+		.post-content pre {
+			margin: 15px 0;
+			padding: 0;
+			background-color: #1a2638;
+			border-left: 4px solid #4a8cdb;
+			color: #e0e0e0;
+			overflow-x: auto;
+			border-radius: 5px;
+		}
+
+		.post-content pre code {
+			display: block;
+			padding: 15px;
+			font-family: Consolas, Monaco, 'Andale Mono', 'Ubuntu Mono', monospace;
+			line-height: 1.5;
+		}
+
+		pre.line-numbers {
+			position: relative;
+			padding-left: 3.8em;
+			counter-reset: linenumber;
+		}
+
+		pre.line-numbers>code {
+			position: relative;
+			white-space: inherit;
+		}
+
+		.line-numbers .line-numbers-rows {
+			position: absolute;
+			pointer-events: none;
+			top: 15px;
+			font-size: 100%;
+			left: -3.8em;
+			width: 3em;
+			letter-spacing: -1px;
+			border-right: 1px solid #3a4a63;
+			user-select: none;
+		}
+
+		.line-numbers-rows>span {
+			display: block;
+			counter-increment: linenumber;
+		}
+
+		.line-numbers-rows>span:before {
+			content: counter(linenumber);
+			color: #768aa8;
+			display: block;
+			padding-right: 0.8em;
+			text-align: right;
+		}
+
+		.video-wrapper {
+			position: relative;
+			width: 100%;
+			max-width: 800px;
+			margin: 30px auto;
+		}
+
+		.video-wrapper iframe {
+			display: block;
+			width: 100%;
+			height: 450px;
+			border: none;
+			border-radius: 5px;
+			box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+		}
+
+		.related-posts {
+			margin-top: 60px;
+			padding-top: 40px;
+			border-top: 1px solid #333;
+		}
+
+		.related-posts h3 {
+			margin-bottom: 30px;
+			text-align: center;
+		}
+
+		.back-to-top {
+			position: fixed;
+			bottom: 20px;
+			right: 20px;
+			background: #333;
+			color: #fff;
+			width: 40px;
+			height: 40px;
+			text-align: center;
+			line-height: 40px;
+			border-radius: 50%;
+			z-index: 100;
+			cursor: pointer;
+			display: none;
+		}
+
+		.back-to-top:hover {
+			background: #4a8cdb;
+		}
+
+		.code-block {
+			background: #1a2638;
+			padding: 15px;
+			margin: 20px 0;
+			border-radius: 5px;
+			overflow-x: auto;
+			color: #e0e0e0;
+			font-family: monospace;
+			border-left: 4px solid #4a8cdb;
+			white-space: pre;
+			line-height: 1.5;
+			tab-size: 4;
+		}
+
+		.video-wrapper {
+			position: relative;
+			width: 100%;
+			max-width: 800px;
+			margin: 30px auto;
+		}
+
+		.video-wrapper iframe {
+			display: block;
+			width: 100%;
+			height: 450px;
+			border: none;
+			border-radius: 5px;
+			box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+		}
+
+		.navbar-nav>li>a.active {
+			color: #48b14d !important;
+			background-color: transparent !important;
+			text-decoration: underline !important;
+		}
+
+		.post-container {
+			background: #1e1e1e;
+			border-radius: 18px;
+			box-shadow: 0 8px 32px 0 rgba(20, 20, 30, 0.18), 0 2px 8px 0 rgba(20, 20, 30, 0.10);
+			padding: 2.2rem 2.2rem 2.5rem 2.2rem;
+			margin-top: 40px;
+			margin-bottom: 40px;
+			animation: fadein-post 0.7s cubic-bezier(.4, 0, .2, 1);
+		}
+
+		@keyframes fadein-post {
+			from {
+				opacity: 0;
+				transform: translateY(32px);
+			}
+
+			to {
+				opacity: 1;
+				transform: none;
+			}
+		}
+
+		#header {
+			overflow: hidden;
+			position: relative;
+			min-height: 320px;
+			background-size: cover !important;
+			background-position: center center !important;
+			background-repeat: no-repeat !important;
+		}
+
+		#header .overlay-blog {
+			background: rgba(40, 40, 40, 0.28);
+			padding-bottom: 1.5rem;
+			min-height: 320px;
+			display: flex;
+			align-items: flex-end;
+		}
+
+		#header .post-heading {
+			padding: 2.5rem 1.5rem 1.5rem 1.5rem;
+			background: rgba(20, 20, 20, 0.72);
+			border-radius: 18px;
+			box-shadow: 0 2px 12px 0 rgba(20, 20, 30, 0.10);
+		}
+
+		#header .post-heading h1 {
+			font-size: 2.3em;
+			color: #fff;
+			text-shadow: 0 2px 12px #222a, 0 1px 0 #000a;
+		}
+
+		#header .post-heading .meta {
+			color: #b0b0b0;
+			font-size: 1.1em;
+			margin-top: 0.7em;
+		}
+
+		pre[data-language]::before {
+			background: #222;
+			color: #b0b0b0;
+		}
+
+		@media (max-width: 700px) {
+			.post-container {
+				padding: 1.2rem 0.7rem;
+				border-radius: 10px;
+				margin-top: 18px;
+				margin-bottom: 18px;
+			}
+
+			#header,
+			#header .post-heading {
+				border-radius: 0 0 10px 10px;
+			}
+
+			#header .post-heading h1 {
+				font-size: 1.3em;
+			}
+		}
+
+		#markdown-editor-textarea {
+			width: 100%;
+			font-family: monospace;
+			font-size: 14px;
+			line-height: 1.5;
+			border: 1px solid #555;
+			padding: 10px;
+			box-sizing: border-box;
+			background-color: #2b2b2b;
+			color: #f0f0f0;
+			resize: vertical;
+		}
+	</style>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<meta name="author" content="Joshua Mobley">
+	<meta property="og:title" content="Optimizing Networked State Sync: A Look at s&amp;box&#39;s DeltaSnapshot System | Joshua Mobley">
+	<meta property="og:description" content="Breaking down how s&amp;box&#39;s engine syncs networked object state efficiently.">
+	<meta property="og:type" content="article">
+	<meta property="og:url" content="https://deadmonstor.github.io/blog/optimizing-networked-state-sync-a-look-at-s-and-box-s-deltasnapshot-system.html">
+	<meta property="og:image" content="https://deadmonstor.github.io/assets/img/sbox.jpg">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:title" content="Optimizing Networked State Sync: A Look at s&amp;box&#39;s DeltaSnapshot System | Joshua Mobley">
+	<meta name="twitter:description" content="Breaking down how s&amp;box&#39;s engine syncs networked object state efficiently.">
+	<meta name="twitter:image" content="https://deadmonstor.github.io/assets/img/sbox.jpg">
+	<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Optimizing Networked State Sync: A Look at s&box's DeltaSnapshot System","description":"Breaking down how s&box's engine syncs networked object state efficiently.","author":{"@type":"Person","name":"Joshua Mobley","url":"https://deadmonstor.github.io/"},"datePublished":"June 2026","image":["https://deadmonstor.github.io/assets/img/sbox.jpg"],"mainEntityOfPage":"https://deadmonstor.github.io/blog/optimizing-networked-state-sync-a-look-at-s-and-box-s-deltasnapshot-system.html"}</script>
+</head>
+
+<body>
+	<div id="preloader">
+		<div id="status">
+			<div class="loader-revolve center">
+				<span></span>
+			</div>
+		</div>
+	</div>
+	<div id="navigation"></div>
+	<main id="main-content">
+	<div id="header" style="background-image: url('../assets/img/sbox.jpg'); position: relative; margin-top: 90px;">
+		<div
+			style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(20,20,20,0.85); z-index: 1;">
+		</div>
+		<div class="overlay-blog" style="position: relative; z-index: 2;">
+			<div class="container">
+				<div class="row">
+					<div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
+						<div class="post-heading text-center">
+							<h1 class="f-white" id="blog-title">Optimizing Networked State Sync: A Look at s&amp;box&#39;s DeltaSnapshot System</h1>
+							<span class="meta" id="blog-meta">Posted on June 2026</span>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<section id="post">
+		<div class="container">
+			<div class="row" style="display: flex; flex-wrap: wrap; align-items: stretch;">
+				<div class="col-md-3">
+					<nav class="blog-sidebar" aria-label="Article contents"><h4>On this page</h4><ul class="toc-list"><li><a href="#article">Optimizing Networked State Sync: A Look at s&amp;box&#39;s DeltaSnapshot System</a></li></ul></nav>
+				</div>
+				<div class="col-md-9 col-sm-12">
+					<div class="post-container" style="margin-top: 40px;">
+						<article class="post-content" id="article"><h2>Introduction</h2>
+<p>Over the last couple of weeks I have been taking a look at how s&box syncs networked object state, for those who don't know s&box is a game engine that is being developed by Facepunch Studios, the creators of Garry's Mod. It's within the source 2 engine however it has a public C# "front end" which glues it all together.</p>
+<h2>DeltaSnapshot</h2>
+<p>From a high level it seems easy, you just take a look at what has changed and send that over the network, however it is a lot more complicated than that.</p>
+<p>DeltaSnapshots are a way to efficiently sync networked object state by only sending the changes that have occurred since the last snapshot. This is done by keeping track of the previous state and comparing it to the current state, and only sending the differences, and even that is a simplification!</p>
+<p>Rather than tracking one global last known state, s&box tracks state per connection. Every networked object's fields (referred to as slots) are hashed, and that hash is compared against what a specific client has already acknowledged. If the hash matches, the slot is skipped entirely for that client. This means two players can be sitting at completely different versions of the same object's state, and each one only ever receives what they're individually missing, rather than everyone getting the same broadcasted packet.</p>
+<pre><code class="language-csharp">if ( receivedSnapshotStates.TryGetValue( snapshot.ObjectId, out var state ) )
+{
+	for ( var j = 0; j &lt; snapshot.Entries.Count; j++ )
+	{
+		var entry = snapshot.Entries[j];
+		var slot = entry.Slot;
+
+		if ( entry.LocalState?.Connections?.Contains( connectionId ) ?? false )
+		{
+            // If the entry is already in the local state and has been acknowledged by this connection or in ACK timer, we can skip sending this slot to the client
+			if ( state.TryGetHash( slot, out _, Time ) )
+				continue;
+		}
+
+		var value = entry.Value;
+		if ( state.TryGetHash( slot, out var oldHash, Time ) )
+		{
+			// If the hash matches, we can skip sending this slot to the client
+			if ( entry.Hash == oldHash )
+				continue;
+		}
+
+        // If we get here, it means the slot has changed and we need to send it to the client
+		dataToSend ??= SnapshotData.Pool.Rent();
+		dataToSend[slot] = value;
+		state.AddPredicted( entry, Time );
+		entry.Connections?.Add( connectionId );
+	}
+}</code></pre>
+<h2>Exploit protection</h2>
+<p>Most of the code that ends up being ran on the server that is client controlled is wrapped via a try-catch block, so if an exception does occur then it will just throw a warning and continue on, rather than crashing the server. However there were a few places where this wasn't the case, mostly to do with engine level message handlers that were on top of the try catch meaning they would exception and then drop all the messages that were in the queue. Which means it didn't actually crash the server however nobody could move or do anything, so essentially it was a server crash for everyone else. I have put a <a href="https://github.com/Facepunch/sbox-public/pull/11337">PR</a> up to fix this.</p>
+<h2>Retry storm</h2>
+<p>A retry storm happens when a client can't acknowledge a snapshot in time, so the server keeps re-sending the same snapshot over and over, causing a flood of network traffic. This can be triggered by the client lagging, or even by the server itself lagging. It gets worse with larger snapshots. A bigger payload takes longer to serialize, but the acknowledgement timer doesn't care; it just keeps counting down. So the snapshot is more likely to time out before it's even fully sent, which triggers an automatic retry, which puts the same large snapshot back at the start of the same slow process. The loop feeds itself, and in the end the server crashes because it can't keep up with the flood of packets going in and out.</p>
+<pre><code class="language-csharp">// This is the maximum time we will wait for an acknowledgement before we consider the snapshot to have failed and we will resend it. 
+private const float MaximumAckResponseTime = 0.25f;
+
+...
+
+// This is the predicted data that we have sent to the client, but have not yet received an acknowledgement for. We will keep this data around for a short period of time in case the client does not acknowledge it in time, so we can resend it.
+public void AddPredicted( in DeltaSnapshot.SnapshotDataEntry input, float timeNow )
+{
+	_predictedData[input.Slot] = new PredictedEntry( input.Value, timeNow + MaximumAckResponseTime, input.Hash );
+}
+
+...
+
+public bool TryGetHash( int slot, out ulong hash, float timeNow )
+{
+	if ( _predictedData.TryGetValue( slot, out var predicted ) &amp;&amp; timeNow &lt;= predicted.ExpireTime )
+	{
+		hash = predicted.Hash;
+		return true;
+	}
+
+	if ( Data.TryGetValue( slot, out var e ) )
+	{
+		hash = e.Hash;
+		return true;
+	}
+
+	hash = 0;
+	return false;
+}</code></pre>
+<h1>Investigation</h1>
+<p>Currently I'm investigating an issue with this system, so here's a quick rundown. If you've played Garry's Mod, you'll know you can "duplicate" the state of game objects and paste them down later to recreate builds. Right now this works by serializing the object to JSON on the client, then sending that JSON back to the server when you want to paste it down so it can be recreated there.</p>
+<p>The problem is that serializing and deserializing that JSON can sometimes take longer than the 0.25f acknowledgement window on its own, and on top of that, the engine can freeze for a moment while it mounts cloud content. By the time it's finished, the delta system has already decided the prediction expired and re-sends the data, which kicks off the same slow process again, and you end up with a retry storm. This seems to be a bigger problem on linux/wine because of the emulation and it generally taking longer to do things in the engine.</p>
+<p>I'm currently testing two possible fixes: scaling the acknowledgement timer per slot based on the user's ping and how loaded the server is, or packing the data tighter so serialization doesn't take long enough to trigger the problem in the first place. Still got nothing concrete to report on either yet.</p>
+<p>At the moment I am leaning towards both! You can never get too many optimizations, and the more we can do to reduce the amount of data being sent over the network, the better.</p>
+<h2>Looping problem (Scaling)</h2>
+<p>Currently every frame we are looping over all network objects to check if they have changed and need to be sent to the client. This is fine for a small number of objects, but as the number of networked objects increases, this becomes a problem. The loop takes longer and longer to complete.</p>
+<img loading="lazy" decoding="async" src="../assets/img/blog/sbox_profile.png" alt="s&box profile" />
+<p>Image is of the profiler <a href="https://superluminal.eu/">https://superluminal.eu/</a></p>
+<h1>Dormant Objects</h1>
+<p>Currently I am testing a change to set them to "dormant" if everyone has all the slots and snapshots acknowledged and nothing has changed. We can do that by putting hooks in all places anything changes and then just adding them back into the loop when they change. This will reduce the number of objects we have to loop over and should improve performance. This is currently the difference between the server handling 100 clients and 10000 objects, versus falling over before that. I am not done with testing however as I am sure I have missed some edge cases where objects can change without the server knowing about it, so I am still testing to make sure this is a safe change.</p>
+<p>Before: <img loading="lazy" decoding="async" src="../assets/img/blog/sbox_before.png" alt="s&box before" /> After: <img loading="lazy" decoding="async" src="../assets/img/blog/sbox_after.png" alt="s&box after" /></p>
+<h2>Some smaller changes I am testing</h2>
+<h1>Rate Limits</h1>
+<p>In gmod there was a lot of problems with people spamming the server with net messages, causing people to get overflow buffered (which was basically a disconnection due to the network pipe being too full.), This would usually disconnect everyone on the server. To prevent this globally it would be nice to have either an attribute on an RPC that will allow you to set a rate limit, or a global rate limit that will apply to all RPC's.</p>
+<p>Currently I think it would look something like this:</p>
+<pre><code class="language-csharp">[Rpc.Host]
+[RateLimit( 10, 1f )] // 10 calls per second, 1 second window
+public void MyRPC()
+{
+    // RPC code here
+}</code></pre>
+<p>When the ratelimit is dropped your message is dropped, there is an optional convar to allow it to kick people aswell.</p>
+<h2>Conclusion</h2>
+<p>Honestly I am having so much fun looking at this engine, I have currently got 5 PRs open and I am looking at more things to improve. The networking has a lot of improvements that could be made and I am looking to make some of them soon! So maybe another blog post.</p>
+<p>EDIT: These PR's have been merged into the engine and even got a shoutout in the blog! <a href="https://sbox.game/news/update-26-07-01#networking-improvements">https://sbox.game/news/update-26-07-01#networking-improvements</a></p>
+<br>
+<h2>Links</h2>
+<p>s&box: <a href="https://sbox.facepunch.com/">https://sbox.facepunch.com/</a> Code: <a href="https://github.com/Facepunch/sbox-public/">https://github.com/Facepunch/sbox-public/</a></p></article>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+	</main>
+
+	<section id="blog">
+		<div class="container text-center">
+			<div class="row">
+				<div class="col-md-12 text-center">
+					<h2>Other Blog Posts</h2>
+				</div>
+			</div>
+			<br>
+			<div class="row"><div class="col-md-4 col-sm-6"><div class="blog-item"><a href="investigating-the-missing-sync-vars-in-s-and-box-s-deltasnapshot-system.html" class="blog-img"><img src="../assets/img/blog/sbox_2.png" alt="Investigating the missing sync vars in s&amp;box&#39;s DeltaSnapshot System" loading="lazy" decoding="async"></a><div class="blog-desc"><h4>Investigating the missing sync vars in s&amp;box&#39;s DeltaSnapshot System</h4><p>Investigating an issue with s&amp;box&#39;s DeltaSnapshot system where some sync vars are not being sent to clients.</p><a href="investigating-the-missing-sync-vars-in-s-and-box-s-deltasnapshot-system.html" aria-label="Investigating the missing sync vars in s&amp;box&#39;s DeltaSnapshot System: View Blog" class="btn btn-dark blog-removeunderline">View Blog</a></div></div></div><div class="col-md-4 col-sm-6"><div class="blog-item"><a href="object-leaking-via-initial-snapshots-in-s-and-box.html" class="blog-img"><img src="../assets/img/blog/sbox_3.jpg" alt="Object leaking via Initial Snapshots in s&amp;box" loading="lazy" decoding="async"></a><div class="blog-desc"><h4>Object leaking via Initial Snapshots in s&amp;box</h4><p>Investigating how objects can leak to clients via Initial Snapshots in s&amp;box.</p><a href="object-leaking-via-initial-snapshots-in-s-and-box.html" aria-label="Object leaking via Initial Snapshots in s&amp;box: View Blog" class="btn btn-dark blog-removeunderline">View Blog</a></div></div></div><div class="col-md-4 col-sm-6"><div class="blog-item"><a href="designing-a-scalable-mmo-my-final-year-project.html" class="blog-img"><img src="../assets/img/portfolio/portfolio-9.jpg" alt="Designing a Scalable MMO: My Final Year Project" loading="lazy" decoding="async"></a><div class="blog-desc"><h4>Designing a Scalable MMO: My Final Year Project</h4><p>Building a multiplayer online game for my final year project.</p><a href="designing-a-scalable-mmo-my-final-year-project.html" aria-label="Designing a Scalable MMO: My Final Year Project: View Blog" class="btn btn-dark blog-removeunderline">View Blog</a></div></div></div></div><div class="row related-blog-row"><div class="col-md-4 col-sm-6"><div class="blog-item"><a href="using-roslyn-source-generators-to-create-a-networking-library.html" class="blog-img"><img src="../assets/img/portfolio/portfolio-14.png" alt="Using Roslyn Source Generators to create a Networking Library" loading="lazy" decoding="async"></a><div class="blog-desc"><h4>Using Roslyn Source Generators to create a Networking Library</h4><p>Roslyn source generators for a networking library.</p><a href="using-roslyn-source-generators-to-create-a-networking-library.html" aria-label="Using Roslyn Source Generators to create a Networking Library: View Blog" class="btn btn-dark blog-removeunderline">View Blog</a></div></div></div><div class="col-md-4 col-sm-6"><div class="blog-item"><a href="building-acorn2d-tools-from-a-custom-multiplayer-engine.html" class="blog-img"><img src="../assets/img/portfolio/portfolio-12.png" alt="Building Acorn2D: Tools from a Custom Multiplayer Engine" loading="lazy" decoding="async"></a><div class="blog-desc"><h4>Building Acorn2D: Tools from a Custom Multiplayer Engine</h4><p>Building a 2D game engine from scratch in C++.</p><a href="building-acorn2d-tools-from-a-custom-multiplayer-engine.html" aria-label="Building Acorn2D: Tools from a Custom Multiplayer Engine: View Blog" class="btn btn-dark blog-removeunderline">View Blog</a></div></div></div><div class="col-md-4 col-sm-6"><div class="blog-item"><a href="how-garry-s-mod-kickstarted-my-game-dev-journey.html" class="blog-img"><img src="../assets/img/gmod_background.jpg" alt="How Garry&#39;s Mod Kickstarted My Game Dev Journey" loading="lazy" decoding="async" style="height: 240px"></a><div class="blog-desc"><h4>How Garry&#39;s Mod Kickstarted My Game Dev Journey</h4><p>My experience scripting in Garry&#39;s Mod.</p><a href="how-garry-s-mod-kickstarted-my-game-dev-journey.html" aria-label="How Garry&#39;s Mod Kickstarted My Game Dev Journey: View Blog" class="btn btn-dark blog-removeunderline">View Blog</a></div></div></div></div>
+		</div>
+	</section>
+	<a href="#" id="back-to-top" class="back-to-top" aria-label="Back to top">
+		<i class="fa fa-arrow-up"></i>
+	</a>
+	<footer id="footer-post">
+		<div class="container">
+			<div class="col-md-8 col-md-offset-2 text-center">
+				<ul class="social-icons-footer">
+					<li><a target="_blank" href="https://www.linkedin.com/in/joshua-mobley/" aria-label="LinkedIn"
+							title="LinkedIn"><i class="fa fa-linkedin"></i></a></li>
+					<li><a target="_blank" href="https://twitter.com/deadmonstors" aria-label="Twitter"
+							title="Twitter"><i class="fa fa-twitter"></i></a></li>
+					<li><a target="_blank" href="https://github.com/deadmonstor" aria-label="GitHub" title="GitHub"><i
+								class="fa fa-github"></i></a></li>
+					<li><a target="_blank" href="https://steamcommunity.com/id/deadmonstor" aria-label="Steam"
+							title="Steam"><i class="fa fa-steam"></i></a></li>
+				</ul><br>
+
+				<p>©
+					<script>document.write(new Date().getFullYear());</script> Joshua Mobley
+				</p>
+			</div>
+		</div>
+	</footer>
+	<script src="../assets/js/jquery.js"></script>
+	<script src="../assets/js/bootstrap.min.js"></script>
+	<script src="../assets/js/jquery.stellar.min.js"></script>
+	<script src="../assets/js/text-rotate.js"></script>
+	<script src="../assets/js/numscroller.js"></script>
+	<script src="../assets/js/jquery.appear.js"></script>
+	<script src="../assets/js/progress-bar.min.js"></script>
+	<script src="../assets/js/jquery.mixitup.js"></script>
+	<script src="../assets/js/jquery.magnific-popup.min.js"></script>
+	<script src="../assets/js/magnific-popup-options.js"></script>
+	<script src="../assets/js/jquery.flexslider-min.js"></script>
+	<script src="../assets/js/aos.js"></script>
+	<script src="../assets/js/app.js"></script>
+	<script src="../assets/js/prism.js"></script>
+	<script src="../assets/js/main.js"></script>
+	<script>
+		window.addEventListener('scroll', function () {
+			const backToTop = document.getElementById('back-to-top');
+			if (window.scrollY > 300) {
+				backToTop.style.display = 'block';
+			} else {
+				backToTop.style.display = 'none';
+			}
+		});
+
+		document.getElementById('back-to-top').addEventListener('click', function (event) {
+			event.preventDefault();
+			window.scrollTo({
+				top: 0,
+				behavior: 'smooth'
+			});
+		});
+	</script>
+</body>
+
+</html>

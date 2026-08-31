@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://deadmonstor.github.io/sitemap.xml

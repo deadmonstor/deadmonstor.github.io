@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://deadmonstor.github.io/</loc></url>
+  <url><loc>https://deadmonstor.github.io/blog/investigating-the-missing-sync-vars-in-s-and-box-s-deltasnapshot-system.html</loc></url>
+  <url><loc>https://deadmonstor.github.io/blog/object-leaking-via-initial-snapshots-in-s-and-box.html</loc></url>
+  <url><loc>https://deadmonstor.github.io/blog/optimizing-networked-state-sync-a-look-at-s-and-box-s-deltasnapshot-system.html</loc></url>
+  <url><loc>https://deadmonstor.github.io/blog/designing-a-scalable-mmo-my-final-year-project.html</loc></url>
+  <url><loc>https://deadmonstor.github.io/blog/using-roslyn-source-generators-to-create-a-networking-library.html</loc></url>
+  <url><loc>https://deadmonstor.github.io/blog/building-acorn2d-tools-from-a-custom-multiplayer-engine.html</loc></url>
+  <url><loc>https://deadmonstor.github.io/blog/how-garry-s-mod-kickstarted-my-game-dev-journey.html</loc></url>
+  <url><loc>https://deadmonstor.github.io/blog/mario-a-platformer-remake-in-sdl.html</loc></url>
+  <url><loc>https://deadmonstor.github.io/blog/object-pooling-in-multiplayer-performance-and-pitfalls.html</loc></url>
+  <url><loc>https://deadmonstor.github.io/blog/online-co-op-tower-defence-multiplayer-and-optimization.html</loc></url>
+</urlset>

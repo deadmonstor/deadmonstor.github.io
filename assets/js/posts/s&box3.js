@@ -1,8 +1,9 @@
+window.BLOG_POSTS = window.BLOG_POSTS || {};
 window.BLOG_POSTS["objectsnapshots"] = {
   title: "Object leaking via Initial Snapshots in s&box",
   date: "July 2026",
   author: "Josh Mobley",
-  headerImage: "assets/img/blog/sbox_3.png",
+  headerImage: "assets/img/blog/sbox_3.jpg",
   description: "Investigating how objects can leak to clients via Initial Snapshots in s&box.",
   content: `
 ## Introduction

@@ -28,11 +28,26 @@ function renderMarkdown(element, markdown) {
     if (window.marked && window.Prism) {
         const htmlContent = marked.parse(markdown, { breaks: true });
         element.innerHTML = htmlContent;
+        configureYoutubeEmbeds(element);
         setTimeout(() => Prism.highlightAllUnder(element), 0);
     } else {
         console.error("marked.js or Prism.js not loaded");
         element.innerHTML = "<p>Error rendering content (Markdown library not found).</p>";
     }
+}
+
+function configureYoutubeEmbeds(element) {
+    element.querySelectorAll('img').forEach((image) => {
+        image.loading = 'lazy';
+        image.decoding = 'async';
+    });
+    element.querySelectorAll('iframe[src*="youtube.com/embed/"]').forEach((iframe) => {
+        const url = new URL(iframe.src);
+        url.searchParams.set('origin', 'https://deadmonstor.github.io');
+        url.searchParams.set('widget_referrer', 'https://deadmonstor.github.io');
+        iframe.src = url.toString();
+        iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+    });
 }
 
 function generateTableOfContents(contentElement) {
@@ -48,9 +63,14 @@ function generateTableOfContents(contentElement) {
         return;
     }
 
+    const usedIds = new Set();
     headers.forEach((header) => {
         const text = header.textContent;
-        const id = text.toLowerCase().replace(/[^\w]+/g, '-');
+        const baseId = text.toLowerCase().replace(/[^\w]+/g, '-').replace(/^-|-$/g, '') || 'section';
+        let id = baseId;
+        let suffix = 2;
+        while (usedIds.has(id)) id = `${baseId}-${suffix++}`;
+        usedIds.add(id);
         header.id = id;
 
         const li = document.createElement('li');
