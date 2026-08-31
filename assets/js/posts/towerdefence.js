@@ -3,7 +3,7 @@ window.BLOG_POSTS["towerdefence"] = {
   title: "Online Co-op Tower Defence: Multiplayer & Optimization",
   date: "September 2020",
   author: "Josh Mobley",
-  headerImage: "assets/img/portfolio/portfolio-0.jpg",
+  headerImage: "assets/img/optimized/portfolio/portfolio-0.jpg",
   description: "Online co-op tower defence game in Unity.",
   content: `
 ## Introduction to Tower Defence Project

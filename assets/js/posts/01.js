@@ -3,7 +3,7 @@ window.BLOG_POSTS["01"] = {
   title: "Object Pooling in Multiplayer: Performance & Pitfalls",
   date: "October 2020",
   author: "Josh Mobley",
-  headerImage: "assets/img/portfolio/portfolio-11.png",
+  headerImage: "assets/img/optimized/portfolio/portfolio-11.jpg",
   description: "The issues with using Object Pooling in a fully multiplayer game.",
   content: `
 ## The Challenge

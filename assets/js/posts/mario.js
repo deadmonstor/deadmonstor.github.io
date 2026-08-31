@@ -3,7 +3,7 @@ window.BLOG_POSTS["mario"] = {
   title: "Mario: A Platformer Remake in SDL",
   date: "February 2023",
   author: "Josh Mobley",
-  headerImage: "assets/img/portfolio/portfolio-1.jpg",
+  headerImage: "assets/img/optimized/portfolio/portfolio-1.jpg",
   description: "Recreating Mario platformer mechanics in SDL.",
   content: `
 ## Introduction to the Mario Recreation Project

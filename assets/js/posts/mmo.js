@@ -3,7 +3,7 @@ window.BLOG_POSTS["mmo"] = {
   title: "Designing a Scalable MMO: My Final Year Project",
   date: "May 2025",
   author: "Josh Mobley",
-  headerImage: "assets/img/portfolio/portfolio-9.jpg",
+  headerImage: "assets/img/optimized/portfolio/portfolio-9.jpg",
   description: "Building a multiplayer online game for my final year project.",
   content: `
 ## Introduction

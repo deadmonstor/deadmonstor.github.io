@@ -61,11 +61,11 @@
     });
   });
   const portfolioImages = [
-    'assets/img/portfolio/fable.jpg',
-    'assets/img/portfolio/forza.jpg',
-    'assets/img/portfolio/seaofthieves.jpg',
-    'assets/img/portfolio/portfolio-0.jpg',
-    'assets/img/portfolio/portfolio-14.png',
+    'assets/img/optimized/fable.jpg',
+    'assets/img/optimized/forza.jpg',
+    'assets/img/optimized/portfolio/seaofthieves.jpg',
+    'assets/img/optimized/portfolio/portfolio-0.jpg',
+    'assets/img/optimized/portfolio/portfolio-14.png',
   ];
 
   function startBackgroundRotation() {
@@ -466,7 +466,7 @@
     {
       title: "Unannounced AAA Project",
       classes: "professional cplusplus unreal ",
-      image: "assets/img/code.png",
+      image: "assets/img/optimized/code.jpg",
       alt: "Unannounced AAA Project",
       summary: "Worked on an unannounced AAA project focused on networking and performance using C++ and Unreal Engine.",
       date: "2026 - Present",
@@ -475,7 +475,7 @@
     {
       title: "Powerwash Simulator 2",
       classes: "professional csharp unity",
-      image: "assets/img/portfolio/powerwash.png",
+      image: "assets/img/optimized/portfolio/powerwash.png",
       alt: "Powerwash Simulator 2",
       summary: "Worked on releasing Powerwash Simulator 2",
       date: "2025 - 2025",
@@ -486,7 +486,7 @@
     {
       title: "Sea of Thieves",
       classes: "professional cplusplus unreal ",
-      image: "assets/img/portfolio/seaofthieves.jpg",
+      image: "assets/img/optimized/portfolio/seaofthieves.jpg",
       alt: "Sea of Thieves",
       summary: "Worked as a Software Engineer on the networking and performance aspects of Sea of Thieves using C++ and Unreal Engine.",
       date: "2024 - 2025",
@@ -497,7 +497,7 @@
     {
       title: "Fable",
       classes: "professional csharp custom-engine ",
-      image: "assets/img/portfolio/fable.jpg",
+      image: "assets/img/optimized/fable.jpg",
       alt: "Fable",
       summary: "Worked on creating and maintaining internal toolsets for Playground Games on the Fable project using C# and WPF.",
       date: "2022",
@@ -508,7 +508,7 @@
     {
       title: "Forza Horizon",
       classes: "professional csharp custom-engine ",
-      image: "assets/img/portfolio/forza.jpg",
+      image: "assets/img/optimized/forza.jpg",
       alt: "Forza Horizon",
       summary: "Worked on various aspects of Forza Horizon using C# and custom engine tools.",
       date: "2022",
@@ -519,7 +519,7 @@
     {
       title: "Acorn2D Custom Engine",
       classes: "personalprojects cplusplus lua custom-engine ",
-      image: "assets/img/portfolio/portfolio-12.png",
+      image: "assets/img/optimized/portfolio/portfolio-12.png",
       alt: "Acorn2D Custom Engine",
       summary: "Developed a custom 2D multiplayer engine using C++",
       date: "2024",
@@ -530,7 +530,7 @@
     {
       title: "MMO Services/Sharded Backend",
       classes: "universityprojects csharp custom-engine unity ",
-      image: "assets/img/portfolio/portfolio-9.jpg",
+      image: "assets/img/optimized/portfolio/portfolio-9.jpg",
       alt: "MMO Services/Sharded Backend",
       summary: "Developed a multiple backend system for creating a game with C# backend and Unity frontend.",
       date: "2023",
@@ -541,7 +541,7 @@
     {
       title: "Into the Crypt",
       classes: "universityprojects cplusplus custom-engine ",
-      image: "assets/img/portfolio/portfolio-7.jpg",
+      image: "assets/img/optimized/portfolio/portfolio-7.jpg",
       alt: "Into the Crypt",
       summary: "Worked on various aspects of the game engine and game development using C++ and OpenGL.",
       date: "2023",
@@ -550,7 +550,7 @@
     {
       title: "Pinecone Networking",
       classes: "personalprojects unity csharp ",
-      image: "assets/img/portfolio/portfolio-14.png",
+      image: "assets/img/optimized/portfolio/portfolio-14.png",
       alt: "Pinecone Networking",
       summary: "Developed a custom networking solution for Unity using C# with a <a href=\"https://bennilsson.github.io/\" target=\"_blank\">friend</a>",
       date: "2022",
@@ -561,7 +561,7 @@
     {
       title: "Online Multiplayer Tower Defence",
       classes: "universityprojects unity csharp ",
-      image: "assets/img/portfolio/portfolio-0.jpg",
+      image: "assets/img/optimized/portfolio/portfolio-0.jpg",
       alt: "Online Multiplayer Tower Defence",
       summary: "Developed an online multiplayer tower defence game within Unity using C#.",
       date: "2023",

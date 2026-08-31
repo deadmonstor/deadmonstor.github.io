@@ -3,7 +3,7 @@ window.BLOG_POSTS["acorn2d"] = {
   title: "Building Acorn2D: Tools from a Custom Multiplayer Engine",
   date: "April 2025",
   author: "Josh Mobley",
-  headerImage: "assets/img/portfolio/portfolio-12.png",
+  headerImage: "assets/img/optimized/portfolio/portfolio-12.png",
   description: "Building a 2D game engine from scratch in C++.",
   content: `
 ## Introduction

@@ -3,7 +3,7 @@ window.BLOG_POSTS["roslyn"] = {
   title: "Using Roslyn Source Generators to create a Networking Library",
   date: "May 2025",
   author: "Josh Mobley",
-  headerImage: "assets/img/portfolio/portfolio-14.png",
+  headerImage: "assets/img/optimized/portfolio/portfolio-14.png",
   description: "Roslyn source generators for a networking library.",
   content: `
 ## Introduction
