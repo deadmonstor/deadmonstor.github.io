@@ -2379,3 +2379,22 @@ code {
 	border-color: #777777;
 	text-decoration: none;
 }
+
+/* Keep below-the-fold sections from competing with the hero during first paint. */
+#about,
+#skills,
+#experience,
+#portfolio,
+#testimonial,
+#blog,
+#contact,
+#footer {
+	content-visibility: auto;
+	contain-intrinsic-size: 600px;
+}
+
+.port-desc img,
+.blog-img img {
+	aspect-ratio: 16 / 9;
+	object-fit: cover;
+}

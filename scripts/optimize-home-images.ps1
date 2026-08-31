@@ -1,6 +1,6 @@
 Add-Type -AssemblyName System.Drawing
 
-$outputDirectory = Join-Path $PSScriptRoot '..\assets\img\optimized'
+$outputDirectory = [System.IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\assets\img\optimized'))
 $portfolioOutputDirectory = Join-Path $outputDirectory 'portfolio'
 New-Item -ItemType Directory -Force -Path $outputDirectory, $portfolioOutputDirectory | Out-Null
 
@@ -20,27 +20,28 @@ $jpegCodec = [System.Drawing.Imaging.ImageCodecInfo]::GetImageEncoders() |
     Where-Object { $_.MimeType -eq 'image/jpeg' }
 $quality = New-Object System.Drawing.Imaging.EncoderParameters 1
 $quality.Param[0] = New-Object System.Drawing.Imaging.EncoderParameter(
-    [System.Drawing.Imaging.Encoder]::Quality, [long] 78)
+    [System.Drawing.Imaging.Encoder]::Quality, [long] 70)
 
 foreach ($image in $images) {
-    $sourcePath = Join-Path $PSScriptRoot $image.Source
+    $sourcePath = [System.IO.Path]::GetFullPath((Join-Path $PSScriptRoot $image.Source))
     $outputPath = Join-Path $outputDirectory $image.Output
+    $tempPath = [System.IO.Path]::ChangeExtension($outputPath, '.tmp' + [System.IO.Path]::GetExtension($outputPath))
     $source = [System.Drawing.Image]::FromFile($sourcePath)
     try {
-        $maxWidth = 1600
-        $scale = [Math]::Min(1, $maxWidth / [double]$source.Width)
-        $width = [int]($source.Width * $scale)
-        $height = [int]($source.Height * $scale)
-        $bitmap = New-Object System.Drawing.Bitmap($width, $height)
+        $maxWidth = 1200
+        $scale = [Math]::Min([double]1, [double]$maxWidth / [double]$source.Width)
+        $width = [Math]::Max(1, [int]($source.Width * $scale))
+        $height = [Math]::Max(1, [int]($source.Height * $scale))
+        $bitmap = [System.Drawing.Bitmap]::new($width, $height)
         try {
             $graphics = [System.Drawing.Graphics]::FromImage($bitmap)
             try {
                 $graphics.InterpolationMode = [System.Drawing.Drawing2D.InterpolationMode]::HighQualityBicubic
                 $graphics.DrawImage($source, 0, 0, $width, $height)
         if ($image.Output.EndsWith('.jpg')) {
-            $bitmap.Save($outputPath, $jpegCodec, $quality)
+            $bitmap.Save($tempPath, $jpegCodec, $quality)
         } else {
-            $bitmap.Save($outputPath, [System.Drawing.Imaging.ImageFormat]::Png)
+            $bitmap.Save($tempPath, [System.Drawing.Imaging.ImageFormat]::Png)
         }
             } finally {
                 $graphics.Dispose()
@@ -50,6 +51,11 @@ foreach ($image in $images) {
         }
     } finally {
         $source.Dispose()
+    }
+    if (Test-Path -LiteralPath $tempPath) {
+        Move-Item -LiteralPath $tempPath -Destination $outputPath -Force
+    } else {
+        Write-Warning "Skipped $sourcePath because the optimized image could not be written."
     }
 }
 

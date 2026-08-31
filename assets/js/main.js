@@ -23,11 +23,9 @@
       target: '.navbar-collapse',
       offset: 195
     });
-    $(document).on('ready', function () {
-      $('#text-rotator').rotatetext({
-        fadeSpeed: 500,
-        pauseSpeed: 2000
-      });
+    $('#text-rotator').rotatetext({
+      fadeSpeed: 500,
+      pauseSpeed: 2000
     });
     var arrowBounce = function () {
       var arrow = $(".arrow");
@@ -45,19 +43,6 @@
         scrollTop: $(anchor.attr('href')).offset().top - 50
       }, 1000);
       e.preventDefault();
-    });
-    $('#port-image').mixItUp({
-      animation: {
-        duration: 200
-      }
-    });
-    $('.flexslider').flexslider({
-      animation: "fade",
-      directionNav: false
-    });
-    AOS.init({
-      duration: 1200,
-      once: true,
     });
   });
   const portfolioImages = [
@@ -610,11 +595,22 @@
   document.addEventListener('DOMContentLoaded', function () {
     renderProjects(projectList);
 
-    if (window.$ && $('#port-image').mixItUp) {
-      $('#port-image').mixItUp({
-        animation: { duration: 200 }
+    const filterButtons = document.querySelectorAll('.filter');
+    const projectItems = document.querySelectorAll('#port-image .mix');
+    filterButtons.forEach(button => {
+      button.addEventListener('click', function () {
+        const filter = button.dataset.filter || 'all';
+        filterButtons.forEach(item => {
+          const active = item === button;
+          item.classList.toggle('active', active);
+          item.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+        projectItems.forEach(item => {
+          item.style.display = filter === 'all' || item.matches(filter) ? 'block' : 'none';
+        });
       });
-    }
+    });
+    document.querySelector('.filter.active')?.click();
   });
 
   const experienceList = [

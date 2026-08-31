@@ -29,14 +29,33 @@
 		gtag('config', 'G-QPWGYQJDTC');
 	</script>
 	<link rel="icon" href="assets/img/favicon.ico" type="image/x-icon">
-	<link rel="stylesheet" href="assets/css/bootstrap.min.css">
-	<link rel="stylesheet" href="assets/css/font-awesome.min.css">
-	<link rel="stylesheet" href="assets/css/magnific-popup.css">
-	<link rel="stylesheet" href="assets/css/flexslider.css">
-	<link rel="stylesheet" href="assets/css/aos.css">
-	<link rel="stylesheet" href="assets/css/style.css">
-	<link rel="stylesheet" href="assets/css/style-responsives.css">
-	<link href="https://fonts.googleapis.com/css?family=Hind:600|Lato:300,400&display=swap" rel="stylesheet">
+	<style>
+		body { margin: 0; background: #121212; color: #e0e0e0; font-family: Arial, sans-serif; }
+		#navigation { position: fixed; inset: 0 0 auto; min-height: 72px; z-index: 1000; background: #1e1e1e; border-bottom: 1px solid #333; }
+		#home { position: relative; height: 100vh; min-height: 560px; overflow: hidden; }
+		.home-bg-container, .home-bg { position: absolute; inset: 0; width: 100%; height: 100%; }
+		.home-bg { background-size: cover; background-position: center; background-repeat: no-repeat; }
+		.home-bg-container { z-index: 0; overflow: hidden; }
+		.bg-1 { opacity: 1; z-index: 1; }
+		.overlay { position: relative; z-index: 2; height: 100%; }
+		.home-text { position: absolute; top: 50%; left: 50%; width: 80%; transform: translate(-50%, -50%); text-align: center; }
+		.profile-pic img { width: 170px; height: 170px; border-radius: 50%; border: 3px solid #fff; }
+		.home-text h1 { color: #fff; font-size: clamp(2.2rem, 8vw, 4rem); line-height: 1.2; }
+		.home-text h2 { color: #e0e0e0; }
+		#text-rotator > div { display: none; }
+		#text-rotator > div:first-child { display: block; }
+	</style>
+	<link rel="preload" href="assets/css/bootstrap.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+	<link rel="preload" href="assets/css/font-awesome.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+	<link rel="preload" href="assets/css/style.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+	<link rel="preload" href="assets/css/style-responsives.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+	<noscript>
+		<link rel="stylesheet" href="assets/css/bootstrap.min.css">
+		<link rel="stylesheet" href="assets/css/font-awesome.min.css">
+		<link rel="stylesheet" href="assets/css/style.css">
+		<link rel="stylesheet" href="assets/css/style-responsives.css">
+	</noscript>
+	<link rel="preload" href="https://fonts.googleapis.com/css?family=Hind:600|Lato:300,400&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
 	<meta name="description"
 		content="Joshua Mobley is a UK-based game developer specialising in networked systems, C++, Unreal Engine, Unity, and performance optimisation.">
 	<script type="application/ld+json">{
@@ -75,13 +94,11 @@
 				<div class="row" style="top: 50vh; position: relative;">
 					<div class="col-md-12 text-center">
 						<div class="home-text">
-							<div class="profile-pic" data-aos="fade-zoom-in" data-aos-easing="ease-in-back"
-								data-aos-delay="300" data-aos-offset="0">
-								<img src="assets/img/me.jpg" alt="Joshua Mobley's profile picture" />
+							<div class="profile-pic">
+								<img src="assets/img/me.jpg" width="170" height="170" alt="Joshua Mobley's profile picture" decoding="async" />
 							</div>
 
-							<div data-aos="fade-zoom-in" data-aos-easing="ease-in-back" data-aos-delay="300"
-								data-aos-offset="0">
+							<div>
 								<h1>Hi, I'm Joshua Mobley</h1>
 								<h2 id="text-rotator">
 									<div>Networking Programmer</div>
@@ -167,7 +184,7 @@
 	<section id="portfolio">
 		<div class="container">
 			<div class="row">
-				<div data-aos="fade-up">
+				<div>
 					<div class="col-md-12 text-center">
 						<h2>Projects</h2>
 					</div>
@@ -275,20 +292,21 @@
 			});
 		});
 	</script>
-	<script src="assets/js/jquery.js"></script>
-	<script src="assets/js/bootstrap.min.js"></script>
-	<script src="assets/js/text-rotate.js"></script>
-	<script src="assets/js/numscroller.js"></script>
-	<script src="assets/js/jquery.appear.js"></script>
-	<script src="assets/js/progress-bar.min.js"></script>
-	<script src="assets/js/jquery.mixitup.js"></script>
-	<script src="assets/js/jquery.magnific-popup.min.js"></script>
-	<script src="assets/js/magnific-popup-options.js"></script>
-	<script src="assets/js/jquery.flexslider-min.js"></script>
-	<script src="assets/js/aos.js"></script>
-	<script src="assets/js/blog-posts.js"></script>
-	<script src="assets/js/app.js"></script>
-	<script src="assets/js/main.js"></script>
+	<script defer src="assets/js/jquery.js"></script>
+	<script defer src="assets/js/bootstrap.min.js"></script>
+	<script defer src="assets/js/text-rotate.js"></script>
+	<script defer src="assets/js/posts/s%26box3.js"></script>
+	<script defer src="assets/js/posts/s%26box2.js"></script>
+	<script defer src="assets/js/posts/s%26box.js"></script>
+	<script defer src="assets/js/posts/roslyn.js"></script>
+	<script defer src="assets/js/posts/acorn2d.js"></script>
+	<script defer src="assets/js/posts/gmod.js"></script>
+	<script defer src="assets/js/posts/mario.js"></script>
+	<script defer src="assets/js/posts/mmo.js"></script>
+	<script defer src="assets/js/posts/towerdefence.js"></script>
+	<script defer src="assets/js/posts/01.js"></script>
+	<script defer src="assets/js/app.js"></script>
+	<script defer src="assets/js/main.js"></script>
 </body>
 
 </html>
