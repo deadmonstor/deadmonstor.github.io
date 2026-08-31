@@ -39,7 +39,7 @@ Worlds were like "servers" in the sense that they could be created and destroyed
 *   Service 2: Game Service
 *   Service 3: Chat System
 
-Each service was its own process, meaning that they could be run on different machines or even in different data centers. This allows for scalability and flexibility in the architecture
+Each service was its own process, meaning that they could be run on different machines or even in different data centres. This allows for scalability and flexibility in the architecture.
 
 MainWorldTemplate was used as a login world and so it only had use for the login service. The TownTemplate was used as a game world and so it had use for the game service and chat system. The DungeonTemplate was used as a dungeon world and so it had use for the game service and chat system.
 

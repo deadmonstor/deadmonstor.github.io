@@ -1,6 +1,7 @@
 window.BLOG_POSTS = window.BLOG_POSTS || {};
 window.BLOG_POSTS["deltasnapshot"] = {
-  title: "Optimizing Networked State Sync: A Look at s&box's DeltaSnapshot System",
+  slug: "optimizing-networked-state-sync-a-look-at-s-and-box-s-deltasnapshot-system",
+  title: "Optimising Networked State Sync: A Look at s&box's DeltaSnapshot System",
   date: "June 2026",
   author: "Josh Mobley",
   headerImage: "assets/img/sbox.jpg",
@@ -100,7 +101,7 @@ The problem is that serializing and deserializing that JSON can sometimes take l
 
 I'm currently testing two possible fixes: scaling the acknowledgement timer per slot based on the user's ping and how loaded the server is, or packing the data tighter so serialization doesn't take long enough to trigger the problem in the first place. Still got nothing concrete to report on either yet.
 
-At the moment I am leaning towards both! You can never get too many optimizations, and the more we can do to reduce the amount of data being sent over the network, the better.
+At the moment I am leaning towards both! You can never have too many optimisations, and the more we can do to reduce the amount of data being sent over the network, the better.
 
 ## Looping problem (Scaling)
 

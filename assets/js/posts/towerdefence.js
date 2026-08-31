@@ -1,6 +1,7 @@
 window.BLOG_POSTS = window.BLOG_POSTS || {};
 window.BLOG_POSTS["towerdefence"] = {
-  title: "Online Co-op Tower Defence: Multiplayer & Optimization",
+  slug: "online-co-op-tower-defence-multiplayer-and-optimization",
+  title: "Online Co-op Tower Defence: Multiplayer & Optimisation",
   date: "September 2020",
   author: "Josh Mobley",
   headerImage: "assets/img/optimized/portfolio/portfolio-0.jpg",
@@ -32,8 +33,8 @@ The hierarchy needed to be organized in a specific way to ensure each player had
 
 This structure allowed each player's objects to have the proper authority, which was crucial for synchronized gameplay across the network.
 
-### Performance Optimization
-With multiple players and numerous enemies and projectiles on screen, performance optimization became a priority. I implemented various techniques including:
+### Performance Optimisation
+With multiple players and numerous enemies and projectiles on screen, performance optimisation became a priority. I implemented various techniques including:
 
 *   Object pooling for frequently instantiated objects like bullets and enemies
 *   Efficient network message handling to reduce bandwidth usage
@@ -54,12 +55,12 @@ Some of the technical elements I'm most proud of in this project include:
 
 *   A functional network synchronization system that maintained consistency across clients
 *   Dynamic enemy pathing that could adapt to player-placed towers
-*   A resource management system that balanced tower building with defense needs
+*   A resource management system that balanced tower building with defence needs
 *   A wave generation system that scaled with player count and game progression
 
 ## Conclusion
 This tower defence project was an invaluable learning experience that challenged me to apply both game design principles and technical skills in a practical context. The multiplayer component added significant complexity but also made the final product much more engaging.
 
-The lessons learned here—particularly regarding networking, optimization, and balance—have informed my approach to game development ever since, providing a foundation for more advanced projects.`
+The lessons learned here—particularly regarding networking, optimisation, and balance—have informed my approach to game development ever since, providing a foundation for more advanced projects.`
 };
 

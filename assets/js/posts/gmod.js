@@ -36,7 +36,7 @@ I began by creating simple modifications like custom weapons, tools, and entitie
 *   Game physics and collision detection
 *   User interface design
 *   Network synchronization for multiplayer experiences
-*   Optimization techniques for better performance
+*   Optimisation techniques for better performance
 
 ## Growing with the Community
 What truly accelerated my development was the vibrant GMod community. I joined several development teams where I collaborated with other creators on larger projects. These experiences taught me essential teamwork skills:
@@ -52,8 +52,8 @@ Over the years, I worked on several significant GMod projects
 ## Technical Challenges and Solutions
 Working within GMod presented unique challenges that helped me develop problem-solving skills I still use today:
 
-### Performance Optimization
-GMod servers often host 50+ players simultaneously, making performance optimization critical. I learned to profile code, reduce network traffic, and implement efficient algorithms.
+### Performance Optimisation
+GMod servers often host 50+ players simultaneously, making performance optimisation critical. I learned to profile code, reduce network traffic, and implement efficient algorithms.
 
 ### Networking Challenges
 Synchronizing game state across multiple clients required deep understanding of network architecture. I developed techniques to minimize bandwidth usage while maintaining consistent experiences for all players.

@@ -128,7 +128,7 @@ function loadPosts() {
     const context = { window: { BLOG_POSTS: {} } };
     vm.runInNewContext(fs.readFileSync(path.join(postsDir, file), 'utf8'), context, { filename: file });
     for (const [key, post] of Object.entries(context.window.BLOG_POSTS)) {
-      posts.push({ ...post, key, slug: slugify(post.title) });
+      posts.push({ ...post, key, slug: post.slug || slugify(post.title) });
     }
   }
   return posts.sort((a, b) => Date.parse(b.date) - Date.parse(a.date));

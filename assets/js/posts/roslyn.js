@@ -18,11 +18,11 @@ Here is a quick video of the project
 
 [Roslyn](https://github.com/dotnet/roslyn) is a powerful compiler that allows you to create source generators (You can also create analyzers that will look at your code instead of generating new code) that will create code at compile time. This is amazing to allow people to put attributes on code and make the source generator do the heavy lifting.
 
-In this blog post I will be going over how I used source generators to basically generate the gunk that you wouldnt want programmers to deal with.
+In this blog post I will explain how I used source generators to generate the boilerplate that you wouldn't want programmers to maintain by hand.
 
 ## What is a source generator?
 
-A source generator is a way to generate code at compile time. This means that you can create code that will be generated when you build your project. This is great for creating boilerplate code that you dont want to write yourself.
+A source generator is a way to generate code at compile time. This means that you can create code that is generated when you build your project. This is useful for creating boilerplate code that you don't want to write yourself.
 
 For example, in the context of a Networking Library most of them will allow you to put attributes on top of methods and properties to have them "sync" like this
 
@@ -66,7 +66,7 @@ It will then call the NotifyPropertyChanged function that will then call the Set
 
 ## How does Roslyn work?
 
-Roslyn works by giving you a basic api to read over the tokens that make up a C# file. This is how the compiler understands the file and you can even modify this before it gets sent to be compiled.
+Roslyn gives you APIs for reading the syntax and semantic information that make up a C# file. Source generators can inspect the compilation and add generated code; they do not modify the user's original source files.
 
 It will then give you a syntax tree that you can then walk over and look for the attributes that you want to generate code for. This is done by using the **ISyntaxReceiver** interface that will allow you to look at the nodes in the tree and see if they have the attribute that you are looking for.
 
@@ -125,7 +125,7 @@ ProcessStateMessage(context, compilation, receiver, "NetworkServerPlayerDisconne
 \`\`\`
 
 ## Conclusion
-In conclusion, using Roslyn to generate code is a powerful way to create boilerplate code that you dont want to write yourself. It allows you to create code that is easy to read and understand while also being easy to maintain and became very useful if I ever needed to update the code and didnt want to break all games around it!
+In conclusion, using Roslyn to generate code is a powerful way to create boilerplate code that you don't want to write yourself. It allows you to create code that is easy to read and understand while also being easy to maintain. It became especially useful when I needed to update the code without breaking existing games.
 
 It is a bit of a pain to set up however once you have it set up it is very easy to use.
 

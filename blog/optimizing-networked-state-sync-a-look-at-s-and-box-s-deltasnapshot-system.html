@@ -5,8 +5,7 @@
 	<meta charset="utf-8">
 	<meta http-equiv="X-UA-Compatible" content="IE=edge">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>Optimizing Networked State Sync: A Look at s&amp;box&#39;s DeltaSnapshot System | Joshua Mobley</title>
-	<meta name="robots" content="noindex">
+	<title>Optimising Networked State Sync: A Look at s&amp;box&#39;s DeltaSnapshot System | Joshua Mobley</title>
 	<link rel="canonical" href="https://deadmonstor.github.io/blog/optimizing-networked-state-sync-a-look-at-s-and-box-s-deltasnapshot-system.html">
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -370,16 +369,16 @@
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<meta name="author" content="Joshua Mobley">
-	<meta property="og:title" content="Optimizing Networked State Sync: A Look at s&amp;box&#39;s DeltaSnapshot System | Joshua Mobley">
+	<meta property="og:title" content="Optimising Networked State Sync: A Look at s&amp;box&#39;s DeltaSnapshot System | Joshua Mobley">
 	<meta property="og:description" content="Breaking down how s&amp;box&#39;s engine syncs networked object state efficiently.">
 	<meta property="og:type" content="article">
 	<meta property="og:url" content="https://deadmonstor.github.io/blog/optimizing-networked-state-sync-a-look-at-s-and-box-s-deltasnapshot-system.html">
 	<meta property="og:image" content="https://deadmonstor.github.io/assets/img/sbox.jpg">
 	<meta name="twitter:card" content="summary_large_image">
-	<meta name="twitter:title" content="Optimizing Networked State Sync: A Look at s&amp;box&#39;s DeltaSnapshot System | Joshua Mobley">
+	<meta name="twitter:title" content="Optimising Networked State Sync: A Look at s&amp;box&#39;s DeltaSnapshot System | Joshua Mobley">
 	<meta name="twitter:description" content="Breaking down how s&amp;box&#39;s engine syncs networked object state efficiently.">
 	<meta name="twitter:image" content="https://deadmonstor.github.io/assets/img/sbox.jpg">
-	<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Optimizing Networked State Sync: A Look at s&box's DeltaSnapshot System","description":"Breaking down how s&box's engine syncs networked object state efficiently.","author":{"@type":"Person","name":"Joshua Mobley","url":"https://deadmonstor.github.io/"},"datePublished":"June 2026","image":["https://deadmonstor.github.io/assets/img/sbox.jpg"],"mainEntityOfPage":"https://deadmonstor.github.io/blog/optimizing-networked-state-sync-a-look-at-s-and-box-s-deltasnapshot-system.html"}</script>
+	<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Optimising Networked State Sync: A Look at s&box's DeltaSnapshot System","description":"Breaking down how s&box's engine syncs networked object state efficiently.","author":{"@type":"Person","name":"Joshua Mobley","url":"https://deadmonstor.github.io/"},"datePublished":"June 2026","image":["https://deadmonstor.github.io/assets/img/sbox.jpg"],"mainEntityOfPage":"https://deadmonstor.github.io/blog/optimizing-networked-state-sync-a-look-at-s-and-box-s-deltasnapshot-system.html"}</script>
 </head>
 
 <body>
@@ -401,7 +400,7 @@
 				<div class="row">
 					<div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
 						<div class="post-heading text-center">
-							<h1 class="f-white" id="blog-title">Optimizing Networked State Sync: A Look at s&amp;box&#39;s DeltaSnapshot System</h1>
+							<h1 class="f-white" id="blog-title">Optimising Networked State Sync: A Look at s&amp;box&#39;s DeltaSnapshot System</h1>
 							<span class="meta" id="blog-meta">Posted on June 2026</span>
 						</div>
 					</div>
@@ -413,7 +412,7 @@
 		<div class="container">
 			<div class="row" style="display: flex; flex-wrap: wrap; align-items: stretch;">
 				<div class="col-md-3">
-					<nav class="blog-sidebar" aria-label="Article contents"><h2>On this page</h2><ul class="toc-list"><li><a href="#article">Optimizing Networked State Sync: A Look at s&amp;box&#39;s DeltaSnapshot System</a></li></ul></nav>
+					<nav class="blog-sidebar" aria-label="Article contents"><h2>On this page</h2><ul class="toc-list"><li><a href="#article">Optimising Networked State Sync: A Look at s&amp;box&#39;s DeltaSnapshot System</a></li></ul></nav>
 				</div>
 				<div class="col-md-9 col-sm-12">
 					<div class="post-container" style="margin-top: 40px;">
@@ -490,7 +489,7 @@ public bool TryGetHash( int slot, out ulong hash, float timeNow )
 <p>Currently I'm investigating an issue with this system, so here's a quick rundown. If you've played Garry's Mod, you'll know you can "duplicate" the state of game objects and paste them down later to recreate builds. Right now this works by serializing the object to JSON on the client, then sending that JSON back to the server when you want to paste it down so it can be recreated there.</p>
 <p>The problem is that serializing and deserializing that JSON can sometimes take longer than the 0.25f acknowledgement window on its own, and on top of that, the engine can freeze for a moment while it mounts cloud content. By the time it's finished, the delta system has already decided the prediction expired and re-sends the data, which kicks off the same slow process again, and you end up with a retry storm. This seems to be a bigger problem on linux/wine because of the emulation and it generally taking longer to do things in the engine.</p>
 <p>I'm currently testing two possible fixes: scaling the acknowledgement timer per slot based on the user's ping and how loaded the server is, or packing the data tighter so serialization doesn't take long enough to trigger the problem in the first place. Still got nothing concrete to report on either yet.</p>
-<p>At the moment I am leaning towards both! You can never get too many optimizations, and the more we can do to reduce the amount of data being sent over the network, the better.</p>
+<p>At the moment I am leaning towards both! You can never have too many optimisations, and the more we can do to reduce the amount of data being sent over the network, the better.</p>
 <h2>Looping problem (Scaling)</h2>
 <p>Currently every frame we are looping over all network objects to check if they have changed and need to be sent to the client. This is fine for a small number of objects, but as the number of networked objects increases, this becomes a problem. The loop takes longer and longer to complete.</p>
 <img loading="lazy" decoding="async" src="../assets/img/blog/sbox_profile.png" alt="s&box profile" />

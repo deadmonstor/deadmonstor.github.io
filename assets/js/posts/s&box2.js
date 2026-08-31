@@ -14,7 +14,7 @@ For anyone interested in s&box's networking, I have another blog that goes into 
 
 So someone had pointed this [issue](https://github.com/Facepunch/sbox-public/issues/795) to me that it was possible for an object to get two sync vars out of sync. 
 
-The code itself looked very simple, there is a counter that counts up and a fake boolean that flips between true and false dependant on that counter. The code is below:
+The code itself looked very simple: there is a counter that counts up and a fake boolean that flips between true and false depending on that counter. The code is below:
 \`\`\`csharp
 public sealed class SyncTestComp : Component
 {
@@ -88,7 +88,7 @@ public bool TryGetHash( int slot, out ulong hash, float timeNow )
 }
 \`\`\`
 
-TryGetHash treats an expired prediction as if it didnt get there at all, not that it just didnt get back in time. So the client COULD have recieved the data and been perfectly fine with it, but the server just assumed it didnt get there so it falls back to the last known value that the server knows we have which COULD be the same value we are trying to send. In the instance of true -> false -> true, its very likely that we are sending the same value as the last known value, so it will not send it again, which is why we are missing sync vars.
+TryGetHash treats an expired prediction as if it didn't get there at all, rather than recognising that it simply didn't get back in time. The client could have received the data and processed it correctly, but the server assumes it didn't arrive and falls back to the last known value. That value could be the same as the one we are trying to send. In the true -> false -> true case, it is therefore likely that the value will not be sent again, which is why sync vars go missing.
 
 Examples:
 
@@ -136,7 +136,7 @@ After the changes video:
 
 The PR for this fix is [here](https://github.com/Facepunch/sbox-public/pull/11359)
 
-Currently I am working on trying to introduce dorment objects! This significantly reduces the amount of data that needs to be sent to clients, and also reduces the amount of work the server has to do. 
+Currently I am working on introducing dormant objects. This significantly reduces the amount of data sent to clients and the amount of work the server has to do.
 
 <br>
 

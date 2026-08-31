@@ -24,7 +24,7 @@ Creating a character controller that felt authentic to the original Mario was on
 *   Programming how Mario interacts with different surfaces and enemies
 
 ### Level Design and Tile Systems
-I used tilemap system to efficiently create levels inspired by the original game. This allowed me to:
+I used a tilemap system to efficiently create levels inspired by the original game. This allowed me to:
 
 *   Quickly iterate on level designs
 *   Create collision rules for different tile types
@@ -50,7 +50,7 @@ Through this project, I gained valuable insights into:
 
 *   The importance of "game feel" and how subtle adjustments to movement parameters can dramatically impact player experience
 *   Efficient ways to organize game code for a platformer, with clear separation between input handling, physics calculations, and visual updates
-*   How to analyze and recreate mechanics from existing games
+*   How to analyse and recreate mechanics from existing games
 *   The value of constant playtesting and iteration
 
 ## Conclusion

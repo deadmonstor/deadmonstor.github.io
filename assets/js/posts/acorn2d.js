@@ -11,24 +11,24 @@ Acorn2D is a 2D Multiplayer Engine that [Ben Nilsson](https://bennilsson.github.
 
 If you would like to see more take a look at Ben Nilsson [post](https://bennilsson.github.io/Blog/blog-acorn2d.html) on this same project.
 
-It is a 2D engine that is built on top of [GLFW](https://www.glfw.org/) and [OpenGL](https://www.glfw.org/).
+It is a 2D engine that is built on top of [GLFW](https://www.glfw.org/) and [OpenGL](https://www.opengl.org/).
 
 So why did we make this engine? Well, I wanted to learn how to make a game engine. I have always been interested in game engines and how they work. So we thought we would give it a go and see what we can learn.
 
 ## The projects
 In Acorn there are three projects that are important to understand. The first is the **Engine** project, which contains the engine code. The second is the **TestGame** project, which contains the game code. The third is the **Acorn** project, which contains the editor.
 
-The **Engine** project is a C++ project that contains the engine code (duh). It is a static library that is linked to the **TestGame** project that means that the engine code is compiled into the game executable.
+The **Engine** project is a C++ project that contains the engine code. It is a static library linked to the **TestGame** project, which means that the engine code is compiled into the game executable.
 <!-- The game  -->
 
-## Tracey
-Tracey is a C++ profiler that was amazing to set up. It is a header only library that is very easy to use. It has a very simple API and it is very fast.
+## Tracy
+Tracy is a C++ profiler that was easy to set up. It is a header-only library with a simple API and very little overhead.
 
 The part that got me excited is that you can use it from the website if you have a saved profiling session meaning you can test it against older versions of your code to see if you made an improvement
-[Link to tracey here](https://tracy.nereid.pl/)
+[Link to Tracy](https://tracy.nereid.pl/)
 
-I managed to use it to improve performance up to 2000fps along the way managed to pick up some awesome screnshots
-<img src="assets/img/funny-0.png" class="img-responsive" alt="Tracey profiler showing extremely high frame time spikes in a humorous way">
+I used it to identify performance improvements of up to 2,000 FPS, and captured some useful screenshots along the way.
+<img src="assets/img/funny-0.png" class="img-responsive" alt="Tracy profiler showing extremely high frame time spikes in a humorous way">
 
 <!-- aixlog -->
 ## Aixlog
