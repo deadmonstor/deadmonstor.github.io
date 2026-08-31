@@ -532,7 +532,7 @@
       summary: "Developed a custom 2D multiplayer engine using C++",
       date: "2024",
       links: [
-        { url: "blog/building-acorn2d-tools-from-a-custom-multiplayer-engine.html", text: "Read More" }
+        { url: "blog/building-acorn2d-tools-from-a-custom-multiplayer-engine.html", text: "Read Acorn2D article" }
       ]
     },
     {
@@ -543,7 +543,7 @@
       summary: "Developed a multiple backend system for creating a game with C# backend and Unity frontend.",
       date: "2023",
       links: [
-        { url: "blog/designing-a-scalable-mmo-my-final-year-project.html", text: "Read More" }
+        { url: "blog/designing-a-scalable-mmo-my-final-year-project.html", text: "Read MMO backend article" }
       ]
     },
     {
@@ -563,7 +563,7 @@
       summary: "Developed a custom networking solution for Unity using C# with a <a href=\"https://bennilsson.github.io/\" target=\"_blank\">friend</a>",
       date: "2022",
       links: [
-        { url: "blog/using-roslyn-source-generators-to-create-a-networking-library.html", text: "Read More" }
+        { url: "blog/using-roslyn-source-generators-to-create-a-networking-library.html", text: "Read Roslyn article" }
       ]
     },
     {
@@ -574,7 +574,7 @@
       summary: "Developed an online multiplayer tower defence game within Unity using C#.",
       date: "2023",
       links: [
-        { url: "blog/online-co-op-tower-defence-multiplayer-and-optimization.html", text: "Read More" }
+        { url: "blog/online-co-op-tower-defence-multiplayer-and-optimization.html", text: "Read tower defence article" }
       ]
     },
     {
@@ -585,7 +585,7 @@
       summary: "Created custom content for Garry's Mod using Lua.",
       date: "2015",
       links: [
-        { url: "blog/how-garrys-mod-kickstarted-my-game-dev-journey.html", text: "Read More" }
+        { url: "blog/how-garrys-mod-kickstarted-my-game-dev-journey.html", text: "Read Garry's Mod article" }
       ]
     }
   ];

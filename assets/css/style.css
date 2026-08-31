@@ -572,7 +572,7 @@ body {
 	margin-top: 30px;
 }
 
-.home-text h3 {
+.home-text h2 {
 	color: #dbdbdb;
 	letter-spacing: 2px;
 }
@@ -1880,7 +1880,7 @@ code {
 	}
 }
 
-.meme-mode .home-text h3 {
+.meme-mode .home-text h2 {
 	color: #ffea00 !important;
 	text-shadow: 2px 2px 0 #000, 4px 4px 0 #ff69b4;
 	font-size: 2.2em !important;
