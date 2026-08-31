@@ -23,13 +23,6 @@
       target: '.navbar-collapse',
       offset: 195
     });
-    var parallax = function () {
-      $(window).stellar();
-    };
-
-    $(function () {
-      parallax();
-    });
     $(document).on('ready', function () {
       $('#text-rotator').rotatetext({
         fadeSpeed: 500,
@@ -86,7 +79,6 @@
       'z-index': 1
     });
     $bg2.css({
-      'background-image': `url('${portfolioImages[next]}')`,
       'opacity': 0,
       'z-index': 0
     });

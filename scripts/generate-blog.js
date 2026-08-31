@@ -158,7 +158,7 @@ function renderPage(post, posts, baseTemplate) {
   const article = configureYoutubeEmbeds(markdownToHtml(post.content))
     .replace(/<img(?![^>]*\bloading=)/g, '<img loading="lazy" decoding="async"');
   const header = `\t<div id="header" style="background-image: url('${post.headerImage}'); position: relative; margin-top: 90px;">\n\t\t<div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(20,20,20,0.85); z-index: 1;"></div>\n\t\t<div class="overlay-blog" style="position: relative; z-index: 2;">\n\t\t\t<div class="container"><div class="row"><div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">\n\t\t\t\t<div class="post-heading text-center"><h1 class="f-white" id="blog-title">${escapeHtml(post.title)}</h1><span class="meta" id="blog-meta">Posted on ${escapeHtml(post.date)}</span></div>\n\t\t\t</div></div></div>\n\t\t</div>\n\t</div>`;
-  const sidebar = `<nav class="blog-sidebar" aria-label="Article contents"><h4>On this page</h4><ul class="toc-list"><li><a href="#article">${escapeHtml(post.title)}</a></li></ul></nav>`;
+  const sidebar = `<nav class="blog-sidebar" aria-label="Article contents"><h2>On this page</h2><ul class="toc-list"><li><a href="#article">${escapeHtml(post.title)}</a></li></ul></nav>`;
   const otherPosts = relatedPosts(posts, post);
   let page = baseTemplate
     .replace(/<title>[^<]*<\/title>/, `<title>${title}</title>`)
