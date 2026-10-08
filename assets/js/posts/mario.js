@@ -1,5 +1,6 @@
 window.BLOG_POSTS = window.BLOG_POSTS || {};
 window.BLOG_POSTS["mario"] = {
+  hidden: true,
   title: "Mario: A Platformer Remake in SDL",
   date: "February 2023",
   author: "Josh Mobley",

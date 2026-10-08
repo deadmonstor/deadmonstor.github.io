@@ -377,7 +377,7 @@
       '01': 'object-pooling-in-multiplayer-performance-and-pitfalls',
       mario: 'mario-a-platformer-remake-in-sdl',
       towerdefence: 'online-co-op-tower-defence-multiplayer-and-optimization',
-      gmod: 'how-garrys-mod-kickstarted-my-game-dev-journey',
+      gmod: 'how-garry-s-mod-kickstarted-my-game-dev-journey',
       mmo: 'designing-a-scalable-mmo-my-final-year-project',
       roslyn: 'using-roslyn-source-generators-to-create-a-networking-library',
       acorn2d: 'building-acorn2d-tools-from-a-custom-multiplayer-engine'
@@ -387,7 +387,7 @@
 
   function getDynamicBlogPosts() {
     if (!window.BLOG_POSTS) return [];
-    return Object.entries(window.BLOG_POSTS).map(([key, post]) => ({
+    return Object.entries(window.BLOG_POSTS).filter(([, post]) => !post.hidden).map(([key, post]) => ({
       title: post.title,
       description: post.description,
       image: post.headerImage,
@@ -567,7 +567,7 @@
       summary: "Created Lua content for Garry's Mod that reached thousands of players.",
       date: "2015",
       links: [
-        { url: "blog/how-garrys-mod-kickstarted-my-game-dev-journey.html", text: "Read Garry's Mod article" }
+        { url: "blog/how-garry-s-mod-kickstarted-my-game-dev-journey.html", text: "Read Garry's Mod article" }
       ]
     }
   ];
@@ -646,11 +646,23 @@
 
   const experienceList = [
     {
-      date: "2024 – Present",
+      date: "August 2026 – Present",
+      company: "Flix Interactive",
+      companyUrl: "https://www.flixinteractive.com/",
+      title: "Software Engineer Level 2",
+      description: "Networked gameplay systems and performance work, focusing on CPU, memory, and bandwidth costs.",
+      links: [
+        { url: "https://www.seaofthieves.com/", text: "Sea of Thieves" },
+        { url: "https://store.steampowered.com/app/2968420/PowerWash_Simulator_2/", text: "PowerWash Simulator 2" },
+        { url: "https://www.flixinteractive.com/", text: "Flix Interactive" }
+      ]
+    },
+    {
+      date: "2024 – July 2026",
       company: "Flix Interactive",
       companyUrl: "https://www.flixinteractive.com/",
       title: "Software Engineer Level 1",
-      description: "Building and optimising networked gameplay systems for major game updates while working within strict CPU, memory, and bandwidth budgets.",
+      description: "Worked on Sea of Thieves and PowerWash Simulator 2, using C++ and Unreal Engine alongside C# and Unity.",
       links: [
         { url: "https://www.seaofthieves.com/", text: "Sea of Thieves" },
         { url: "https://store.steampowered.com/app/2968420/PowerWash_Simulator_2/", text: "PowerWash Simulator 2" },
@@ -672,7 +684,7 @@
       company: "Flix Interactive",
       companyUrl: "https://www.flixinteractive.com/",
       title: "Junior Engineer",
-      description: "Contributed to major Sea of Thieves updates in C++ and Unreal Engine, with a focus on networking, performance, and engine modifications.",
+      description: "C++ and Unreal Engine work on Sea of Thieves, including networking, performance, and engine changes.",
       links: [
         { url: "https://www.seaofthieves.com/", text: "Sea of Thieves" }
       ]
@@ -682,7 +694,7 @@
       company: "Playground Games",
       companyUrl: "https://www.playground-games.com/",
       title: "Associate Engineer (Placement)",
-      description: "Built and maintained cross-project C# and WPF tools for Fable, collaborating with content creators to improve workflows and fix bugs.",
+      description: "C# and WPF tools for Fable. Worked with content creators to improve workflows and fix bugs.",
       links: [
         { url: "https://www.playground-games.com/", text: "Playground Games" },
         { url: "https://www.xbox.com/en-GB/games/fable", text: "Fable" }
@@ -693,7 +705,7 @@
       company: "Staffordshire University",
       companyUrl: "https://www.staffs.ac.uk/",
       title: "BSc Computer Games Development",
-      description: "Developed diverse projects: MMO backend, mobile/console games (C++/C#, Unreal/Unity), networked AI, OpenGL, and engine development.",
+      description: "Studied game development in C++ and C#. Projects included an MMO backend, multiplayer games, networked AI, and OpenGL.",
       links: [
         { url: "blog/designing-a-scalable-mmo-my-final-year-project.html", text: "MMO Backend" },
         { url: "blog/online-co-op-tower-defence-multiplayer-and-optimization.html", text: "Tower Defence" }
@@ -704,16 +716,22 @@
       company: "Garry's Mod",
       companyUrl: "https://gmod.facepunch.com/",
       title: "Personal projects",
-      description: "Created custom Garry's Mod content in Lua that reached thousands of players and formed the foundation of my game development career.",
+      description: "Built Lua scripts and custom content for Garry's Mod, used by thousands of players.",
       links: [
-        { url: "blog/how-garrys-mod-kickstarted-my-game-dev-journey.html", text: "Garry's Mod Content" }
+        { url: "blog/how-garry-s-mod-kickstarted-my-game-dev-journey.html", text: "Garry's Mod Content" }
       ]
     }
   ];
 
   function parseExperienceDate(dateStr) {
     if (!dateStr) return 0;
-    if (dateStr.toLowerCase().includes('present')) return Date.now();
+    if (dateStr.toLowerCase().includes('present')) return Number.MAX_SAFE_INTEGER;
+    const endDate = dateStr.split('–').pop().trim();
+    const monthYearMatch = endDate.match(/^([A-Za-z]+) (\d{4})$/);
+    if (monthYearMatch) {
+      const timestamp = Date.parse(`1 ${endDate}`);
+      if (!Number.isNaN(timestamp)) return timestamp;
+    }
     const yearMatch = dateStr.match(/(\d{4})/g);
     if (yearMatch && yearMatch.length > 0) {
       return new Date(parseInt(yearMatch[yearMatch.length - 1]), 11, 31).getTime();
@@ -725,29 +743,37 @@
     const container = document.getElementById('experience-list');
     if (!container) return;
     const sorted = experiences.slice().sort((a, b) => parseExperienceDate(b.date) - parseExperienceDate(a.date));
-    let html = '<div id="experience-timeline">';
+    const groups = new Map();
     sorted.forEach(exp => {
-      let icon = 'fa-briefcase';
-      if (exp.company && exp.company.toLowerCase().includes('university')) icon = 'fa-graduation-cap';
-      if (exp.company && exp.company.toLowerCase().includes('personal')) icon = 'fa-user';
-      if (exp.title && exp.title.toLowerCase().includes('developer')) icon = 'fa-code';
-      html += `
-          <div class="vtimeline-point">
-            <div class="vtimeline-icon"><i class="fa ${icon}"></i></div>
-            <div class="vtimeline-block">
-              <span class="vtimeline-date">${exp.date}</span>
-              <div data-date="${exp.date}" class="vtimeline-content">
-            <h3>${exp.companyUrl ? `<a target=\"_blank\" rel=\"noopener noreferrer\" href=\"${exp.companyUrl}\">${exp.company}</a>` : exp.company}</h3>
-                ${exp.title ? `<h4 class="vtimeline-title">${exp.title}</h4>` : ''}
-                <p>${exp.description}</p>
-                ${exp.links && exp.links.length ? `<div class='exp-blog-links'>Related Links: ${exp.links.map(link => `<a href="${link.url}" ${link.url.startsWith("https://") ? "target=\"_blank\" rel=\"noopener noreferrer\"" : ""} class="exp-blog-button">${link.text}</a>`).join(' ')}</div>` : ''}
-              </div>
-            </div>
-          </div>
-        `;
+      const key = exp.companyUrl || exp.company;
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push(exp);
     });
-    html += '</div>';
-    container.innerHTML = html;
+    container.innerHTML = `<div class="experience-cards">${Array.from(groups.values()).map(roles => {
+      const company = roles[0];
+      const links = new Map();
+      roles.forEach(role => (role.links || []).forEach(link => {
+        if (link.url !== company.companyUrl) links.set(link.url, link);
+      }));
+      return `
+        <article class="experience-card">
+          <header class="experience-company">
+            <h3>${company.companyUrl ? `<a href="${company.companyUrl}" target="_blank" rel="noopener noreferrer">${company.company}</a>` : company.company}</h3>
+          </header>
+          <div class="experience-roles">
+            ${roles.map(role => `
+              <div class="experience-role">
+                <div class="experience-role-heading">
+                  <h4>${role.title}</h4>
+                  <span class="experience-date">${role.date}</span>
+                </div>
+                <p>${role.description}</p>
+              </div>
+            `).join('')}
+          </div>
+          ${links.size ? `<nav class="experience-links" aria-label="${company.company} projects and articles">${Array.from(links.values()).map(link => `<a href="${link.url}" ${/^https?:\/\//i.test(link.url) ? 'target="_blank" rel="noopener noreferrer"' : ''}>${link.text}</a>`).join('')}</nav>` : ''}
+        </article>`;
+    }).join('')}</div>`;
   }
 
   document.addEventListener('DOMContentLoaded', function () {

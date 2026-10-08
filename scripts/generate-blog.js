@@ -135,7 +135,7 @@ function loadPosts() {
 }
 
 function relatedPosts(posts, current) {
-  const cards = posts.filter(post => post.key !== current.key).slice(0, 6);
+  const cards = posts.filter(post => !post.hidden && post.key !== current.key).slice(0, 6);
   let html = '';
   cards.forEach((post, index) => {
     if (index % 3 === 0) {
@@ -188,7 +188,7 @@ for (const post of posts) {
   fs.writeFileSync(path.join(outputDir, `${post.slug}.html`), renderPage(post, posts, template));
 }
 
-const urls = [siteUrl + '/', siteUrl + '/blog.html', ...posts.map(post => `${siteUrl}/blog/${post.slug}.html`)];
+const urls = [siteUrl + '/', siteUrl + '/blog.html', ...posts.filter(post => !post.hidden).map(post => `${siteUrl}/blog/${post.slug}.html`)];
 fs.writeFileSync(path.join(root, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(url => `  <url><loc>${url}</loc></url>`).join('\n')}\n</urlset>\n`);
 fs.writeFileSync(path.join(root, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${siteUrl}/sitemap.xml\n`);
 console.log(`Generated ${posts.length} blog pages, sitemap.xml, and robots.txt.`);

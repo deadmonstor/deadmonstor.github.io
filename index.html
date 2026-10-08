@@ -30,7 +30,7 @@
 	</script>
 	<link rel="icon" href="assets/img/favicon.ico" type="image/x-icon">
 	<style>
-		body { margin: 0; background: #121212; color: #e0e0e0; font-family: Arial, sans-serif; }
+		body { margin: 0; background: #121212; color: #e0e0e0; font-family: 'Lato', sans-serif; }
 		#navigation { position: fixed; inset: 0 0 auto; min-height: 72px; z-index: 1000; background: #1e1e1e; border-bottom: 1px solid #333; }
 		#home { position: relative; height: 100vh; min-height: 560px; overflow: hidden; }
 		.home-bg-container, .home-bg { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -47,15 +47,15 @@
 	</style>
 	<link rel="preload" href="assets/css/bootstrap.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
 	<link rel="preload" href="assets/css/font-awesome.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-	<link rel="preload" href="assets/css/style.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+	<link rel="preload" href="assets/css/style.css?v=20261008-6" as="style" onload="this.onload=null;this.rel='stylesheet'">
 	<link rel="preload" href="assets/css/style-responsives.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
 	<noscript>
 		<link rel="stylesheet" href="assets/css/bootstrap.min.css">
 		<link rel="stylesheet" href="assets/css/font-awesome.min.css">
-		<link rel="stylesheet" href="assets/css/style.css">
+		<link rel="stylesheet" href="assets/css/style.css?v=20261008-6">
 		<link rel="stylesheet" href="assets/css/style-responsives.css">
 	</noscript>
-	<link rel="preload" href="https://fonts.googleapis.com/css?family=Hind:600|Lato:300,400&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+	<link rel="preload" href="https://fonts.googleapis.com/css?family=Lato:300,400,700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
 	<meta name="description"
 		content="Joshua Mobley is a UK-based game developer specialising in networked systems, C++, Unreal Engine, Unity, and performance optimisation.">
 	<script type="application/ld+json">{
@@ -120,34 +120,26 @@
 	</div>
 	<section id="about">
 		<div class="container">
-			<div class="row">
-
-				<div class="description col-md-6 col-sm-6 col-xs-12 text-center center">
+				<div class="about-copy">
 					<h2>About me</h2>
-					<h3>Game Developer based in the UK</h3>
-					<p>Currently an Engineer @ Flix Interactive.<br>
-						I specialise in networked systems, performance optimisation, and game development tooling.</p>
-					<p>
+					<h3>Software Engineer Level 2</h3>
+					<p class="about-role">Flix Interactive <span aria-hidden="true">-</span> Based in the UK</p>
+					<p class="about-summary">I specialise in networked systems, performance optimisation, and game development tooling.</p>
+					<p class="about-actions">
 						<a target="_blank" rel="noopener noreferrer" href="assets/CV.pdf"
-							class="btn btn-dark with-arrow"
-							aria-label="Open resume (CV) PDF in a new tab">Download Resume
-							(CV)
-							<i class="fa fa-download"></i>
+							class="btn btn-dark about-cv"
+							aria-label="Open CV PDF in a new tab"><i class="fa fa-download" aria-hidden="true"></i> Download CV
 						</a>
 					</p>
-				</div>
-
-				<div class="description col-md-6 col-sm-6 col-xs-12 text-center center">
-					<ul class="social-icons about-social-icons">
+					<ul class="about-social-icons" aria-label="Social profiles">
 						<li><a target="_blank" href="https://www.linkedin.com/in/joshua-mobley/"
-								rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa fa-linkedin"></i></a> -
-							LinkedIn</li>
+								rel="noopener noreferrer"><i class="fa fa-linkedin" aria-hidden="true"></i> LinkedIn</a></li>
 						<li><a target="_blank" href="https://twitter.com/deadmonstors" rel="noopener noreferrer"
-								aria-label="Twitter"><i class="fa fa-twitter"></i></a> - Twitter</li>
+								><i class="fa fa-twitter" aria-hidden="true"></i> Twitter</a></li>
 						<li><a target="_blank" href="https://github.com/deadmonstor" rel="noopener noreferrer"
-								aria-label="GitHub"><i class="fa fa-github"></i><span class="sr-only">GitHub</span></a> - GitHub</li>
+								><i class="fa fa-github" aria-hidden="true"></i> GitHub</a></li>
 						<li><a target="_blank" href="https://steamcommunity.com/id/deadmonstor"
-								rel="noopener noreferrer" aria-label="Steam"><i class="fa fa-steam"></i></a> - Steam
+								rel="noopener noreferrer"><i class="fa fa-steam" aria-hidden="true"></i> Steam</a>
 						</li>
 					</ul>
 				</div>
@@ -161,7 +153,6 @@
 			<div class="row">
 			<div class="mySkills text-center">
 				<h2>Core skills</h2>
-			</div>
 		</div>
 
 			<div class="row text-center">
@@ -177,13 +168,8 @@
 	</section>
 	<section id="experience">
 		<div class="container">
-			<div class="row">
-				<div class="col-md-12 text-center">
-					<h2>Experience</h2>
-				</div>
-
-				<div id="experience-list"></div>
-			</div>
+			<h2>Experience</h2>
+			<div id="experience-list"></div>
 		</div>
 	</section>
 	<section id="portfolio">
@@ -314,12 +300,12 @@
 	<script defer src="assets/js/posts/roslyn.js"></script>
 	<script defer src="assets/js/posts/acorn2d.js"></script>
 	<script defer src="assets/js/posts/gmod.js"></script>
-	<script defer src="assets/js/posts/mario.js"></script>
+	<script defer src="assets/js/posts/mario.js?v=20261008"></script>
 	<script defer src="assets/js/posts/mmo.js"></script>
 	<script defer src="assets/js/posts/towerdefence.js"></script>
 	<script defer src="assets/js/posts/01.js"></script>
 	<script defer src="assets/js/app.js"></script>
-	<script defer src="assets/js/main.js"></script>
+	<script defer src="assets/js/main.js?v=20261008-5"></script>
 </body>
 
 </html>
