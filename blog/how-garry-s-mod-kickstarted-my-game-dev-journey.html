@@ -5,7 +5,7 @@
 	<meta charset="utf-8">
 	<meta http-equiv="X-UA-Compatible" content="IE=edge">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>How Garry&#39;s Mod Kickstarted My Game Dev Journey | Joshua Mobley</title>
+	<title>How Garry&#39;s Mod kick started my love for game development | Joshua Mobley</title>
 	<link rel="canonical" href="https://deadmonstor.github.io/blog/how-garry-s-mod-kickstarted-my-game-dev-journey.html">
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -418,16 +418,16 @@
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<meta name="author" content="Joshua Mobley">
-	<meta property="og:title" content="How Garry&#39;s Mod Kickstarted My Game Dev Journey | Joshua Mobley">
+	<meta property="og:title" content="How Garry&#39;s Mod kick started my love for game development | Joshua Mobley">
 	<meta property="og:description" content="My experience scripting in Garry&#39;s Mod.">
 	<meta property="og:type" content="article">
 	<meta property="og:url" content="https://deadmonstor.github.io/blog/how-garry-s-mod-kickstarted-my-game-dev-journey.html">
 	<meta property="og:image" content="https://deadmonstor.github.io/assets/img/gmod_background.jpg">
 	<meta name="twitter:card" content="summary_large_image">
-	<meta name="twitter:title" content="How Garry&#39;s Mod Kickstarted My Game Dev Journey | Joshua Mobley">
+	<meta name="twitter:title" content="How Garry&#39;s Mod kick started my love for game development | Joshua Mobley">
 	<meta name="twitter:description" content="My experience scripting in Garry&#39;s Mod.">
 	<meta name="twitter:image" content="https://deadmonstor.github.io/assets/img/gmod_background.jpg">
-	<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How Garry's Mod Kickstarted My Game Dev Journey","description":"My experience scripting in Garry's Mod.","author":{"@type":"Person","name":"Joshua Mobley","url":"https://deadmonstor.github.io/"},"datePublished":"March 2023","image":["https://deadmonstor.github.io/assets/img/gmod_background.jpg"],"mainEntityOfPage":"https://deadmonstor.github.io/blog/how-garry-s-mod-kickstarted-my-game-dev-journey.html"}</script>
+	<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How Garry's Mod kick started my love for game development","description":"My experience scripting in Garry's Mod.","author":{"@type":"Person","name":"Joshua Mobley","url":"https://deadmonstor.github.io/"},"datePublished":"October 2020","image":["https://deadmonstor.github.io/assets/img/gmod_background.jpg"],"mainEntityOfPage":"https://deadmonstor.github.io/blog/how-garry-s-mod-kickstarted-my-game-dev-journey.html"}</script>
 </head>
 
 <body class="blog-page">
@@ -449,8 +449,8 @@
 				<div class="row">
 					<div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
 						<div class="post-heading text-center">
-							<h1 class="f-white" id="blog-title">How Garry&#39;s Mod Kickstarted My Game Dev Journey</h1>
-							<span class="meta" id="blog-meta">Posted on March 2023</span>
+							<h1 class="f-white" id="blog-title">How Garry&#39;s Mod kick started my love for game development</h1>
+							<span class="meta" id="blog-meta">Posted on October 2020</span>
 						</div>
 					</div>
 				</div>
@@ -461,51 +461,19 @@
 		<div class="container">
 			<div class="row" style="display: flex; flex-wrap: wrap; align-items: stretch;">
 				<div class="col-md-3">
-					<nav class="blog-sidebar" aria-label="Article contents"><h2>On this page</h2><ul class="toc-list"><li><a href="#article">How Garry&#39;s Mod Kickstarted My Game Dev Journey</a></li></ul></nav>
+					<nav class="blog-sidebar" aria-label="Article contents"><h2>On this page</h2><ul class="toc-list"><li><a href="#article">How Garry&#39;s Mod kick started my love for game development</a></li></ul></nav>
 				</div>
 				<div class="col-md-9 col-sm-12">
 					<div class="post-container" style="margin-top: 40px;">
-						<article class="post-content" id="article"><h2>The Beginning of a Journey</h2>
-<p>My programming journey began in 2013 when I discovered Garry's Mod (GMod), a sandbox modification for Valve's Source engine. What started as simple in-game experimentation quickly evolved into a passion for creating custom content and scripts that would enhance the gaming experience for myself and thousands of other players.</p>
-<h2>Learning Through Creating</h2>
-<p>Garry's Mod uses Lua as its scripting language, which became my first programming language. Despite having no formal programming education at the time, I taught myself through online resources, community forums, and a lot of trial and error. The immediate visual feedback loop of GMod made it an ideal learning environment—I could see my code's effects in real-time within the game world.</p>
-<pre><code class="language-lua">-- Example of a simple Garry&#39;s Mod entity spawn function
-function SpawnProp(ply, model)
-	if (!ply:IsAdmin()) then return end
-	
-	local prop = ents.Create(&quot;prop_physics&quot;)
-	prop:SetModel(model)
-	prop:SetPos(ply:GetEyeTrace().HitPos)
-	prop:Spawn()
-	
-	return prop
-end
-concommand.Add(&quot;spawn_prop&quot;, function(ply, cmd, args)
-	SpawnProp(ply, args[1] or &quot;models/props_c17/oildrum001.mdl&quot;)
-end)</code></pre>
-<h3>My First Projects</h3>
-<p>I began by creating simple modifications like custom weapons, tools, and entities. These early projects taught me the basics of:</p>
-<ul><li>Object-oriented programming concepts</li><li>Game physics and collision detection</li><li>User interface design</li><li>Network synchronization for multiplayer experiences</li><li>Optimisation techniques for better performance</li></ul>
-<h2>Growing with the Community</h2>
-<p>What truly accelerated my development was the vibrant GMod community. I joined several development teams where I collaborated with other creators on larger projects. These experiences taught me essential teamwork skills:</p>
-<ul><li>Version control using SVN and later Git</li><li>Code review practices</li><li>Documentation writing</li><li>Balancing feature implementation with performance considerations</li></ul>
-<h3>Major Projects and Achievements</h3>
-<p>Over the years, I worked on several significant GMod projects</p>
-<h2>Technical Challenges and Solutions</h2>
-<p>Working within GMod presented unique challenges that helped me develop problem-solving skills I still use today:</p>
-<h3>Performance Optimisation</h3>
-<p>GMod servers often host 50+ players simultaneously, making performance optimisation critical. I learned to profile code, reduce network traffic, and implement efficient algorithms.</p>
-<h3>Networking Challenges</h3>
-<p>Synchronizing game state across multiple clients required deep understanding of network architecture. I developed techniques to minimize bandwidth usage while maintaining consistent experiences for all players.</p>
-<h2>Impact on My Career Path</h2>
-<p>The skills I gained from GMod development directly impacted my career trajectory:</p>
-<ul><li>It solidified my decision to pursue a degree in Computer Games Development</li><li>The portfolio of GMod projects helped me secure my first industry internship</li><li>Problem-solving approaches I developed have been invaluable in professional game development</li><li>Community management experience provided soft skills that complemented my technical abilities</li></ul>
-<h2>Lasting Lessons</h2>
-<p>Looking back, GMod provided me with far more than just programming knowledge:</p>
-<ul><li><strong>Self-directed learning:</strong> I developed the ability to research and teach myself new concepts</li><li><strong>Community collaboration:</strong> Working with others toward shared creative goals</li><li><strong>User-focused design:</strong> Creating content with the end user's experience as the priority</li><li><strong>Iterative development:</strong> The value of continuous improvement through feedback and refinement</li></ul>
-<h2>Conclusion</h2>
-<p>Garry's Mod was far more than a game for me—it was the foundation upon which I built my programming career. The hands-on experience, community collaboration, and creative freedom it provided set me on the path to becoming a professional game developer.</p>
-<p>Today, when I work on complex systems at professional studios, I still find myself drawing on lessons I learned creating Lua scripts for GMod all those years ago. It stands as a testament to how powerful game modding can be as an entry point into programming and game development.</p></article>
+						<article class="post-content" id="article"><p>In the last 5 years I have been creating Garry's Mod content as a modder of the game, and I can say that this is what cemented the love for game dev. Here is why.</p>
+<p>Growing up I had a love for creating things and breaking things that other people had done. While my code was awful I am going to show some of it.</p>
+<h2>My first HUD</h2>
+<p>5 years ago I started making a HUD/UI for a gamemode called DarkRP, this was a roleplaying gamemode which allowed people to play as jobs and make money. <a href="https://github.com/deadmonstor/HUD/blob/master/addons/darkrpmod/modules/hudreplacement.lua">This is the code for that</a>.</p>
+<p>I have come a long way and while a lot of what I have done is lost in the void I can remember writing this code and feeling so proud, the same proud I feel when I look back at what I have done recently.</p>
+<h2>3 years down the line</h2>
+<p>3 years down the line I was still coding lua scripts but this time I was getting the hang of it properly and allowing myself to make custom content that people wanted. So I made a GitHub with my most wanted scripts, even going as far as making some of them public on the Steam Workshop.</p>
+<ul><li><a href="https://github.com/deadmonstor/lua-scripts">My lua scripts on GitHub</a></li><li><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=587066456">Rainbow Physgun on the Steam Workshop</a></li><li><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=716564019">Another one of my Workshop addons</a></li></ul>
+<p>I am very thankful for the route that I have taken over the past 5/6 years and I am hoping to keep going.</p></article>
 					</div>
 				</div>
 			</div>
@@ -521,7 +489,7 @@ end)</code></pre>
 				</div>
 			</div>
 			<br>
-			<div class="row"><div class="col-md-4 col-sm-6"><div class="blog-item"><a href="investigating-the-missing-sync-vars-in-s-and-box-s-deltasnapshot-system.html" class="blog-img"><img src="../assets/img/blog/sbox_2.png" alt="Investigating the missing sync vars in s&amp;box&#39;s DeltaSnapshot System" loading="lazy" decoding="async"></a><div class="blog-desc"><h4>Investigating the missing sync vars in s&amp;box&#39;s DeltaSnapshot System</h4><p>Investigating an issue with s&amp;box&#39;s DeltaSnapshot system where some sync vars are not being sent to clients.</p><a href="investigating-the-missing-sync-vars-in-s-and-box-s-deltasnapshot-system.html" aria-label="Investigating the missing sync vars in s&amp;box&#39;s DeltaSnapshot System: View Blog" class="btn btn-dark blog-removeunderline">View Blog</a></div></div></div><div class="col-md-4 col-sm-6"><div class="blog-item"><a href="object-leaking-via-initial-snapshots-in-s-and-box.html" class="blog-img"><img src="../assets/img/blog/sbox_3.jpg" alt="Object leaking via Initial Snapshots in s&amp;box" loading="lazy" decoding="async"></a><div class="blog-desc"><h4>Object leaking via Initial Snapshots in s&amp;box</h4><p>Investigating how objects can leak to clients via Initial Snapshots in s&amp;box.</p><a href="object-leaking-via-initial-snapshots-in-s-and-box.html" aria-label="Object leaking via Initial Snapshots in s&amp;box: View Blog" class="btn btn-dark blog-removeunderline">View Blog</a></div></div></div><div class="col-md-4 col-sm-6"><div class="blog-item"><a href="optimizing-networked-state-sync-a-look-at-s-and-box-s-deltasnapshot-system.html" class="blog-img"><img src="../assets/img/sbox.jpg" alt="Optimising Networked State Sync: A Look at s&amp;box&#39;s DeltaSnapshot System" loading="lazy" decoding="async"></a><div class="blog-desc"><h4>Optimising Networked State Sync: A Look at s&amp;box&#39;s DeltaSnapshot System</h4><p>Breaking down how s&amp;box&#39;s engine syncs networked object state efficiently.</p><a href="optimizing-networked-state-sync-a-look-at-s-and-box-s-deltasnapshot-system.html" aria-label="Optimising Networked State Sync: A Look at s&amp;box&#39;s DeltaSnapshot System: View Blog" class="btn btn-dark blog-removeunderline">View Blog</a></div></div></div></div><div class="row related-blog-row"><div class="col-md-4 col-sm-6"><div class="blog-item"><a href="designing-a-scalable-mmo-my-final-year-project.html" class="blog-img"><img src="../assets/img/optimized/portfolio/portfolio-9.jpg" alt="Designing a Scalable MMO: My Final Year Project" loading="lazy" decoding="async"></a><div class="blog-desc"><h4>Designing a Scalable MMO: My Final Year Project</h4><p>Building a multiplayer online game for my final year project.</p><a href="designing-a-scalable-mmo-my-final-year-project.html" aria-label="Designing a Scalable MMO: My Final Year Project: View Blog" class="btn btn-dark blog-removeunderline">View Blog</a></div></div></div><div class="col-md-4 col-sm-6"><div class="blog-item"><a href="using-roslyn-source-generators-to-create-a-networking-library.html" class="blog-img"><img src="../assets/img/optimized/portfolio/portfolio-14.png" alt="Using Roslyn Source Generators to create a Networking Library" loading="lazy" decoding="async"></a><div class="blog-desc"><h4>Using Roslyn Source Generators to create a Networking Library</h4><p>Roslyn source generators for a networking library.</p><a href="using-roslyn-source-generators-to-create-a-networking-library.html" aria-label="Using Roslyn Source Generators to create a Networking Library: View Blog" class="btn btn-dark blog-removeunderline">View Blog</a></div></div></div><div class="col-md-4 col-sm-6"><div class="blog-item"><a href="building-acorn2d-tools-from-a-custom-multiplayer-engine.html" class="blog-img"><img src="../assets/img/optimized/portfolio/portfolio-12.png" alt="Building Acorn2D: Tools from a Custom Multiplayer Engine" loading="lazy" decoding="async"></a><div class="blog-desc"><h4>Building Acorn2D: Tools from a Custom Multiplayer Engine</h4><p>Building a 2D game engine from scratch in C++.</p><a href="building-acorn2d-tools-from-a-custom-multiplayer-engine.html" aria-label="Building Acorn2D: Tools from a Custom Multiplayer Engine: View Blog" class="btn btn-dark blog-removeunderline">View Blog</a></div></div></div></div>
+			<div class="row"><div class="col-md-4 col-sm-6"><div class="blog-item"><a href="investigating-the-missing-sync-vars-in-s-and-box-s-deltasnapshot-system.html" class="blog-img"><img src="../assets/img/blog/sbox_2.png" alt="Investigating the missing sync vars in s&amp;box&#39;s DeltaSnapshot System" loading="lazy" decoding="async"></a><div class="blog-desc"><h4>Investigating the missing sync vars in s&amp;box&#39;s DeltaSnapshot System</h4><p>Investigating an issue with s&amp;box&#39;s DeltaSnapshot system where some sync vars are not being sent to clients.</p><a href="investigating-the-missing-sync-vars-in-s-and-box-s-deltasnapshot-system.html" aria-label="Investigating the missing sync vars in s&amp;box&#39;s DeltaSnapshot System: View Blog" class="btn btn-dark blog-removeunderline">View Blog</a></div></div></div><div class="col-md-4 col-sm-6"><div class="blog-item"><a href="object-leaking-via-initial-snapshots-in-s-and-box.html" class="blog-img"><img src="../assets/img/blog/sbox_3.jpg" alt="Object leaking via Initial Snapshots in s&amp;box" loading="lazy" decoding="async"></a><div class="blog-desc"><h4>Object leaking via Initial Snapshots in s&amp;box</h4><p>Investigating how objects can leak to clients via Initial Snapshots in s&amp;box.</p><a href="object-leaking-via-initial-snapshots-in-s-and-box.html" aria-label="Object leaking via Initial Snapshots in s&amp;box: View Blog" class="btn btn-dark blog-removeunderline">View Blog</a></div></div></div><div class="col-md-4 col-sm-6"><div class="blog-item"><a href="optimizing-networked-state-sync-a-look-at-s-and-box-s-deltasnapshot-system.html" class="blog-img"><img src="../assets/img/sbox.jpg" alt="Optimising Networked State Sync: A Look at s&amp;box&#39;s DeltaSnapshot System" loading="lazy" decoding="async"></a><div class="blog-desc"><h4>Optimising Networked State Sync: A Look at s&amp;box&#39;s DeltaSnapshot System</h4><p>Breaking down how s&amp;box&#39;s engine syncs networked object state efficiently.</p><a href="optimizing-networked-state-sync-a-look-at-s-and-box-s-deltasnapshot-system.html" aria-label="Optimising Networked State Sync: A Look at s&amp;box&#39;s DeltaSnapshot System: View Blog" class="btn btn-dark blog-removeunderline">View Blog</a></div></div></div></div><div class="row related-blog-row"><div class="col-md-4 col-sm-6"><div class="blog-item"><a href="designing-a-scalable-mmo-my-final-year-project.html" class="blog-img"><img src="../assets/img/optimized/portfolio/portfolio-9.jpg" alt="My final year project, an MMO backend" loading="lazy" decoding="async"></a><div class="blog-desc"><h4>My final year project, an MMO backend</h4><p>A C# backend that splits an MMO into worlds and services, with a Unity client.</p><a href="designing-a-scalable-mmo-my-final-year-project.html" aria-label="My final year project, an MMO backend: View Blog" class="btn btn-dark blog-removeunderline">View Blog</a></div></div></div><div class="col-md-4 col-sm-6"><div class="blog-item"><a href="using-roslyn-source-generators-to-create-a-networking-library.html" class="blog-img"><img src="../assets/img/optimized/portfolio/portfolio-14.png" alt="Using Roslyn Source Generators to create a Networking Library" loading="lazy" decoding="async"></a><div class="blog-desc"><h4>Using Roslyn Source Generators to create a Networking Library</h4><p>Roslyn source generators for a networking library.</p><a href="using-roslyn-source-generators-to-create-a-networking-library.html" aria-label="Using Roslyn Source Generators to create a Networking Library: View Blog" class="btn btn-dark blog-removeunderline">View Blog</a></div></div></div><div class="col-md-4 col-sm-6"><div class="blog-item"><a href="building-acorn2d-tools-from-a-custom-multiplayer-engine.html" class="blog-img"><img src="../assets/img/optimized/portfolio/portfolio-12.png" alt="The tools we used within Acorn2D" loading="lazy" decoding="async"></a><div class="blog-desc"><h4>The tools we used within Acorn2D</h4><p>The libraries and tools behind our custom 2D multiplayer engine in C++.</p><a href="building-acorn2d-tools-from-a-custom-multiplayer-engine.html" aria-label="The tools we used within Acorn2D: View Blog" class="btn btn-dark blog-removeunderline">View Blog</a></div></div></div></div>
 		</div>
 	</section>
 	<a href="#" id="back-to-top" class="back-to-top" aria-label="Back to top">

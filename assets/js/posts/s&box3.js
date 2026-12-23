@@ -1,5 +1,6 @@
 window.BLOG_POSTS = window.BLOG_POSTS || {};
 window.BLOG_POSTS["objectsnapshots"] = {
+  slug: "object-leaking-via-initial-snapshots-in-s-and-box",
   title: "Object leaking via Initial Snapshots in s&box",
   date: "July 2026",
   author: "Josh Mobley",
@@ -8,71 +9,71 @@ window.BLOG_POSTS["objectsnapshots"] = {
   content: `
 ## Introduction
 
-For anyone interested in s&box's networking, networked visibility usually looks pretty solid on paper. You implement INetworkVisible on a component, turn off AlwaysTransmit, and the engine calls IsVisibleToConnection per-connection before it bothers sending Sync or Transform updates. If the callback says no, that client simply doesn't get updates for the object. Clean, per-connection culling, exactly what you want for things like fog-of-war or hidden enemies.
+In s&box you can hide a networked object from certain players. You implement INetworkVisible on a component, turn off AlwaysTransmit, and the engine calls IsVisibleToConnection for each connection before it sends any Sync or Transform updates. If it returns false that client doesn't get updates for the object, which is what you want for things like fog of war or hidden enemies.
 
-The problem was this only applied to the ongoing update stream. It never applied to the very first packet a client receives when it joins the game: the initial snapshot.
+The problem was this only applied to the updates. It never applied to the initial snapshot, which is the state a client gets sent when it joins the game.
 
 ## The Bug
 
-So someone had pointed this issue to me where the initial snapshot builder was completely bypassing visibility rules. 
+So someone had made an [issue](https://github.com/Facepunch/sbox-public/issues/10938) about the initial snapshot ignoring the visibility rules.
 
-Rather than checking if an entity should actually be seen by a connecting client, the server just serializes the current state of every networked object and hands it to the new client in one go. But the snapshot builder wasn't consulting INetworkVisible at all. It walked every networked object regardless of AlwaysTransmit or visibility state, and sent its current WorldPosition and [Sync] values straight to the joining client.
-
-The code itself looked very simple, the loop just blasted everything out:
+The code itself looked very simple, it just loops over every networked object and adds it to the snapshot without checking if the client should be able to see it:
 \`\`\`csharp
-public void WriteInitialSnapshot( NetworkConnection connection, NetWrite buffer )
+internal void SerializeNetworkObjects( List<object> collection )
 {
-    foreach ( var netObject in NetworkedObjects )
-    {
-        buffer.Write( netObject.Guid );
-        buffer.Write( netObject.Transform.WorldPosition );
-        netObject.NetworkTable.WriteAll( buffer );
-    }
+	foreach ( var target in networkedObjects )
+	{
+		collection.Add( target.GetCreateMessage() );
+	}
 }
 \`\`\`
 
-Somehow though the client was getting a full snapshot of every networked object's current state right when they connected, including ones they should never have been able to see. Then from the very next tick onward, visibility culling kicks in correctly and the client stops receiving updates for anything IsVisibleToConnection says no to.
+So when you joined you would get the current state of every networked object, including the ones you should never have been able to see. After that the visibility check kicks in and you stop getting updates for them, however you still have the object and where it was when you joined.
 
-That's a single frame of unrestricted access followed by correctly enforced restrictions forever after. It sounds minor until you think about what current WorldPosition of every networked entity actually means in a PvP context. A client can join, grab one packet's worth of positions for every player on the server regardless of range or visibility rules, and use that as a seed for wallhacks or ESP tooling. The ongoing culling being airtight doesn't help, because the damage is already done at the moment of connection.
+In a PvP game that means someone could join and get the position of every player on the server, which is a pretty good start for a wallhack.
 
 ## The Fix
 
 The PR for this fix is [here](https://github.com/Facepunch/sbox-public/pull/11383)
 
-Changing the code means the initial snapshot path now uses the same visibility check as the ongoing update path. When the server builds the snapshot for a newly connecting client, it checks IsVisibleToConnection for every object that has AlwaysTransmit turned off, and simply omits any object the callback rejects. 
-
-The code looks like this now:
+Now it knows who the snapshot is for, so it can leave out anything that client can't see. This is what got merged:
 \`\`\`csharp
-public void WriteInitialSnapshot( NetworkConnection connection, NetWrite buffer )
+internal void SerializeNetworkObjects( Connection source, List<object> collection )
 {
-    foreach ( var netObject in NetworkedObjects )
-    {
-        if ( !netObject.AlwaysTransmit && netObject is INetworkVisible visibleObject )
-        {
-            if ( !visibleObject.IsVisibleToConnection( connection ) )
-            {
-                continue; 
-            }
-        }
+	foreach ( var target in networkedObjects )
+	{
+		if ( target.GameObject?.IsDestroyed ?? true )
+			continue;
 
-        buffer.Write( netObject.Guid );
-        buffer.Write( netObject.Transform.WorldPosition );
-        netObject.NetworkTable.WriteAll( buffer );
-
-        connection.TrackedObjects.Add( netObject.Guid );
-    }
+		// Filter on the root's real visibility, not ShouldTransmit which is stale for a fresh join.
+		var root = target.RootNetworkObject;
+		if ( source is null || target.ShouldIncludeInSnapshot( source )
+			|| (root != target && (root?.ShouldIncludeInSnapshot( source ) ?? false)) )
+		{
+			collection.Add( target.GetCreateMessage() );
+		}
+	}
 }
 \`\`\`
 
-Now the joining client no longer gets a free look at objects it was never meant to see. If the client's connection later becomes a valid recipient for that object, the existing visibility-change path already handles pushing it to them at that point, so nothing new had to be built there.
+This does mean that the client might not have the object at all when it becomes visible later on. So the server now keeps track of who has been sent each object, and if you haven't got it yet it sends you the create message first:
+\`\`\`csharp
+internal void EnsureCreateMessageSent( Connection target )
+{
+	if ( !_createMessageConnections.Add( target.Id ) )
+		return;
 
-Currently I am working on trying to introduce dormant objects! This significantly reduces the amount of data that needs to be sent to clients, and also reduces the amount of work the server has to do.
+	target.SendMessage( GetCreateMessage() );
+}
+\`\`\`
+
+EDIT: The [dormant objects](https://github.com/Facepunch/sbox-public/pull/12147) I was working on when I wrote this are in the engine now as well.
 
 <br>
 
 ## Links
 
-s&box: [https://sbox.facepunch.com/](https://sbox.facepunch.com/)
+s&box: [https://sbox.game/](https://sbox.game/)
 Code: [https://github.com/Facepunch/sbox-public/](https://github.com/Facepunch/sbox-public/)
 Issue: [https://github.com/Facepunch/sbox-public/issues/10938](https://github.com/Facepunch/sbox-public/issues/10938)
   `

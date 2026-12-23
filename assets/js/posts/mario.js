@@ -1,60 +1,67 @@
 window.BLOG_POSTS = window.BLOG_POSTS || {};
 window.BLOG_POSTS["mario"] = {
   hidden: true,
-  title: "Mario: A Platformer Remake in SDL",
-  date: "February 2023",
+  slug: "mario-a-platformer-remake-in-sdl",
+  title: "Mario recreation in SDL2",
+  date: "October 2020",
   author: "Josh Mobley",
   headerImage: "assets/img/optimized/portfolio/portfolio-1.jpg",
-  description: "Recreating Mario platformer mechanics in SDL.",
+  description: "Things I learnt recreating Mario in C++ and SDL2.",
   content: `
-## Introduction to the Mario Recreation Project
-For one of my university assignments, I was tasked with recreating a classic game. I chose to recreate Mario. This project allowed me to gain experience with making 2D games while developing a deeper understanding of what makes platformer mechanics feel responsive and satisfying.
+This was the 2nd prototype game that I had created within C++ and the first time that I had used SDL2. The framework is very well documented and the documentation was easy to understand.
+
+I am going to be talking about some of the things that I learnt within this project. The code is [here](https://github.com/deadmonstor/Games-Engine-Creation).
 
 <div class="video-wrapper">
     <iframe src="https://www.youtube.com/embed/6ndRuoH8Zi4" title="Mario Remake in SDL Demo" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 </div>
 
-## Key Implementation Challenges
+## Static variables to get "global" versions of objects
 
-### Character Controller
-Creating a character controller that felt authentic to the original Mario was one of the most significant challenges. This included:
+This made it very easy to reference managers, even in different languages. For example in the tower defence game that I am making I am able to call out to a static variable to change things within that instance of the class, which is only going to be created once.
 
-*   Implementing variable jump heights based on button press duration
-*   Fine-tuning acceleration and deceleration to match the original's feel
-*   Adding coyote time (allowing jumps slightly after leaving a platform) for better playability
-*   Programming how Mario interacts with different surfaces and enemies
+This is the code that was used within Mario.
 
-### Level Design and Tile Systems
-I used a tilemap system to efficiently create levels inspired by the original game. This allowed me to:
+\`\`\`cpp
+class* class::mInstance = nullptr;
 
-*   Quickly iterate on level designs
-*   Create collision rules for different tile types
-*   Implement interactive elements like question blocks and breakable bricks
+class* class::Instance()
+{
+	if (!mInstance)
+		mInstance = new class();
 
-## Technical Highlights
+	return mInstance;
+}
+\`\`\`
 
-### Physics-Based Movement
-I created a custom physics system that more accurately recreated Mario's distinctive movement feel. This gave me precise control over how the character responded to player input.
-
-### Responsive Controls
-I spent significant time fine-tuning the controls to ensure they felt responsive and intuitive. Small details like input buffering (allowing a jump input slightly before landing) made the game feel much more polished.
-
-### Authentic Visual Effects
-I implemented various visual effects to match the original game's aesthetic:
-
-*   Particle effects for coin collection, block breaking, and enemy defeats
-*   Screen shake for significant impacts
-*   Animation transitions that matched the original game's style
-
-## Key Learnings
-Through this project, I gained valuable insights into:
-
-*   The importance of "game feel" and how subtle adjustments to movement parameters can dramatically impact player experience
-*   Efficient ways to organize game code for a platformer, with clear separation between input handling, physics calculations, and visual updates
-*   How to analyse and recreate mechanics from existing games
-*   The value of constant playtesting and iteration
-
-## Conclusion
-Recreating Mario provided me with a deeper appreciation for the nuanced design of classic platformers. The project pushed me to pay attention to details that players might not consciously notice but significantly impact how the game feels to play.`
+Header:
+\`\`\`cpp
+class class
+{
+private:
+	static class* mInstance;
 };
+\`\`\`
 
+This allowed me to write code like this. Obviously you will probably want to store this within a variable and not just directly call the Instance function every time you want to do anything.
+
+\`\`\`cpp
+class::Instance()->function();
+\`\`\`
+
+## Having a pipeline of events
+
+This makes it so that things have the right data at the right time. What I mean is that sometimes I was having issues with the camera feeling laggy. This was because the data that was controlling the camera was running after the camera had updated, meaning that the camera was always on last frame's data.
+
+\`\`\`cpp
+#define RENDERUPDATE 1
+#define PRETICK 2
+#define POSTTICK 3
+#define PREMAPCHANGE 4
+#define POSTMAPCHANGE 5
+\`\`\`
+
+The order that the default game loop would go through is PRETICK, RENDERUPDATE then POSTTICK. Within the PRETICK and RENDERUPDATE events there were the ones that SDL2 injected, which made it so that you could control the camera with your mouse and keyboard. Having this system in place made me understand the reason why UE4 and Unity do this in the first place.
+
+Hopefully this will help someone else one day as I know it has helped me! I have had a blast learning this.`
+};

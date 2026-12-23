@@ -5,11 +5,11 @@
 	<meta charset="utf-8">
 	<meta http-equiv="X-UA-Compatible" content="IE=edge">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>Building Acorn2D: Tools from a Custom Multiplayer Engine | Joshua Mobley</title>
+	<title>The tools we used within Acorn2D | Joshua Mobley</title>
 	<link rel="canonical" href="https://deadmonstor.github.io/blog/building-acorn2d-tools-from-a-custom-multiplayer-engine.html">
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<meta name="description" content="Building a 2D game engine from scratch in C++.">
+	<meta name="description" content="The libraries and tools behind our custom 2D multiplayer engine in C++.">
 	<script async src="https://www.googletagmanager.com/gtag/js?id=G-QPWGYQJDTC"></script>
 	<script>
 		window.dataLayer = window.dataLayer || [];
@@ -418,16 +418,16 @@
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<meta name="author" content="Joshua Mobley">
-	<meta property="og:title" content="Building Acorn2D: Tools from a Custom Multiplayer Engine | Joshua Mobley">
-	<meta property="og:description" content="Building a 2D game engine from scratch in C++.">
+	<meta property="og:title" content="The tools we used within Acorn2D | Joshua Mobley">
+	<meta property="og:description" content="The libraries and tools behind our custom 2D multiplayer engine in C++.">
 	<meta property="og:type" content="article">
 	<meta property="og:url" content="https://deadmonstor.github.io/blog/building-acorn2d-tools-from-a-custom-multiplayer-engine.html">
 	<meta property="og:image" content="https://deadmonstor.github.io/assets/img/optimized/portfolio/portfolio-12.png">
 	<meta name="twitter:card" content="summary_large_image">
-	<meta name="twitter:title" content="Building Acorn2D: Tools from a Custom Multiplayer Engine | Joshua Mobley">
-	<meta name="twitter:description" content="Building a 2D game engine from scratch in C++.">
+	<meta name="twitter:title" content="The tools we used within Acorn2D | Joshua Mobley">
+	<meta name="twitter:description" content="The libraries and tools behind our custom 2D multiplayer engine in C++.">
 	<meta name="twitter:image" content="https://deadmonstor.github.io/assets/img/optimized/portfolio/portfolio-12.png">
-	<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Building Acorn2D: Tools from a Custom Multiplayer Engine","description":"Building a 2D game engine from scratch in C++.","author":{"@type":"Person","name":"Joshua Mobley","url":"https://deadmonstor.github.io/"},"datePublished":"April 2025","image":["https://deadmonstor.github.io/assets/img/optimized/portfolio/portfolio-12.png"],"mainEntityOfPage":"https://deadmonstor.github.io/blog/building-acorn2d-tools-from-a-custom-multiplayer-engine.html"}</script>
+	<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"The tools we used within Acorn2D","description":"The libraries and tools behind our custom 2D multiplayer engine in C++.","author":{"@type":"Person","name":"Joshua Mobley","url":"https://deadmonstor.github.io/"},"datePublished":"April 2025","image":["https://deadmonstor.github.io/assets/img/optimized/portfolio/portfolio-12.png"],"mainEntityOfPage":"https://deadmonstor.github.io/blog/building-acorn2d-tools-from-a-custom-multiplayer-engine.html"}</script>
 </head>
 
 <body class="blog-page">
@@ -449,7 +449,7 @@
 				<div class="row">
 					<div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
 						<div class="post-heading text-center">
-							<h1 class="f-white" id="blog-title">Building Acorn2D: Tools from a Custom Multiplayer Engine</h1>
+							<h1 class="f-white" id="blog-title">The tools we used within Acorn2D</h1>
 							<span class="meta" id="blog-meta">Posted on April 2025</span>
 						</div>
 					</div>
@@ -461,13 +461,13 @@
 		<div class="container">
 			<div class="row" style="display: flex; flex-wrap: wrap; align-items: stretch;">
 				<div class="col-md-3">
-					<nav class="blog-sidebar" aria-label="Article contents"><h2>On this page</h2><ul class="toc-list"><li><a href="#article">Building Acorn2D: Tools from a Custom Multiplayer Engine</a></li></ul></nav>
+					<nav class="blog-sidebar" aria-label="Article contents"><h2>On this page</h2><ul class="toc-list"><li><a href="#article">The tools we used within Acorn2D</a></li></ul></nav>
 				</div>
 				<div class="col-md-9 col-sm-12">
 					<div class="post-container" style="margin-top: 40px;">
 						<article class="post-content" id="article"><h2>Introduction</h2>
 <p>Acorn2D is a 2D Multiplayer Engine that <a href="https://bennilsson.github.io/">Ben Nilsson</a> and I have been working on for a while now. It is a custom engine that is built from the ground up.</p>
-<p>If you would like to see more take a look at Ben Nilsson <a href="https://bennilsson.github.io/Blog/blog-acorn2d.html">post</a> on this same project.</p>
+<p>If you would like to see more take a look at Ben's <a href="https://bennilsson.github.io/Blog/blog-acorn2d.html">post</a> on this same project.</p>
 <p>It is a 2D engine that is built on top of <a href="https://www.glfw.org/">GLFW</a> and <a href="https://www.opengl.org/">OpenGL</a>.</p>
 <p>So why did we make this engine? Well, I wanted to learn how to make a game engine. I have always been interested in game engines and how they work. So we thought we would give it a go and see what we can learn.</p>
 <h2>The projects</h2>
@@ -477,11 +477,11 @@
 <h2>Tracy</h2>
 <p>Tracy is a C++ profiler that was easy to set up. It is a header-only library with a simple API and very little overhead.</p>
 <p>The part that got me excited is that you can use it from the website if you have a saved profiling session meaning you can test it against older versions of your code to see if you made an improvement <a href="https://tracy.nereid.pl/">Link to Tracy</a></p>
-<p>I used it to identify performance improvements of up to 2,000 FPS, and captured some useful screenshots along the way.</p>
+<p>I managed to use it to improve performance up to 2000fps and along the way managed to pick up some awesome screenshots.</p>
 <img loading="lazy" decoding="async" src="../assets/img/funny-0.png" class="img-responsive" alt="Tracy profiler showing extremely high frame time spikes in a humorous way">
 <!-- aixlog -->
 <h2>Aixlog</h2>
-<p>Aixlog is a C++ logging library that is very easy to use. It has a very simple API and it is very fast.</p>
+<p>Aixlog is a C++ logging library that is very easy to use.</p>
 <pre><code class="language-cplusplus">Log::init(
 {
 	std::make_shared&lt;SinkCout&gt;(Severity::trace, &quot;%H:%M.%S [#severity] [#file | Function: #function | Line: #line] #message&quot;),
@@ -541,7 +541,7 @@ end)</code></pre>
 <iframe src="https://www.youtube-nocookie.com/embed/yAzBE10zwpk" title="Acorn2D Lua Scripting Demo" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 </div>
 <h2>Protobufs</h2>
-<p>Protobufs are a way to serialize data in a way that is very fast and very small. It is a binary format that is very fast to read and write. It is also very small, which is great for network traffic.</p>
+<p>Protobufs are a binary format for serializing data. It is fast to read and write and it is also very small, which is great for network traffic.</p>
 <p>It is a bit of a pain to set up however once you have it set up it is very easy to use. You just need to create a .proto file and then run the protoc compiler on it. It will generate C++ code that you can use to serialize and deserialize the data.</p>
 <pre><code class="language-protobuf">syntax = &quot;proto3&quot;;
 package engine;
@@ -614,7 +614,6 @@ message NetMessages
 }</code></pre>
 <p>This is our base protobuf for the engine; this is how multiplayer works. At the moment it is very inspired by source engine and how that works so there are "ticks" and network messages</p>
 <h2>Conclusion</h2>
-<p>So this is the architecture of Acorn2D. It is a very simple engine that is very easy to use. It is also very fast and very small. It is a great engine for 2D games and it is very easy to use.</p>
 <p>Honestly I am very happy with how it has gone and will make more blogs on it in the future as there is some awesome stuff in here!</p></article>
 					</div>
 				</div>
@@ -631,7 +630,7 @@ message NetMessages
 				</div>
 			</div>
 			<br>
-			<div class="row"><div class="col-md-4 col-sm-6"><div class="blog-item"><a href="investigating-the-missing-sync-vars-in-s-and-box-s-deltasnapshot-system.html" class="blog-img"><img src="../assets/img/blog/sbox_2.png" alt="Investigating the missing sync vars in s&amp;box&#39;s DeltaSnapshot System" loading="lazy" decoding="async"></a><div class="blog-desc"><h4>Investigating the missing sync vars in s&amp;box&#39;s DeltaSnapshot System</h4><p>Investigating an issue with s&amp;box&#39;s DeltaSnapshot system where some sync vars are not being sent to clients.</p><a href="investigating-the-missing-sync-vars-in-s-and-box-s-deltasnapshot-system.html" aria-label="Investigating the missing sync vars in s&amp;box&#39;s DeltaSnapshot System: View Blog" class="btn btn-dark blog-removeunderline">View Blog</a></div></div></div><div class="col-md-4 col-sm-6"><div class="blog-item"><a href="object-leaking-via-initial-snapshots-in-s-and-box.html" class="blog-img"><img src="../assets/img/blog/sbox_3.jpg" alt="Object leaking via Initial Snapshots in s&amp;box" loading="lazy" decoding="async"></a><div class="blog-desc"><h4>Object leaking via Initial Snapshots in s&amp;box</h4><p>Investigating how objects can leak to clients via Initial Snapshots in s&amp;box.</p><a href="object-leaking-via-initial-snapshots-in-s-and-box.html" aria-label="Object leaking via Initial Snapshots in s&amp;box: View Blog" class="btn btn-dark blog-removeunderline">View Blog</a></div></div></div><div class="col-md-4 col-sm-6"><div class="blog-item"><a href="optimizing-networked-state-sync-a-look-at-s-and-box-s-deltasnapshot-system.html" class="blog-img"><img src="../assets/img/sbox.jpg" alt="Optimising Networked State Sync: A Look at s&amp;box&#39;s DeltaSnapshot System" loading="lazy" decoding="async"></a><div class="blog-desc"><h4>Optimising Networked State Sync: A Look at s&amp;box&#39;s DeltaSnapshot System</h4><p>Breaking down how s&amp;box&#39;s engine syncs networked object state efficiently.</p><a href="optimizing-networked-state-sync-a-look-at-s-and-box-s-deltasnapshot-system.html" aria-label="Optimising Networked State Sync: A Look at s&amp;box&#39;s DeltaSnapshot System: View Blog" class="btn btn-dark blog-removeunderline">View Blog</a></div></div></div></div><div class="row related-blog-row"><div class="col-md-4 col-sm-6"><div class="blog-item"><a href="designing-a-scalable-mmo-my-final-year-project.html" class="blog-img"><img src="../assets/img/optimized/portfolio/portfolio-9.jpg" alt="Designing a Scalable MMO: My Final Year Project" loading="lazy" decoding="async"></a><div class="blog-desc"><h4>Designing a Scalable MMO: My Final Year Project</h4><p>Building a multiplayer online game for my final year project.</p><a href="designing-a-scalable-mmo-my-final-year-project.html" aria-label="Designing a Scalable MMO: My Final Year Project: View Blog" class="btn btn-dark blog-removeunderline">View Blog</a></div></div></div><div class="col-md-4 col-sm-6"><div class="blog-item"><a href="using-roslyn-source-generators-to-create-a-networking-library.html" class="blog-img"><img src="../assets/img/optimized/portfolio/portfolio-14.png" alt="Using Roslyn Source Generators to create a Networking Library" loading="lazy" decoding="async"></a><div class="blog-desc"><h4>Using Roslyn Source Generators to create a Networking Library</h4><p>Roslyn source generators for a networking library.</p><a href="using-roslyn-source-generators-to-create-a-networking-library.html" aria-label="Using Roslyn Source Generators to create a Networking Library: View Blog" class="btn btn-dark blog-removeunderline">View Blog</a></div></div></div><div class="col-md-4 col-sm-6"><div class="blog-item"><a href="how-garry-s-mod-kickstarted-my-game-dev-journey.html" class="blog-img"><img src="../assets/img/gmod_background.jpg" alt="How Garry&#39;s Mod Kickstarted My Game Dev Journey" loading="lazy" decoding="async" style="height: 240px"></a><div class="blog-desc"><h4>How Garry&#39;s Mod Kickstarted My Game Dev Journey</h4><p>My experience scripting in Garry&#39;s Mod.</p><a href="how-garry-s-mod-kickstarted-my-game-dev-journey.html" aria-label="How Garry&#39;s Mod Kickstarted My Game Dev Journey: View Blog" class="btn btn-dark blog-removeunderline">View Blog</a></div></div></div></div>
+			<div class="row"><div class="col-md-4 col-sm-6"><div class="blog-item"><a href="investigating-the-missing-sync-vars-in-s-and-box-s-deltasnapshot-system.html" class="blog-img"><img src="../assets/img/blog/sbox_2.png" alt="Investigating the missing sync vars in s&amp;box&#39;s DeltaSnapshot System" loading="lazy" decoding="async"></a><div class="blog-desc"><h4>Investigating the missing sync vars in s&amp;box&#39;s DeltaSnapshot System</h4><p>Investigating an issue with s&amp;box&#39;s DeltaSnapshot system where some sync vars are not being sent to clients.</p><a href="investigating-the-missing-sync-vars-in-s-and-box-s-deltasnapshot-system.html" aria-label="Investigating the missing sync vars in s&amp;box&#39;s DeltaSnapshot System: View Blog" class="btn btn-dark blog-removeunderline">View Blog</a></div></div></div><div class="col-md-4 col-sm-6"><div class="blog-item"><a href="object-leaking-via-initial-snapshots-in-s-and-box.html" class="blog-img"><img src="../assets/img/blog/sbox_3.jpg" alt="Object leaking via Initial Snapshots in s&amp;box" loading="lazy" decoding="async"></a><div class="blog-desc"><h4>Object leaking via Initial Snapshots in s&amp;box</h4><p>Investigating how objects can leak to clients via Initial Snapshots in s&amp;box.</p><a href="object-leaking-via-initial-snapshots-in-s-and-box.html" aria-label="Object leaking via Initial Snapshots in s&amp;box: View Blog" class="btn btn-dark blog-removeunderline">View Blog</a></div></div></div><div class="col-md-4 col-sm-6"><div class="blog-item"><a href="optimizing-networked-state-sync-a-look-at-s-and-box-s-deltasnapshot-system.html" class="blog-img"><img src="../assets/img/sbox.jpg" alt="Optimising Networked State Sync: A Look at s&amp;box&#39;s DeltaSnapshot System" loading="lazy" decoding="async"></a><div class="blog-desc"><h4>Optimising Networked State Sync: A Look at s&amp;box&#39;s DeltaSnapshot System</h4><p>Breaking down how s&amp;box&#39;s engine syncs networked object state efficiently.</p><a href="optimizing-networked-state-sync-a-look-at-s-and-box-s-deltasnapshot-system.html" aria-label="Optimising Networked State Sync: A Look at s&amp;box&#39;s DeltaSnapshot System: View Blog" class="btn btn-dark blog-removeunderline">View Blog</a></div></div></div></div><div class="row related-blog-row"><div class="col-md-4 col-sm-6"><div class="blog-item"><a href="designing-a-scalable-mmo-my-final-year-project.html" class="blog-img"><img src="../assets/img/optimized/portfolio/portfolio-9.jpg" alt="My final year project, an MMO backend" loading="lazy" decoding="async"></a><div class="blog-desc"><h4>My final year project, an MMO backend</h4><p>A C# backend that splits an MMO into worlds and services, with a Unity client.</p><a href="designing-a-scalable-mmo-my-final-year-project.html" aria-label="My final year project, an MMO backend: View Blog" class="btn btn-dark blog-removeunderline">View Blog</a></div></div></div><div class="col-md-4 col-sm-6"><div class="blog-item"><a href="using-roslyn-source-generators-to-create-a-networking-library.html" class="blog-img"><img src="../assets/img/optimized/portfolio/portfolio-14.png" alt="Using Roslyn Source Generators to create a Networking Library" loading="lazy" decoding="async"></a><div class="blog-desc"><h4>Using Roslyn Source Generators to create a Networking Library</h4><p>Roslyn source generators for a networking library.</p><a href="using-roslyn-source-generators-to-create-a-networking-library.html" aria-label="Using Roslyn Source Generators to create a Networking Library: View Blog" class="btn btn-dark blog-removeunderline">View Blog</a></div></div></div><div class="col-md-4 col-sm-6"><div class="blog-item"><a href="online-co-op-tower-defence-multiplayer-and-optimization.html" class="blog-img"><img src="../assets/img/optimized/portfolio/portfolio-0.jpg" alt="Online co-op tower defence in Unity" loading="lazy" decoding="async"></a><div class="blog-desc"><h4>Online co-op tower defence in Unity</h4><p>My second year university project, and what I learnt about networking with Mirror.</p><a href="online-co-op-tower-defence-multiplayer-and-optimization.html" aria-label="Online co-op tower defence in Unity: View Blog" class="btn btn-dark blog-removeunderline">View Blog</a></div></div></div></div>
 		</div>
 	</section>
 	<a href="#" id="back-to-top" class="back-to-top" aria-label="Back to top">

@@ -5,7 +5,7 @@
 	<meta charset="utf-8">
 	<meta http-equiv="X-UA-Compatible" content="IE=edge">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>Object Pooling in Multiplayer: Performance &amp; Pitfalls | Joshua Mobley</title>
+	<title>Object pooling in a multiplayer game | Joshua Mobley</title>
 	<link rel="canonical" href="https://deadmonstor.github.io/blog/object-pooling-in-multiplayer-performance-and-pitfalls.html">
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -418,16 +418,16 @@
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<meta name="author" content="Joshua Mobley">
-	<meta property="og:title" content="Object Pooling in Multiplayer: Performance &amp; Pitfalls | Joshua Mobley">
+	<meta property="og:title" content="Object pooling in a multiplayer game | Joshua Mobley">
 	<meta property="og:description" content="The issues with using object pooling in a fully multiplayer game.">
 	<meta property="og:type" content="article">
 	<meta property="og:url" content="https://deadmonstor.github.io/blog/object-pooling-in-multiplayer-performance-and-pitfalls.html">
 	<meta property="og:image" content="https://deadmonstor.github.io/assets/img/optimized/portfolio/portfolio-11.jpg">
 	<meta name="twitter:card" content="summary_large_image">
-	<meta name="twitter:title" content="Object Pooling in Multiplayer: Performance &amp; Pitfalls | Joshua Mobley">
+	<meta name="twitter:title" content="Object pooling in a multiplayer game | Joshua Mobley">
 	<meta name="twitter:description" content="The issues with using object pooling in a fully multiplayer game.">
 	<meta name="twitter:image" content="https://deadmonstor.github.io/assets/img/optimized/portfolio/portfolio-11.jpg">
-	<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Object Pooling in Multiplayer: Performance & Pitfalls","description":"The issues with using object pooling in a fully multiplayer game.","author":{"@type":"Person","name":"Joshua Mobley","url":"https://deadmonstor.github.io/"},"datePublished":"October 2020","image":["https://deadmonstor.github.io/assets/img/optimized/portfolio/portfolio-11.jpg"],"mainEntityOfPage":"https://deadmonstor.github.io/blog/object-pooling-in-multiplayer-performance-and-pitfalls.html"}</script>
+	<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Object pooling in a multiplayer game","description":"The issues with using object pooling in a fully multiplayer game.","author":{"@type":"Person","name":"Joshua Mobley","url":"https://deadmonstor.github.io/"},"datePublished":"October 2020","image":["https://deadmonstor.github.io/assets/img/optimized/portfolio/portfolio-11.jpg"],"mainEntityOfPage":"https://deadmonstor.github.io/blog/object-pooling-in-multiplayer-performance-and-pitfalls.html"}</script>
 </head>
 
 <body class="blog-page">
@@ -449,7 +449,7 @@
 				<div class="row">
 					<div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
 						<div class="post-heading text-center">
-							<h1 class="f-white" id="blog-title">Object Pooling in Multiplayer: Performance &amp; Pitfalls</h1>
+							<h1 class="f-white" id="blog-title">Object pooling in a multiplayer game</h1>
 							<span class="meta" id="blog-meta">Posted on October 2020</span>
 						</div>
 					</div>
@@ -461,38 +461,32 @@
 		<div class="container">
 			<div class="row" style="display: flex; flex-wrap: wrap; align-items: stretch;">
 				<div class="col-md-3">
-					<nav class="blog-sidebar" aria-label="Article contents"><h2>On this page</h2><ul class="toc-list"><li><a href="#article">Object Pooling in Multiplayer: Performance &amp; Pitfalls</a></li></ul></nav>
+					<nav class="blog-sidebar" aria-label="Article contents"><h2>On this page</h2><ul class="toc-list"><li><a href="#article">Object pooling in a multiplayer game</a></li></ul></nav>
 				</div>
 				<div class="col-md-9 col-sm-12">
 					<div class="post-container" style="margin-top: 40px;">
-						<article class="post-content" id="article"><h2>The Challenge</h2>
-<p>In my university Tower Defence game project, I faced the challenge of efficiently spawning large numbers of enemies and projectiles without causing performance drops. The solution was to implement an object pooling system that would reuse game objects instead of constantly creating and destroying them.</p>
-<div class="video-wrapper">
+						<article class="post-content" id="article"><div class="video-wrapper">
 <iframe src="https://www.youtube.com/embed/-Bgl3AXwzYg?showinfo=0&origin=https%3A%2F%2Fdeadmonstor.github.io&widget_referrer=https%3A%2F%2Fdeadmonstor.github.io" referrerpolicy="strict-origin-when-cross-origin" title="Object Pooling Script Demo" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 </div>
-<p>The video above demonstrates my object pooling script in action. It allows me to easily pool and unpool objects by an ID, significantly improving performance for frequently spawned objects like bullets and enemies.</p>
-<h2>Implementation</h2>
-<p>Here's an example of the code needed to retrieve an object from the pool:</p>
+<p>The video above shows the object pooling script that I made for my university tower defence game. It allowed me to easily pool and unpool objects by an ID at a "reasonable" rate.</p>
+<p>This is an example of the code that is needed to get one:</p>
 <pre><code class="language-csharp">GameObject curBullet = objectPooler.curObjectPooler.getObject(ID);
 
 if (curBullet == null)
-curBullet = Instantiate(PREFAB);</code></pre>
-<h2>Data Structure</h2>
-<p>The object pool is stored in a data structure that allows for multiple objects with the same ID, making it possible to have multiple "bullets" with the same identifier but as different instances:</p>
+	curBullet = Instantiate(PREFAB);</code></pre>
+<h2>Data structure</h2>
+<p>This is all stored in the data structure below. This makes it so that I can see if it is already in the list, however it allows the string key to be the same on multiple objects so that there can be more than one "bullets" ID.</p>
 <pre><code class="language-csharp">public List&lt;KeyValuePair&lt;string, GameObject&gt;&gt; objectPool;</code></pre>
-<h2>Challenges Encountered</h2>
-<p>While the solution greatly improved performance, it wasn't without issues. One significant problem was that objects weren't properly resetting to their default state when returned to the pool, resulting in enemies sometimes spawning with incorrect health values or the wrong class properties. This led to some interesting and unexpected behaviours:</p>
+<h2>Issues</h2>
+<p>While this solution worked there were a few problems, including the objects not resetting to default numbers, meaning that enemies would spawn dead and as the wrong class. Which resulted in some interesting side effects. For example:</p>
 <div class="video-wrapper">
 <iframe src="https://www.youtube.com/embed/kwmzc38T6Ek?showinfo=0&origin=https%3A%2F%2Fdeadmonstor.github.io&widget_referrer=https%3A%2F%2Fdeadmonstor.github.io" referrerpolicy="strict-origin-when-cross-origin" title="Object Pooling Bug Showcase" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 </div>
-<h2>Benefits</h2>
-<p>Despite these challenges, the object pooling system significantly improved performance, allowing me to spawn large numbers of enemies and projectiles with minimal impact on frame rate. This was a crucial optimisation for maintaining smooth gameplay, especially in multiplayer scenarios where networking adds additional overhead.</p>
+<h2>Pros</h2>
+<p>This system however enabled me to spawn mass amounts of enemies with little to no loss in fps. It was a lot better than creating a new enemy every time I needed it and was a great skill to learn. All bullets and enemies in the video below are using the object pooler.</p>
 <div class="video-wrapper">
 <iframe src="https://www.youtube.com/embed/POXiNS1v1dQ?showinfo=0&origin=https%3A%2F%2Fdeadmonstor.github.io&widget_referrer=https%3A%2F%2Fdeadmonstor.github.io" referrerpolicy="strict-origin-when-cross-origin" title="Object Pooling Performance Benefit Showcase" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-</div>
-<h2>Key Lessons</h2>
-<p>Through implementing this system, I learned valuable lessons about:</p>
-<ul><li>Memory management in game development</li><li>The importance of proper object state management</li><li>Performance optimisation for real-time multiplayer games</li><li>Debugging complex object behaviour in networked environments</li></ul></article>
+</div></article>
 					</div>
 				</div>
 			</div>
@@ -508,7 +502,7 @@ curBullet = Instantiate(PREFAB);</code></pre>
 				</div>
 			</div>
 			<br>
-			<div class="row"><div class="col-md-4 col-sm-6"><div class="blog-item"><a href="investigating-the-missing-sync-vars-in-s-and-box-s-deltasnapshot-system.html" class="blog-img"><img src="../assets/img/blog/sbox_2.png" alt="Investigating the missing sync vars in s&amp;box&#39;s DeltaSnapshot System" loading="lazy" decoding="async"></a><div class="blog-desc"><h4>Investigating the missing sync vars in s&amp;box&#39;s DeltaSnapshot System</h4><p>Investigating an issue with s&amp;box&#39;s DeltaSnapshot system where some sync vars are not being sent to clients.</p><a href="investigating-the-missing-sync-vars-in-s-and-box-s-deltasnapshot-system.html" aria-label="Investigating the missing sync vars in s&amp;box&#39;s DeltaSnapshot System: View Blog" class="btn btn-dark blog-removeunderline">View Blog</a></div></div></div><div class="col-md-4 col-sm-6"><div class="blog-item"><a href="object-leaking-via-initial-snapshots-in-s-and-box.html" class="blog-img"><img src="../assets/img/blog/sbox_3.jpg" alt="Object leaking via Initial Snapshots in s&amp;box" loading="lazy" decoding="async"></a><div class="blog-desc"><h4>Object leaking via Initial Snapshots in s&amp;box</h4><p>Investigating how objects can leak to clients via Initial Snapshots in s&amp;box.</p><a href="object-leaking-via-initial-snapshots-in-s-and-box.html" aria-label="Object leaking via Initial Snapshots in s&amp;box: View Blog" class="btn btn-dark blog-removeunderline">View Blog</a></div></div></div><div class="col-md-4 col-sm-6"><div class="blog-item"><a href="optimizing-networked-state-sync-a-look-at-s-and-box-s-deltasnapshot-system.html" class="blog-img"><img src="../assets/img/sbox.jpg" alt="Optimising Networked State Sync: A Look at s&amp;box&#39;s DeltaSnapshot System" loading="lazy" decoding="async"></a><div class="blog-desc"><h4>Optimising Networked State Sync: A Look at s&amp;box&#39;s DeltaSnapshot System</h4><p>Breaking down how s&amp;box&#39;s engine syncs networked object state efficiently.</p><a href="optimizing-networked-state-sync-a-look-at-s-and-box-s-deltasnapshot-system.html" aria-label="Optimising Networked State Sync: A Look at s&amp;box&#39;s DeltaSnapshot System: View Blog" class="btn btn-dark blog-removeunderline">View Blog</a></div></div></div></div><div class="row related-blog-row"><div class="col-md-4 col-sm-6"><div class="blog-item"><a href="designing-a-scalable-mmo-my-final-year-project.html" class="blog-img"><img src="../assets/img/optimized/portfolio/portfolio-9.jpg" alt="Designing a Scalable MMO: My Final Year Project" loading="lazy" decoding="async"></a><div class="blog-desc"><h4>Designing a Scalable MMO: My Final Year Project</h4><p>Building a multiplayer online game for my final year project.</p><a href="designing-a-scalable-mmo-my-final-year-project.html" aria-label="Designing a Scalable MMO: My Final Year Project: View Blog" class="btn btn-dark blog-removeunderline">View Blog</a></div></div></div><div class="col-md-4 col-sm-6"><div class="blog-item"><a href="using-roslyn-source-generators-to-create-a-networking-library.html" class="blog-img"><img src="../assets/img/optimized/portfolio/portfolio-14.png" alt="Using Roslyn Source Generators to create a Networking Library" loading="lazy" decoding="async"></a><div class="blog-desc"><h4>Using Roslyn Source Generators to create a Networking Library</h4><p>Roslyn source generators for a networking library.</p><a href="using-roslyn-source-generators-to-create-a-networking-library.html" aria-label="Using Roslyn Source Generators to create a Networking Library: View Blog" class="btn btn-dark blog-removeunderline">View Blog</a></div></div></div><div class="col-md-4 col-sm-6"><div class="blog-item"><a href="building-acorn2d-tools-from-a-custom-multiplayer-engine.html" class="blog-img"><img src="../assets/img/optimized/portfolio/portfolio-12.png" alt="Building Acorn2D: Tools from a Custom Multiplayer Engine" loading="lazy" decoding="async"></a><div class="blog-desc"><h4>Building Acorn2D: Tools from a Custom Multiplayer Engine</h4><p>Building a 2D game engine from scratch in C++.</p><a href="building-acorn2d-tools-from-a-custom-multiplayer-engine.html" aria-label="Building Acorn2D: Tools from a Custom Multiplayer Engine: View Blog" class="btn btn-dark blog-removeunderline">View Blog</a></div></div></div></div>
+			<div class="row"><div class="col-md-4 col-sm-6"><div class="blog-item"><a href="investigating-the-missing-sync-vars-in-s-and-box-s-deltasnapshot-system.html" class="blog-img"><img src="../assets/img/blog/sbox_2.png" alt="Investigating the missing sync vars in s&amp;box&#39;s DeltaSnapshot System" loading="lazy" decoding="async"></a><div class="blog-desc"><h4>Investigating the missing sync vars in s&amp;box&#39;s DeltaSnapshot System</h4><p>Investigating an issue with s&amp;box&#39;s DeltaSnapshot system where some sync vars are not being sent to clients.</p><a href="investigating-the-missing-sync-vars-in-s-and-box-s-deltasnapshot-system.html" aria-label="Investigating the missing sync vars in s&amp;box&#39;s DeltaSnapshot System: View Blog" class="btn btn-dark blog-removeunderline">View Blog</a></div></div></div><div class="col-md-4 col-sm-6"><div class="blog-item"><a href="object-leaking-via-initial-snapshots-in-s-and-box.html" class="blog-img"><img src="../assets/img/blog/sbox_3.jpg" alt="Object leaking via Initial Snapshots in s&amp;box" loading="lazy" decoding="async"></a><div class="blog-desc"><h4>Object leaking via Initial Snapshots in s&amp;box</h4><p>Investigating how objects can leak to clients via Initial Snapshots in s&amp;box.</p><a href="object-leaking-via-initial-snapshots-in-s-and-box.html" aria-label="Object leaking via Initial Snapshots in s&amp;box: View Blog" class="btn btn-dark blog-removeunderline">View Blog</a></div></div></div><div class="col-md-4 col-sm-6"><div class="blog-item"><a href="optimizing-networked-state-sync-a-look-at-s-and-box-s-deltasnapshot-system.html" class="blog-img"><img src="../assets/img/sbox.jpg" alt="Optimising Networked State Sync: A Look at s&amp;box&#39;s DeltaSnapshot System" loading="lazy" decoding="async"></a><div class="blog-desc"><h4>Optimising Networked State Sync: A Look at s&amp;box&#39;s DeltaSnapshot System</h4><p>Breaking down how s&amp;box&#39;s engine syncs networked object state efficiently.</p><a href="optimizing-networked-state-sync-a-look-at-s-and-box-s-deltasnapshot-system.html" aria-label="Optimising Networked State Sync: A Look at s&amp;box&#39;s DeltaSnapshot System: View Blog" class="btn btn-dark blog-removeunderline">View Blog</a></div></div></div></div><div class="row related-blog-row"><div class="col-md-4 col-sm-6"><div class="blog-item"><a href="designing-a-scalable-mmo-my-final-year-project.html" class="blog-img"><img src="../assets/img/optimized/portfolio/portfolio-9.jpg" alt="My final year project, an MMO backend" loading="lazy" decoding="async"></a><div class="blog-desc"><h4>My final year project, an MMO backend</h4><p>A C# backend that splits an MMO into worlds and services, with a Unity client.</p><a href="designing-a-scalable-mmo-my-final-year-project.html" aria-label="My final year project, an MMO backend: View Blog" class="btn btn-dark blog-removeunderline">View Blog</a></div></div></div><div class="col-md-4 col-sm-6"><div class="blog-item"><a href="using-roslyn-source-generators-to-create-a-networking-library.html" class="blog-img"><img src="../assets/img/optimized/portfolio/portfolio-14.png" alt="Using Roslyn Source Generators to create a Networking Library" loading="lazy" decoding="async"></a><div class="blog-desc"><h4>Using Roslyn Source Generators to create a Networking Library</h4><p>Roslyn source generators for a networking library.</p><a href="using-roslyn-source-generators-to-create-a-networking-library.html" aria-label="Using Roslyn Source Generators to create a Networking Library: View Blog" class="btn btn-dark blog-removeunderline">View Blog</a></div></div></div><div class="col-md-4 col-sm-6"><div class="blog-item"><a href="building-acorn2d-tools-from-a-custom-multiplayer-engine.html" class="blog-img"><img src="../assets/img/optimized/portfolio/portfolio-12.png" alt="The tools we used within Acorn2D" loading="lazy" decoding="async"></a><div class="blog-desc"><h4>The tools we used within Acorn2D</h4><p>The libraries and tools behind our custom 2D multiplayer engine in C++.</p><a href="building-acorn2d-tools-from-a-custom-multiplayer-engine.html" aria-label="The tools we used within Acorn2D: View Blog" class="btn btn-dark blog-removeunderline">View Blog</a></div></div></div></div>
 		</div>
 	</section>
 	<a href="#" id="back-to-top" class="back-to-top" aria-label="Back to top">

@@ -1,5 +1,6 @@
 window.BLOG_POSTS = window.BLOG_POSTS || {};
 window.BLOG_POSTS["deltasnapshotbug"] = {
+  slug: "investigating-the-missing-sync-vars-in-s-and-box-s-deltasnapshot-system",
   title: "Investigating the missing sync vars in s&box's DeltaSnapshot System",
   date: "July 2026",
   author: "Josh Mobley",
@@ -8,7 +9,7 @@ window.BLOG_POSTS["deltasnapshotbug"] = {
   content: `
 ## Introduction
 
-For anyone interested in s&box's networking, I have another blog that goes into the details of how the DeltaSnapshot system works, and how it is designed to be efficient. 
+For anyone interested in s&box's networking, I have [another blog](optimizing-networked-state-sync-a-look-at-s-and-box-s-deltasnapshot-system.html) that goes into the details of how the DeltaSnapshot system works, and how it is designed to be efficient. 
 
 ## The Bug
 
@@ -56,15 +57,15 @@ Somehow though the code in OnUpdate was logging, which was strange because you w
 
 ## The Investigation
 
-My first port of call was to repo this, I have this cool tool called [Clumsy](https://jagt.github.io/clumsy/) which allows you to simulate network conditions, so I set it up to lag for more than 250ms and it happened almost instantly, which was strange. What does the 250ms have to do with anything? (This would be a hint to the issue later on)
+My first port of call was to repro this, I have this cool tool called [Clumsy](https://jagt.github.io/clumsy/) which allows you to simulate network conditions, so I set it up to lag for more than 250ms and it happened almost instantly, which was strange. What does the 250ms have to do with anything? (This would be a hint to the issue later on)
 
 <div class="video-wrapper">
     <iframe width="560" height="315" src="https://www.youtube.com/embed/i1XP1RmZJGQ?si=dPul_lRpI2gnFAmr" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 </div>
 
-Once I was able to repo it I double checked that sync vars were being sent in the same packet, which they were. Now if you read my previous blog you would know the 250ms timer is the timer that the client has to acknowledge a snapshot, if it doesn't then the server will resend the snapshot. So I thought maybe the client was not acknowledging the snapshot in time, so I added some logging to see if that was the case, and it was! The client was not acknowledging the snapshot in time which means that older ack's were coming in late.
+Once I was able to repro it I double checked that sync vars were being sent in the same packet, which they were. Now if you read my previous blog you would know the 250ms timer is the timer that the client has to acknowledge a snapshot, if it doesn't then the server will resend the snapshot. So I thought maybe the client was not acknowledging the snapshot in time, so I added some logging to see if that was the case, and it was! The client was not acknowledging the snapshot in time which means that older ack's were coming in late.
 
-The code below is what checks what data to actual send via a delta snapshot cycle. You can see the timer right there!
+The code below is what checks what data to actually send via a delta snapshot cycle. You can see the timer right there!
 \`\`\`csharp
 /// <summary>
 /// Try to get the hash of the value from the specified slot.
@@ -88,16 +89,16 @@ public bool TryGetHash( int slot, out ulong hash, float timeNow )
 }
 \`\`\`
 
-TryGetHash treats an expired prediction as if it didn't get there at all, rather than recognising that it simply didn't get back in time. The client could have received the data and processed it correctly, but the server assumes it didn't arrive and falls back to the last known value. That value could be the same as the one we are trying to send. In the true -> false -> true case, it is therefore likely that the value will not be sent again, which is why sync vars go missing.
+TryGetHash treats an expired prediction as if it didn't get there at all, not that it just didn't get back in time. So the client COULD have received the data and been perfectly fine with it, but the server just assumes it didn't get there and falls back to the last known value, which COULD be the same value we are trying to send. So with true -> false -> true it's very likely that the value never gets sent again, which is why sync vars go missing.
 
-Examples:
+The other half of it was the acks. When one came in the server would just remove the prediction for that slot, without checking if it was actually the snapshot being acked. So a late ack could remove a newer prediction. Now it checks the snapshot ID first:
 
 • predicted=2, incoming=3 -> IsNewer(2,3) = false -> remove (OK)
 • predicted=5, incoming=3 -> IsNewer(5,3) = true -> don't remove (keep prediction)
 
 ## The Fix
 
-Changing the code to this means that an expiry is treated as if it was never sent, so the server will send the value again, which is what we want. So we always get the right value!
+As well as that check, TryGetHash now treats an expired prediction as a miss instead of falling back to the old value. So the server will send the value again, which is what we want!
 
 \`\`\`csharp
 /// <summary>
@@ -109,11 +110,11 @@ public bool TryGetHash( int slot, out ulong hash, float timeNow )
 	{
 		if ( timeNow <= predicted.ExpireTime )
 		{
-			value = predicted.Value;
+			hash = predicted.Hash;
 			return true;
 		}
 
-		value = null;
+		hash = 0;
 		return false;
 	}
 
@@ -136,13 +137,13 @@ After the changes video:
 
 The PR for this fix is [here](https://github.com/Facepunch/sbox-public/pull/11359)
 
-Currently I am working on introducing dormant objects. This significantly reduces the amount of data sent to clients and the amount of work the server has to do.
+EDIT: This is in the engine now, and so are the [dormant objects](https://github.com/Facepunch/sbox-public/pull/12147) I was working on when I wrote this.
 
 <br>
 
 ## Links
 
-s&box: [https://sbox.facepunch.com/](https://sbox.facepunch.com/)
+s&box: [https://sbox.game/](https://sbox.game/)
 Code: [https://github.com/Facepunch/sbox-public/](https://github.com/Facepunch/sbox-public/)
   `
 };

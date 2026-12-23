@@ -1,15 +1,16 @@
 window.BLOG_POSTS = window.BLOG_POSTS || {};
 window.BLOG_POSTS["acorn2d"] = {
-  title: "Building Acorn2D: Tools from a Custom Multiplayer Engine",
+  slug: "building-acorn2d-tools-from-a-custom-multiplayer-engine",
+  title: "The tools we used within Acorn2D",
   date: "April 2025",
   author: "Josh Mobley",
   headerImage: "assets/img/optimized/portfolio/portfolio-12.png",
-  description: "Building a 2D game engine from scratch in C++.",
+  description: "The libraries and tools behind our custom 2D multiplayer engine in C++.",
   content: `
 ## Introduction
 Acorn2D is a 2D Multiplayer Engine that [Ben Nilsson](https://bennilsson.github.io/) and I have been working on for a while now. It is a custom engine that is built from the ground up.
 
-If you would like to see more take a look at Ben Nilsson [post](https://bennilsson.github.io/Blog/blog-acorn2d.html) on this same project.
+If you would like to see more take a look at Ben's [post](https://bennilsson.github.io/Blog/blog-acorn2d.html) on this same project.
 
 It is a 2D engine that is built on top of [GLFW](https://www.glfw.org/) and [OpenGL](https://www.opengl.org/).
 
@@ -27,12 +28,12 @@ Tracy is a C++ profiler that was easy to set up. It is a header-only library wit
 The part that got me excited is that you can use it from the website if you have a saved profiling session meaning you can test it against older versions of your code to see if you made an improvement
 [Link to Tracy](https://tracy.nereid.pl/)
 
-I used it to identify performance improvements of up to 2,000 FPS, and captured some useful screenshots along the way.
+I managed to use it to improve performance up to 2000fps and along the way managed to pick up some awesome screenshots.
 <img src="assets/img/funny-0.png" class="img-responsive" alt="Tracy profiler showing extremely high frame time spikes in a humorous way">
 
 <!-- aixlog -->
 ## Aixlog
-Aixlog is a C++ logging library that is very easy to use. It has a very simple API and it is very fast.
+Aixlog is a C++ logging library that is very easy to use.
 \`\`\`cplusplus
 Log::init(
 {
@@ -104,7 +105,7 @@ This is a video of what the code does, there is more code however you get the id
 </div>
 
 ## Protobufs
-Protobufs are a way to serialize data in a way that is very fast and very small. It is a binary format that is very fast to read and write. It is also very small, which is great for network traffic.
+Protobufs are a binary format for serializing data. It is fast to read and write and it is also very small, which is great for network traffic.
 
 It is a bit of a pain to set up however once you have it set up it is very easy to use. You just need to create a .proto file and then run the protoc compiler on it. It will generate C++ code that you can use to serialize and deserialize the data.
 \`\`\`protobuf
@@ -182,8 +183,6 @@ message NetMessages
 This is our base protobuf for the engine; this is how multiplayer works. At the moment it is very inspired by source engine and how that works so there are "ticks" and network messages
 
 ## Conclusion
-So this is the architecture of Acorn2D. It is a very simple engine that is very easy to use. It is also very fast and very small. It is a great engine for 2D games and it is very easy to use.
-
 Honestly I am very happy with how it has gone and will make more blogs on it in the future as there is some awesome stuff in here!`
 };
 

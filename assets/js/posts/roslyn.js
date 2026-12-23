@@ -1,5 +1,6 @@
 window.BLOG_POSTS = window.BLOG_POSTS || {};
 window.BLOG_POSTS["roslyn"] = {
+  slug: "using-roslyn-source-generators-to-create-a-networking-library",
   title: "Using Roslyn Source Generators to create a Networking Library",
   date: "May 2025",
   author: "Josh Mobley",
@@ -16,9 +17,9 @@ Here is a quick video of the project
 </div>
 
 
-[Roslyn](https://github.com/dotnet/roslyn) is a powerful compiler that allows you to create source generators (You can also create analyzers that will look at your code instead of generating new code) that will create code at compile time. This is amazing to allow people to put attributes on code and make the source generator do the heavy lifting.
+[Roslyn](https://github.com/dotnet/roslyn) is the C# compiler, and it allows you to create source generators (You can also create analyzers that will look at your code instead of generating new code) that will create code at compile time. This is amazing to allow people to put attributes on code and make the source generator do the heavy lifting.
 
-In this blog post I will explain how I used source generators to generate the boilerplate that you wouldn't want programmers to maintain by hand.
+In this blog post I will be going over how I used source generators to basically generate the gunk that you wouldn't want programmers to deal with.
 
 ## What is a source generator?
 
@@ -125,7 +126,7 @@ ProcessStateMessage(context, compilation, receiver, "NetworkServerPlayerDisconne
 \`\`\`
 
 ## Conclusion
-In conclusion, using Roslyn to generate code is a powerful way to create boilerplate code that you don't want to write yourself. It allows you to create code that is easy to read and understand while also being easy to maintain. It became especially useful when I needed to update the code without breaking existing games.
+Generating the code became very useful whenever I needed to update it and didn't want to break all the games around it!
 
 It is a bit of a pain to set up however once you have it set up it is very easy to use.
 

@@ -369,29 +369,13 @@
     })(window.toggleMemeMode);
   })();
 
-  function getBlogPostUrl(key) {
-    const slugs = {
-      objectsnapshots: 'object-leaking-via-initial-snapshots-in-s-and-box',
-      's&box2': 'investigating-the-missing-sync-vars-in-s-and-box-s-deltasnapshot-system',
-      's&box': 'optimizing-networked-state-sync-a-look-at-s-and-box-s-deltasnapshot-system',
-      '01': 'object-pooling-in-multiplayer-performance-and-pitfalls',
-      mario: 'mario-a-platformer-remake-in-sdl',
-      towerdefence: 'online-co-op-tower-defence-multiplayer-and-optimization',
-      gmod: 'how-garry-s-mod-kickstarted-my-game-dev-journey',
-      mmo: 'designing-a-scalable-mmo-my-final-year-project',
-      roslyn: 'using-roslyn-source-generators-to-create-a-networking-library',
-      acorn2d: 'building-acorn2d-tools-from-a-custom-multiplayer-engine'
-    };
-    return `blog/${slugs[key] || key}.html`;
-  }
-
   function getDynamicBlogPosts() {
     if (!window.BLOG_POSTS) return [];
     return Object.entries(window.BLOG_POSTS).filter(([, post]) => !post.hidden).map(([key, post]) => ({
       title: post.title,
       description: post.description,
       image: post.headerImage,
-      url: getBlogPostUrl(key),
+      url: `blog/${post.slug}.html`,
       key: key
     })).sort((a, b) => {
       const dateA = Date.parse(window.BLOG_POSTS[a.key].date) || 0;
@@ -458,19 +442,19 @@
       classes: "professional cplusplus unreal ",
       image: "assets/img/optimized/code.jpg",
       alt: "Unannounced AAA Project",
-      summary: "Networking and performance engineering on an unannounced AAA Unreal project in C++; details are confidential.",
-      date: "2026 - Present",
+      summary: "Networking and performance work in C++ and Unreal Engine.",
+      date: "2026",
       links: []
     },
     {
       title: "PowerWash Simulator 2",
       classes: "professional csharp unity",
       image: "assets/img/optimized/portfolio/powerwash.png",
-      alt: "Powerwash Simulator 2",
-      summary: "Contributed to the release of PowerWash Simulator 2 using C# and Unity.",
-      date: "2025 - 2025",
+      alt: "PowerWash Simulator 2",
+      summary: "Worked on the release of PowerWash Simulator 2 in C# and Unity.",
+      date: "2025",
       links: [
-        { url: "https://store.steampowered.com/app/2968420/PowerWash_Simulator_2/", text: "Powerwash Simulator 2 Website" }
+        { url: "https://store.steampowered.com/app/2968420/PowerWash_Simulator_2/", text: "PowerWash Simulator 2 on Steam" }
       ]
     },
     {
@@ -478,8 +462,8 @@
       classes: "professional cplusplus unreal ",
       image: "assets/img/optimized/portfolio/seaofthieves.jpg",
       alt: "Sea of Thieves",
-      summary: "Networking and performance engineering for Sea of Thieves in C++ and Unreal Engine.",
-      date: "2024 - 2025",
+      summary: "Networking and performance work in C++ and Unreal Engine.",
+      date: "2023 - 2025, 2026 - Present",
       links: [
         { url: "https://www.seaofthieves.com/", text: "Sea of Thieves Website" }
       ]
@@ -490,7 +474,7 @@
       image: "assets/img/optimized/fable.jpg",
       alt: "Fable",
       summary: "Built and maintained C# and WPF tools for content creators working on Fable.",
-      date: "2022",
+      date: "2021 - 2022",
       links: [
         { url: "https://www.xbox.com/en-GB/games/fable", text: "Fable Website" },
       ]
@@ -500,7 +484,7 @@
       classes: "professional csharp custom-engine ",
       image: "assets/img/optimized/forza.jpg",
       alt: "Forza Horizon",
-      summary: "Contributed to game and engine tooling for Forza Horizon using C#.",
+      summary: "Worked on game and engine tools in C#.",
       date: "2022",
       links: [
         { url: "https://forza.net/", text: "Forza Horizon Website" },
@@ -511,7 +495,7 @@
       classes: "personalprojects cplusplus lua custom-engine ",
       image: "assets/img/optimized/portfolio/portfolio-12.png",
       alt: "Acorn2D Custom Engine",
-      summary: "Built a custom 2D multiplayer engine and supporting tools in C++.",
+      summary: "A 2D multiplayer engine I made with a friend in C++.",
       date: "2024",
       links: [
         { url: "blog/building-acorn2d-tools-from-a-custom-multiplayer-engine.html", text: "Read Acorn2D article" }
@@ -522,7 +506,7 @@
       classes: "universityprojects csharp custom-engine unity ",
       image: "assets/img/optimized/portfolio/portfolio-9.jpg",
       alt: "MMO Services/Sharded Backend",
-      summary: "Designed a sharded C# multiplayer backend with a Unity client for an MMO project.",
+      summary: "My final year project, a sharded MMO backend in C# with a Unity client.",
       date: "2023",
       links: [
         { url: "blog/designing-a-scalable-mmo-my-final-year-project.html", text: "Read MMO backend article" }
@@ -533,7 +517,7 @@
       classes: "universityprojects cplusplus custom-engine ",
       image: "assets/img/optimized/portfolio/portfolio-7.jpg",
       alt: "Into the Crypt",
-      summary: "Built engine and gameplay systems using C++ and OpenGL.",
+      summary: "A game and engine made by a team of 9 in C++ and OpenGL.",
       date: "2023",
       links: []
     },
@@ -542,7 +526,7 @@
       classes: "personalprojects unity csharp ",
       image: "assets/img/optimized/portfolio/portfolio-14.png",
       alt: "Pinecone Networking",
-      summary: "Built a custom Unity networking solution in C# with a collaborator.",
+      summary: "A networking library for Unity in C#, made with a friend.",
       date: "2022",
       links: [
         { url: "blog/using-roslyn-source-generators-to-create-a-networking-library.html", text: "Read Roslyn article" }
@@ -553,8 +537,8 @@
       classes: "universityprojects unity csharp ",
       image: "assets/img/optimized/portfolio/portfolio-0.jpg",
       alt: "Online Multiplayer Tower Defence",
-      summary: "Built an online co-op tower defence game in Unity and C#.",
-      date: "2023",
+      summary: "An online co-op tower defence game in Unity and C#.",
+      date: "2020",
       links: [
         { url: "blog/online-co-op-tower-defence-multiplayer-and-optimization.html", text: "Read tower defence article" }
       ]
@@ -564,7 +548,7 @@
       classes: "personalprojects otherengine lua ",
       image: "assets/img/gmod.jpg",
       alt: "Garry's mod Content Creation",
-      summary: "Created Lua content for Garry's Mod that reached thousands of players.",
+      summary: "Lua scripts and addons, played by thousands of people.",
       date: "2015",
       links: [
         { url: "blog/how-garry-s-mod-kickstarted-my-game-dev-journey.html", text: "Read Garry's Mod article" }
@@ -650,7 +634,7 @@
       company: "Flix Interactive",
       companyUrl: "https://www.flixinteractive.com/",
       title: "Experienced Engineer",
-      description: "Multiplayer networking and performance work in C++ and Unreal Engine.",
+      description: "Multiplayer networking and performance work on Sea of Thieves in C++ and Unreal Engine.",
       links: [
         { url: "https://www.flixinteractive.com/", text: "Flix Interactive" }
       ]
@@ -664,6 +648,12 @@
       links: [
         { url: "https://github.com/Facepunch/sbox-public/pulls?q=is%3Apr+author%3Adeadmonstor+label%3Aaccepted", text: "Accepted pull requests" }
       ]
+    },
+    {
+      date: "2026 – Present",
+      company: "HackerOne",
+      title: "Security research",
+      description: "11 reports to Facepunch's bug bounty programme so far, all 11 valid."
     },
     {
       date: "May 2026 – December 2026",
@@ -690,13 +680,13 @@
       ]
     },
     {
-      date: "Present",
+      date: "2024",
       company: "Idle Fields",
       companyUrl: "https://store.steampowered.com/app/1807570/Idle_Fields/",
       title: "Developer",
-      description: "Co-developing Idle Fields, a Unity game built in C#.",
+      description: "An idle game I made with a friend in Unity and C#, released on Steam in February 2024.",
       links: [
-        { url: "https://store.steampowered.com/app/1807570/Idle_Fields/", text: "Idle Fields on Steam!" }
+        { url: "https://store.steampowered.com/app/1807570/Idle_Fields/", text: "Idle Fields on Steam" }
       ]
     },
     {
@@ -724,7 +714,7 @@
       date: "2019 – 2023",
       company: "Staffordshire University",
       companyUrl: "https://www.staffs.ac.uk/",
-      title: "BSc Computer Games Development",
+      title: "BSc (Hons) Computer Games Development",
       description: "Studied game development in C++ and C#. Projects included an MMO backend, multiplayer games, networked AI, and OpenGL.",
       links: [
         { url: "blog/designing-a-scalable-mmo-my-final-year-project.html", text: "MMO Backend" },
