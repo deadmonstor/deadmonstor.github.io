@@ -1,40 +1,28 @@
+/* Checks that every local link, image, script and #section in _site exists. */
 const fs = require('fs');
 const path = require('path');
+const { outputDir } = require('./build');
 
-const root = path.resolve(__dirname, '..');
+const pages = new Map(fs.readdirSync(outputDir, { recursive: true })
+  .filter(file => file.endsWith('.html'))
+  .map(file => [path.join(outputDir, file), fs.readFileSync(path.join(outputDir, file), 'utf8')]));
 const issues = [];
 
-function getHtmlFiles(directory) {
-  return fs.readdirSync(directory, { withFileTypes: true }).flatMap(entry => {
-    const entryPath = path.join(directory, entry.name);
-    if (entry.isDirectory()) return getHtmlFiles(entryPath);
-    return entry.isFile() && entry.name.endsWith('.html') ? [entryPath] : [];
-  });
-}
+for (const [file, html] of pages) {
+  for (const [, reference] of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
+    if (/^(?:[a-z]+:|\/\/|#$)/i.test(reference)) continue;
 
-function isExternal(reference) {
-  return /^(?:https?:|mailto:|javascript:|data:|#|\/\/)/i.test(reference);
-}
-
-for (const file of getHtmlFiles(root)) {
-  const html = fs.readFileSync(file, 'utf8');
-  const references = html.matchAll(/(?:href|src)="([^"#?]+)"/g);
-
-  for (const match of references) {
-    const reference = decodeURIComponent(match[1]);
-    if (isExternal(reference)) continue;
-
-    const target = path.resolve(path.dirname(file), reference);
-    if (!target.startsWith(root + path.sep) || !fs.existsSync(target)) {
-      issues.push(`${path.relative(root, file)} -> ${reference}`);
-    }
+    const [, target, hash] = reference.match(/^([^?#]*)(?:\?[^#]*)?(?:#(.*))?$/);
+    const targetFile = target ? path.resolve(path.dirname(file), decodeURIComponent(target)) : file;
+    const missing = !targetFile.startsWith(outputDir + path.sep) || !fs.existsSync(targetFile);
+    const missingSection = hash && pages.has(targetFile) && !pages.get(targetFile).includes(`id="${hash}"`);
+    if (missing || missingSection) issues.push(`${path.relative(outputDir, file)} -> ${reference}`);
   }
 }
 
 if (issues.length) {
-  console.error('Missing local HTML targets:');
-  issues.forEach(issue => console.error(`- ${issue}`));
+  console.error(`Broken links:\n${issues.map(issue => `- ${issue}`).join('\n')}`);
   process.exitCode = 1;
 } else {
-  console.log('No missing local href/src targets found in HTML files.');
+  console.log(`No broken links in ${pages.size} pages.`);
 }

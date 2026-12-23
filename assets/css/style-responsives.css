@@ -222,17 +222,6 @@
 		padding: 70px 0 70px;
 	}
 
-	.blog-item .blog-img {
-		margin-bottom: 20px;
-		margin-top: 35px;
-	}
-
-	.post-container {
-		margin: 0 auto;
-		width: 100%;
-		padding: 5rem 1.3rem;
-	}
-
 	#contact {
 		padding: 90px 0 100px;
 	}
@@ -430,24 +419,6 @@
 		transition: all .8s;
 	}
 
-	#header .site-heading,
-	#header .post-heading,
-	#header .page-heading {
-		padding: 50px 0;
-	}
-
-	#header .site-heading h1,
-	#header .page-heading h1 {
-		font-size: 80px;
-	}
-
-	#header .post-heading h1 {
-		font-size: 55px;
-	}
-
-	#header .post-heading .subheading {
-		font-size: 30px;
-	}
 }
 
 @media only screen and (min-width:1200px) {

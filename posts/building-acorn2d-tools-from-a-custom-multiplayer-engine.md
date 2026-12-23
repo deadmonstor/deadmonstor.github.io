@@ -1,12 +1,10 @@
-window.BLOG_POSTS = window.BLOG_POSTS || {};
-window.BLOG_POSTS["acorn2d"] = {
-  slug: "building-acorn2d-tools-from-a-custom-multiplayer-engine",
-  title: "The tools we used within Acorn2D",
-  date: "April 2025",
-  author: "Josh Mobley",
-  headerImage: "assets/img/optimized/portfolio/portfolio-12.png",
-  description: "The libraries and tools behind our custom 2D multiplayer engine in C++.",
-  content: `
+---
+title: The tools we used within Acorn2D
+date: 2025-05-01
+description: The libraries and tools behind our custom 2D multiplayer engine in C++.
+image: assets/img/optimized/portfolio/portfolio-12.png
+---
+
 ## Introduction
 Acorn2D is a 2D Multiplayer Engine that [Ben Nilsson](https://bennilsson.github.io/) and I have been working on for a while now. It is a custom engine that is built from the ground up.
 
@@ -20,7 +18,6 @@ So why did we make this engine? Well, I wanted to learn how to make a game engin
 In Acorn there are three projects that are important to understand. The first is the **Engine** project, which contains the engine code. The second is the **TestGame** project, which contains the game code. The third is the **Acorn** project, which contains the editor.
 
 The **Engine** project is a C++ project that contains the engine code. It is a static library linked to the **TestGame** project, which means that the engine code is compiled into the game executable.
-<!-- The game  -->
 
 ## Tracy
 Tracy is a C++ profiler that was easy to set up. It is a header-only library with a simple API and very little overhead.
@@ -29,36 +26,35 @@ The part that got me excited is that you can use it from the website if you have
 [Link to Tracy](https://tracy.nereid.pl/)
 
 I managed to use it to improve performance up to 2000fps and along the way managed to pick up some awesome screenshots.
-<img src="assets/img/funny-0.png" class="img-responsive" alt="Tracy profiler showing extremely high frame time spikes in a humorous way">
 
-<!-- aixlog -->
+![Tracy profiler showing extremely high frame time spikes in a humorous way](../assets/img/funny-0.png)
+
 ## Aixlog
 Aixlog is a C++ logging library that is very easy to use.
-\`\`\`cplusplus
+```cpp
 Log::init(
 {
 	std::make_shared<SinkCout>(Severity::trace, "%H:%M.%S [#severity] [#file | Function: #function | Line: #line] #message"),
 	std::make_unique<SinkFile>(Severity::trace, "latest.log", "%H:%M.%S [#severity] [#file | Function: #function | Line: #line] #message"),
 	std::make_shared<SinkNative>(gameTitle, Severity::error)
 });
-\`\`\`
+```
 
 This is what the example looks like
-\`\`\`cplusplus
+```text
 22:10.36 [Info] [Game.cpp | Function: InitializeInternal | Line: 35] Logging Initialized.
 22:10.36 [Info] [Game.cpp | Function: InitializeInternal | Line: 37] Engine Initializing.
 22:10.36 [Info] [Renderer.cpp | Function: Initialize | Line: 33] Renderer Initialized.
 22:11.42 [Warning] [SceneManager.cpp | Function: DestroyAllPendingGameObjects | Line: 296] GameObject is still referenced after being destroyed | 2 | class std::shared_ptr<class GameObject> | Ignore this unless there is loads of them.
-\`\`\`
+```
 
 ## Lua
 So you might be going hold on a minute; why lua? and honestly it was something I just wanted to try out. I had used lua before however never implemented it into a game engine.
 
-
 I used [sol2](https://github.com/ThePhD/sol2) which is a C++ to lua api to make it easier than writing raw lua api calls to make functions.
 
 This is some of the example code that I used within the base addon that I had to spawn people and pick them up
-\`\`\`lua
+```lua
 local function leftButtonUp()
 	isPickingSomeoneUp = false
 
@@ -98,17 +94,16 @@ hook.Add("OnSceneChanged", "OnSceneChanged", function()
 		gameObjects[key] = null;
 	end
 end)
-\`\`\`
+```
 This is a video of what the code does, there is more code however you get the idea.
-<div class="video-wrapper">
-    <iframe src="https://www.youtube-nocookie.com/embed/yAzBE10zwpk" title="Acorn2D Lua Scripting Demo" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-</div>
+
+![Acorn2D Lua Scripting Demo](https://youtu.be/yAzBE10zwpk)
 
 ## Protobufs
 Protobufs are a binary format for serializing data. It is fast to read and write and it is also very small, which is great for network traffic.
 
 It is a bit of a pain to set up however once you have it set up it is very easy to use. You just need to create a .proto file and then run the protoc compiler on it. It will generate C++ code that you can use to serialize and deserialize the data.
-\`\`\`protobuf
+```protobuf
 syntax = "proto3";
 package engine;
 import "google/protobuf/any.proto";
@@ -178,11 +173,9 @@ message NetMessages
 
 	repeated NetMessages.NetMessage_t usermsgs = 1;
 }
-\`\`\`
+```
 
 This is our base protobuf for the engine; this is how multiplayer works. At the moment it is very inspired by source engine and how that works so there are "ticks" and network messages
 
 ## Conclusion
-Honestly I am very happy with how it has gone and will make more blogs on it in the future as there is some awesome stuff in here!`
-};
-
+Honestly I am very happy with how it has gone and will make more blogs on it in the future as there is some awesome stuff in here!

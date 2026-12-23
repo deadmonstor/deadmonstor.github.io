@@ -1,7 +1,12 @@
 {
   "private": true,
   "scripts": {
-    "build:blog": "node scripts/generate-blog.js",
+    "new": "node scripts/new-post.js",
+    "dev": "node scripts/dev.js",
+    "build": "node scripts/build.js",
     "check:links": "node scripts/check-links.js"
+  },
+  "devDependencies": {
+    "marked": "^18.4.4"
   }
 }

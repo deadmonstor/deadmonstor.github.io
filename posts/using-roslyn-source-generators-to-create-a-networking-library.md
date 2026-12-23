@@ -1,21 +1,17 @@
-window.BLOG_POSTS = window.BLOG_POSTS || {};
-window.BLOG_POSTS["roslyn"] = {
-  slug: "using-roslyn-source-generators-to-create-a-networking-library",
-  title: "Using Roslyn Source Generators to create a Networking Library",
-  date: "May 2025",
-  author: "Josh Mobley",
-  headerImage: "assets/img/optimized/portfolio/portfolio-14.png",
-  description: "Roslyn source generators for a networking library.",
-  content: `
+---
+title: Using Roslyn Source Generators to create a Networking Library
+date: 2025-05-03
+description: How I used C# source generators to write the sync var and RPC code for a Unity networking library.
+image: assets/img/optimized/portfolio/portfolio-14.png
+---
+
 ## Introduction
 
 So [Ben Nilsson](https://bennilsson.github.io/) and I have been working on a networking library and I thought I would share some information on how I used Roslyn to generate code for it.
 
 Here is a quick video of the project
-<div class="video-wrapper">
-    <iframe src="https://www.youtube-nocookie.com/embed/aeSxeWELe9s" title="Pinecone Networking Demo Video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-</div>
 
+![Pinecone Networking Demo Video](https://youtu.be/aeSxeWELe9s)
 
 [Roslyn](https://github.com/dotnet/roslyn) is the C# compiler, and it allows you to create source generators (You can also create analyzers that will look at your code instead of generating new code) that will create code at compile time. This is amazing to allow people to put attributes on code and make the source generator do the heavy lifting.
 
@@ -27,16 +23,16 @@ A source generator is a way to generate code at compile time. This means that yo
 
 For example, in the context of a Networking Library most of them will allow you to put attributes on top of methods and properties to have them "sync" like this
 
-\`\`\`csharp
+```csharp
 [NetworkSync]
 public int Kills { get; set; }
-\`\`\`
+```
 
 This will then generate the code that will allow you to sync the kills property over the network, however how does it know what to do?
 
 Well this is where the source generator comes in, it will look at the code and generate the code that will allow you to sync the kills property over the network.
 
-\`\`\`csharp
+```csharp
 public partial class Player
 {
     /// <remarks>This is a generated function for SyncVars</remarks>
@@ -59,7 +55,7 @@ public partial class Player
         set { Kills = value; NotifyPropertyChanged(); }
     }
 }
-\`\`\`
+```
 
 This is the generated code that will allow you to sync the kills property over the network. This is done by creating a new property called KillsGenerated that the developer will have to set instead of the main variable
 
@@ -71,7 +67,7 @@ Roslyn gives you APIs for reading the syntax and semantic information that make 
 
 It will then give you a syntax tree that you can then walk over and look for the attributes that you want to generate code for. This is done by using the **ISyntaxReceiver** interface that will allow you to look at the nodes in the tree and see if they have the attribute that you are looking for.
 
-\`\`\`csharp
+```csharp
  public class SyntaxReceiver : ISyntaxReceiver
 {
     public List<FieldDeclarationSyntax> Fields = new List<FieldDeclarationSyntax>();
@@ -94,11 +90,13 @@ It will then give you a syntax tree that you can then walk over and look for the
         }
     }
 }
-\`\`\`
+```
 
 Here is an example of a syntax tree that you can get from Roslyn, this is a very simple one however it will show you how to get the nodes that you want.
 <a href="https://learn.microsoft.com/en-us/dotnet/csharp/roslyn-sdk/get-started/syntax-analysis" target="_blank">
-    <img src="https://learn.microsoft.com/en-us/dotnet/csharp/roslyn-sdk/get-started/media/walkthrough-csharp-syntax-figure1.png" class="img-responsive" alt="Example Roslyn syntax tree diagram">
+
+![Example Roslyn syntax tree diagram](https://learn.microsoft.com/en-us/dotnet/csharp/roslyn-sdk/get-started/media/walkthrough-csharp-syntax-figure1.png)
+
 </a>
 
 Because we only care about the fields and methods that have the attribute we can just check if the node has any attributes and then add it to the list.
@@ -107,13 +105,13 @@ Now that we have all the nodes that we care about we can then generate the code 
 
 We can also generate static code by just injecting it into a "new" file by doing this
 
-\`\`\`csharp
+```csharp
 context.AddSource("GeneratedNetworkHelpers.g.cs", SourceText.From(target.ToString(), Encoding.UTF8));
-\`\`\`
+```
 This will then generate a new file called GeneratedNetworkHelpers.g.cs; we do this in this case so that we can inject some helper function like IsClient/IsServer and all attribute information just incase we want to update it on the fly!
 
 Now we have all the information we need to use .nets reflection system to get the attributes and then generate the code that we want to generate.
-\`\`\`csharp
+```csharp
 ProcessNetworkMessageMethod(context, compilation, receiver, "NetworkRPC");
 ProcessNetworkMessageMethod(context, compilation, receiver, "NetworkCommand");
 ProcessNetworkMessageMethod(context, compilation, receiver, "NetworkTargetRPC");
@@ -123,7 +121,7 @@ ProcessNetworkSerialize(context, compilation, receiver, "NetworkSerialize");
 
 ProcessStateMessage(context, compilation, receiver, "NetworkServerPlayerConnected");
 ProcessStateMessage(context, compilation, receiver, "NetworkServerPlayerDisconnected");
-\`\`\`
+```
 
 ## Conclusion
 Generating the code became very useful whenever I needed to update it and didn't want to break all the games around it!
@@ -134,15 +132,15 @@ It is a bit of a pain to set up however once you have it set up it is very easy 
 Here is an example of the generated code that will be generated for the NetworkRPC attribute
 
 Game code:
-\`\`\`csharp
+```csharp
 [NetworkRPC(MessageReliability.Unreliable, true)]
 public void RpcSyncAnimToClient(AnimationInfo animationInfo)
 {
 }
-\`\`\`
+```
 
 Generated code:
-\`\`\`csharp
+```csharp
 public partial class NetworkAnimatorBasic
 {
     public partial class Generated
@@ -166,12 +164,12 @@ public partial class NetworkAnimatorBasic
         }
     }
 }
-\`\`\`
+```
 
 Here is an example of the generated code that will be generated for the NetworkMessage attribute
 
 Game code:
-\`\`\`csharp
+```csharp
 [NetworkSerialize]
 public class PlayerInfo
 {
@@ -189,9 +187,9 @@ public class PlayerInfo
         this.playerName = playerName;
     }
 }
-\`\`\`
+```
 Generated code:
-\`\`\`csharp
+```csharp
 public partial class NetworkMessage
 {
     public NetworkMessage AddPlayerInfo(PlayerInfo value)
@@ -219,7 +217,4 @@ public partial class NetworkMessage
         return value;
     }
 }
-\`\`\`
-    `
-};
-
+```

@@ -11,14 +11,11 @@
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<meta property="og:title" content="Joshua Mobley | Game Networking &amp; C++ Engineer">
-	<meta property="og:description" content="Joshua Mobley is a UK-based game developer specialising in networked systems, C++, Unreal Engine, Unity, and performance optimisation.">
-	<meta property="og:type" content="website">
+	<meta property="og:description" content="Josh Mobley (deadmonstor) is a UK game programmer working on multiplayer networking and performance in C++ and C#. Sea of Thieves, PowerWash Simulator 2, Fable and s&amp;box.">
+	<meta property="og:type" content="profile">
 	<meta property="og:url" content="https://deadmonstor.github.io/">
 	<meta property="og:image" content="https://deadmonstor.github.io/assets/img/me.jpg">
-	<meta name="twitter:card" content="summary_large_image">
-	<meta name="twitter:title" content="Joshua Mobley | Game Networking &amp; C++ Engineer">
-	<meta name="twitter:description" content="Joshua Mobley is a UK-based game developer specialising in networked systems, C++, Unreal Engine, Unity, and performance optimisation.">
-	<meta name="twitter:image" content="https://deadmonstor.github.io/assets/img/me.jpg">
+	<meta name="twitter:card" content="summary">
 	<meta name="author" content="Joshua Mobley">
 	<script async src="https://www.googletagmanager.com/gtag/js?id=G-QPWGYQJDTC"></script>
 	<script>
@@ -47,24 +44,33 @@
 	</style>
 	<link rel="preload" href="assets/css/bootstrap.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
 	<link rel="preload" href="assets/css/font-awesome.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-	<link rel="preload" href="assets/css/style.css?v=20261008-6" as="style" onload="this.onload=null;this.rel='stylesheet'">
+	<link rel="preload" href="assets/css/style.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
 	<link rel="preload" href="assets/css/style-responsives.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
 	<noscript>
 		<link rel="stylesheet" href="assets/css/bootstrap.min.css">
 		<link rel="stylesheet" href="assets/css/font-awesome.min.css">
-		<link rel="stylesheet" href="assets/css/style.css?v=20261008-6">
+		<link rel="stylesheet" href="assets/css/style.css">
 		<link rel="stylesheet" href="assets/css/style-responsives.css">
 	</noscript>
 	<link rel="preload" href="https://fonts.googleapis.com/css?family=Lato:300,400,700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
 	<meta name="description"
-		content="Joshua Mobley is a UK-based game developer specialising in networked systems, C++, Unreal Engine, Unity, and performance optimisation.">
+		content="Josh Mobley (deadmonstor) is a UK game programmer working on multiplayer networking and performance in C++ and C#. Sea of Thieves, PowerWash Simulator 2, Fable and s&amp;box.">
 	<script type="application/ld+json">{
 		"@context":"https://schema.org",
-		"@type":"Person",
-		"name":"Joshua Mobley",
+		"@type":"ProfilePage",
 		"url":"https://deadmonstor.github.io/",
-		"jobTitle":"Game Developer",
-		"sameAs":["https://www.linkedin.com/in/joshua-mobley/","https://github.com/deadmonstor","https://twitter.com/deadmonstors"]
+		"mainEntity":{
+			"@type":"Person",
+			"name":"Joshua Mobley",
+			"alternateName":["Josh Mobley","deadmonstor"],
+			"url":"https://deadmonstor.github.io/",
+			"image":"https://deadmonstor.github.io/assets/img/me.jpg",
+			"jobTitle":"Experienced Engineer",
+			"worksFor":{"@type":"Organization","name":"Flix Interactive","url":"https://www.flixinteractive.com/"},
+			"alumniOf":{"@type":"CollegeOrUniversity","name":"Staffordshire University"},
+			"knowsAbout":["Game networking","Performance optimisation","C++","C#","Unreal Engine","Unity","s&box"],
+			"sameAs":["https://www.linkedin.com/in/joshua-mobley/","https://github.com/deadmonstor","https://twitter.com/deadmonstors","https://steamcommunity.com/id/deadmonstor"]
+		}
 	}</script>
 	<script type="application/ld+json">{
 		"@context":"https://schema.org",
@@ -169,7 +175,7 @@
 	<section id="experience">
 		<div class="container">
 			<h2>Experience</h2>
-			<div id="experience-list"></div>
+			<div id="experience-list"><!-- build:experience --></div>
 		</div>
 	</section>
 	<section id="portfolio">
@@ -202,7 +208,7 @@
 							<div id="project-filter-status" class="sr-only" aria-live="polite"></div>
 						</div>
 
-						<div id="project-list" class="container"></div>
+						<div id="project-list" class="container"><!-- build:projects --></div>
 					</div>
 				</div>
 			</div>
@@ -235,8 +241,8 @@
 				</div>
 			</div>
 			<br>
-			<div id="blog-list"></div>
-			<p><a href="blog.html" class="btn btn-dark blog-removeunderline">View all posts</a></p>
+			<!-- build:posts -->
+			<p class="blog-more"><a href="blog.html" class="btn btn-dark blog-removeunderline">View all posts</a></p>
 		</div>
 	</section>
 	<section id="contact">
@@ -294,18 +300,8 @@
 	<script defer src="assets/js/jquery.js"></script>
 	<script defer src="assets/js/bootstrap.min.js"></script>
 	<script defer src="assets/js/text-rotate.js"></script>
-	<script defer src="assets/js/posts/s%26box3.js?v=20261223"></script>
-	<script defer src="assets/js/posts/s%26box2.js?v=20261223"></script>
-	<script defer src="assets/js/posts/s%26box.js?v=20261223"></script>
-	<script defer src="assets/js/posts/roslyn.js?v=20261223"></script>
-	<script defer src="assets/js/posts/acorn2d.js?v=20261223"></script>
-	<script defer src="assets/js/posts/gmod.js?v=20261223"></script>
-	<script defer src="assets/js/posts/mario.js?v=20261223"></script>
-	<script defer src="assets/js/posts/mmo.js?v=20261223"></script>
-	<script defer src="assets/js/posts/towerdefence.js?v=20261223"></script>
-	<script defer src="assets/js/posts/01.js?v=20261223"></script>
 	<script defer src="assets/js/app.js"></script>
-	<script defer src="assets/js/main.js?v=20261223-3"></script>
+	<script defer src="assets/js/main.js"></script>
 </body>
 
 </html>
