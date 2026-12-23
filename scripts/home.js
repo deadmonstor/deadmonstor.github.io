@@ -106,6 +106,29 @@ const experienceList = [
 
 const projectList = [
   {
+    title: "s&box",
+    classes: "personalprojects csharp custom-engine ",
+    image: "assets/img/blog/dormancy-preview.png",
+    alt: "Drawing of a sweating server asking crates if they have changed",
+    summary: "Networking, rendering, editor and memory fixes in Facepunch's game engine, with 56 pull requests accepted.",
+    date: "2026 - Present",
+    links: [
+      { url: "https://github.com/Facepunch/sbox-public/pulls?q=is%3Apr+author%3Adeadmonstor+label%3Aaccepted", text: "Accepted PRs" },
+      { url: "blog/network-dormancy-in-s-and-box.html", text: "Read dormancy article" }
+    ]
+  },
+  {
+    title: "Sea of Thieves",
+    classes: "professional cplusplus unreal ",
+    image: "assets/img/optimized/portfolio/seaofthieves.jpg",
+    alt: "Sea of Thieves",
+    summary: "Networking and performance work in C++ and Unreal Engine.",
+    date: "2023 - 2025, 2026 - Present",
+    links: [
+      { url: "https://www.seaofthieves.com/", text: "Sea of Thieves Website" }
+    ]
+  },
+  {
     title: "Unannounced AAA Project",
     classes: "professional cplusplus unreal ",
     image: "assets/img/optimized/code.jpg",
@@ -123,17 +146,6 @@ const projectList = [
     date: "2025",
     links: [
       { url: "https://store.steampowered.com/app/2968420/PowerWash_Simulator_2/", text: "PowerWash Simulator 2 on Steam" }
-    ]
-  },
-  {
-    title: "Sea of Thieves",
-    classes: "professional cplusplus unreal ",
-    image: "assets/img/optimized/portfolio/seaofthieves.jpg",
-    alt: "Sea of Thieves",
-    summary: "Networking and performance work in C++ and Unreal Engine.",
-    date: "2023 - 2025, 2026 - Present",
-    links: [
-      { url: "https://www.seaofthieves.com/", text: "Sea of Thieves Website" }
     ]
   },
   {
