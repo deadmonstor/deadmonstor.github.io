@@ -169,6 +169,23 @@ html {
 	color: #e0e0e0;
 }
 
+.post-content table {
+	width: 100%;
+	margin: 20px 0;
+	border-collapse: collapse;
+	font-size: 16px;
+}
+
+.post-content th,
+.post-content td {
+	padding: 10px 12px;
+	border-bottom: 1px solid #333;
+}
+
+.post-content th {
+	color: #fff;
+}
+
 .video-wrapper {
 	margin: 24px 0;
 }

@@ -1,7 +1,7 @@
 ---
-title: Optimising Networked State Sync: A Look at s&box's DeltaSnapshot System
+title: How s&box decides what to send each player
 date: 2026-06-27
-description: How s&box decides what networked state to send to each player, and what happens when the acks come back too late.
+description: A look at the DeltaSnapshot networking system.
 image: assets/img/sbox.jpg
 ---
 

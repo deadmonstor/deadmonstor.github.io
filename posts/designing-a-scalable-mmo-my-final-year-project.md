@@ -1,7 +1,7 @@
 ---
 title: My final year project, an MMO backend
 date: 2025-05-01
-description: A C# backend that splits an MMO into worlds and services, with a Unity client.
+description: Splitting a C# server into worlds and services.
 image: assets/img/optimized/portfolio/portfolio-9.jpg
 ---
 

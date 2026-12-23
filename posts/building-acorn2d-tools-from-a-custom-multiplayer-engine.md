@@ -1,7 +1,7 @@
 ---
 title: The tools we used within Acorn2D
 date: 2025-05-01
-description: The libraries and tools behind our custom 2D multiplayer engine in C++.
+description: What's behind our custom C++ game engine.
 image: assets/img/optimized/portfolio/portfolio-12.png
 ---
 

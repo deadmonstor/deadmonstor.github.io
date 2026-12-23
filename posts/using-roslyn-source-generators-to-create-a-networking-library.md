@@ -1,7 +1,7 @@
 ---
 title: Using Roslyn Source Generators to create a Networking Library
 date: 2025-05-03
-description: How I used C# source generators to write the sync var and RPC code for a Unity networking library.
+description: Getting C# to write the boring code for me.
 image: assets/img/optimized/portfolio/portfolio-14.png
 ---
 

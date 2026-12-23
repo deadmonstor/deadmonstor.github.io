@@ -1,7 +1,7 @@
 ---
 title: Online co-op tower defence in Unity
 date: 2020-11-09
-description: My second year university project, and what I learnt about networking with Mirror.
+description: What I learnt about networking with Mirror.
 image: assets/img/optimized/portfolio/portfolio-0.jpg
 ---
 

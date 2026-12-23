@@ -1,7 +1,7 @@
 ---
 title: Object pooling in a multiplayer game
 date: 2020-10-24
-description: How I pooled bullets and enemies in a multiplayer Unity game, and the bugs I got from not resetting them.
+description: Reusing bullets, and the bugs that caused.
 image: assets/img/optimized/portfolio/portfolio-11.jpg
 ---
 

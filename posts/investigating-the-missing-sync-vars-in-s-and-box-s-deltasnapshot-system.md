@@ -1,7 +1,7 @@
 ---
-title: Investigating the missing sync vars in s&box's DeltaSnapshot System
+title: The s&box sync var bug that only showed up when you lagged
 date: 2026-07-04
-description: Why [Sync] vars in s&box could get stuck on the wrong value when acks arrive late, and how I fixed it.
+description: Fixing late acks in the DeltaSnapshot system.
 image: assets/img/blog/sbox_2.png
 ---
 

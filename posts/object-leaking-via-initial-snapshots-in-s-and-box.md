@@ -1,7 +1,7 @@
 ---
-title: Object leaking via Initial Snapshots in s&box
+title: Why s&box was sending players objects they couldn't see
 date: 2026-07-05
-description: Joining an s&box server used to send you objects that INetworkVisible should have hidden. Here's why, and the fix.
+description: INetworkVisible got ignored when joining.
 image: assets/img/blog/sbox_3.jpg
 ---
 

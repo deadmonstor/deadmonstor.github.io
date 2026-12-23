@@ -1,7 +1,7 @@
 ---
 title: How Garry's Mod kick started my love for game development
 date: 2020-10-24
-description: How making Lua scripts and HUDs for Garry's Mod got me into game development.
+description: It started with Lua scripts and HUDs.
 image: assets/img/gmod_background.jpg
 ---
 

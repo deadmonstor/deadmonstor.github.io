@@ -22,7 +22,7 @@ const today = [now.getFullYear(), now.getMonth() + 1, now.getDate()].map(part =>
 fs.writeFileSync(file, `---
 title: ${title}
 date: ${today}
-description: One sentence on what this post answers. Google shows this under the title.
+description: One short line, under 45 characters
 image: assets/img/optimized/code.jpg
 draft: true
 ---
