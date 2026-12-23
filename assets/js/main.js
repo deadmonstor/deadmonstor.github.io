@@ -666,7 +666,7 @@
       ]
     },
     {
-      date: "August 2026 – December 2026",
+      date: "May 2026 – December 2026",
       company: "Flix Interactive",
       companyUrl: "https://www.flixinteractive.com/",
       title: "Software Engineer Level 2",
@@ -678,7 +678,7 @@
       ]
     },
     {
-      date: "2024 – July 2026",
+      date: "June 2024 – May 2026",
       company: "Flix Interactive",
       companyUrl: "https://www.flixinteractive.com/",
       title: "Software Engineer Level 1",
