@@ -285,7 +285,7 @@ function renderProjects() {
 							<div class="${project.classes.trim()} grid mix col-md-4 col-sm-6 col-xs-12">
 								<h3 class="title">${escapeHtml(project.title)}</h3>
 								<figure class="port-desc">
-									<img src="${project.image}" class="img-responsive" alt="${escapeHtml(project.alt)}" loading="lazy" decoding="async">
+									<img src="${project.image}" data-max-width="800" class="img-responsive" alt="${escapeHtml(project.alt)}" loading="lazy" decoding="async">
 									<figcaption>
 										<div class="project-summary">${escapeHtml(project.summary)}</div>
 										<div class="project-date">Date: ${escapeHtml(project.date)}</div>

@@ -131,7 +131,7 @@ After the changes video:
 
 The PR for this fix is [here](https://github.com/Facepunch/sbox-public/pull/11359)
 
-EDIT: This is in the engine now, and so are the [dormant objects](https://github.com/Facepunch/sbox-public/pull/12147) I was working on when I wrote this.
+EDIT: This is in the engine now, and so are the [dormant objects](network-dormancy-in-s-and-box.html) I was working on when I wrote this.
 
 ## Links
 

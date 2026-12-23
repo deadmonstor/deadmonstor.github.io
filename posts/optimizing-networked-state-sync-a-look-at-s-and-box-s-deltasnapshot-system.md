@@ -107,13 +107,13 @@ Currently every frame we are looping over all network objects to check if they h
 
 ![Superluminal profile of s&box looping over every networked object](../assets/img/blog/sbox_profile.png)
 
-Image is of the profiler [https://superluminal.eu/](https://superluminal.eu/)
+Image is of the profiler [Superluminal](https://superluminal.eu/)
 
 ## Dormant Objects
 
 Currently I am testing a change to set them to "dormant" if everyone has all the slots and snapshots acknowledged and nothing has changed. We can do that by putting hooks in all places anything changes and then just adding them back into the loop when they change. This will reduce the number of objects we have to loop over and should improve performance. This is currently the difference between the server handling 100 clients and 10000 objects, versus falling over before that. I am not done with testing however as I am sure I have missed some edge cases where objects can change without the server knowing about it, so I am still testing to make sure this is a safe change.
 
-EDIT: This is in the engine now! [Here is the PR](https://github.com/Facepunch/sbox-public/pull/12147), with 10,000 idle objects it went from 6.4ms to 0.5ms per tick.
+EDIT: This is in the engine now! [Here is the PR](https://github.com/Facepunch/sbox-public/pull/12147), with 10,000 idle objects it went from 6.4ms to 0.5ms per tick. I also wrote about [how the dormant objects work](network-dormancy-in-s-and-box.html).
 
 Before:
 
@@ -146,8 +146,7 @@ When the ratelimit is dropped your message is dropped, there is an optional conv
 Honestly I am having so much fun looking at this engine, I have currently got 5 PRs open and I am looking at more things to improve.
 The networking has a lot of improvements that could be made and I am looking to make some of them soon! So maybe another blog post.
 
-EDIT: Most of these PRs have been merged into the engine and even got a shoutout in the blog!
-[https://sbox.game/news/update-26-07-01#networking-improvements](https://sbox.game/news/update-26-07-01#networking-improvements)
+EDIT: Most of these PRs have been merged into the engine and even got a shoutout in the [s&box update](https://sbox.game/news/update-26-07-01#networking-improvements)!
 
 ## Links
 

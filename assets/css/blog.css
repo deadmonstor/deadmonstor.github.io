@@ -1,7 +1,3 @@
-html {
-	scroll-behavior: smooth;
-}
-
 .blog-page #navigation {
 	position: sticky;
 	top: 0;

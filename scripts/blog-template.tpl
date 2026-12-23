@@ -10,9 +10,9 @@
 	<meta name="author" content="Joshua Mobley">
 {{meta}}
 	<link rel="icon" href="{{root}}assets/img/favicon.ico" type="image/x-icon">
-	<link rel="preconnect" href="https://fonts.googleapis.com">
-	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Lato:300,400,700&display=swap">
+	<link rel="preload" as="image" href="{{headerImage}}" fetchpriority="high">
+	<link rel="preload" as="font" type="font/woff2" href="{{root}}assets/fonts/lato-400.woff2" crossorigin>
+	<link rel="preload" as="font" type="font/woff2" href="{{root}}assets/fonts/lato-700.woff2" crossorigin>
 	<link rel="stylesheet" href="{{root}}assets/css/bootstrap.min.css">
 	<link rel="stylesheet" href="{{root}}assets/css/font-awesome.min.css">
 	<link rel="stylesheet" href="{{root}}assets/css/prism.css">
@@ -30,7 +30,9 @@
 </head>
 
 <body class="blog-page">
-	<header id="navigation"></header>
+	<header id="navigation">
+		{{nav}}
+	</header>
 	<main id="main-content">
 {{main}}
 	</main>

@@ -2,10 +2,6 @@
   'use strict';
 
   jQuery(document).ready(function () {
-    $(window).on('load', function () {
-      $("#status").fadeOut();
-      $("#preloader").delay(250).fadeOut("slow");
-    });
     $(window).on('scroll', function () {
       if ($(window).scrollTop() > 100) {
         $('#navigation').addClass('nav-bg');
@@ -40,13 +36,6 @@
     };
 
     if (!prefersReducedMotion) setInterval(arrowBounce, 800);
-    $('a.smooth-scroll[href^="#"]').on('click', function (e) {
-      var anchor = $(this);
-      $('html, body').stop().animate({
-        scrollTop: $(anchor.attr('href')).offset().top - ($('#navigation').outerHeight() || 80)
-      }, 1000);
-      e.preventDefault();
-    });
   });
   const portfolioImages = [
     'assets/img/optimized/fable.jpg',
@@ -64,7 +53,6 @@
     let $bg1 = $('.bg-1');
     let $bg2 = $('.bg-2');
     $bg1.css({
-      'background-image': `url('${portfolioImages[current]}')`,
       'opacity': 1,
       'z-index': 1
     });
@@ -408,82 +396,6 @@
       });
     });
     updateProjectFilters();
-  });
-
-  function getNavbarHtml() {
-    const page = window.location.pathname.split('/').pop() || 'index.html';
-    const isIndex = page === 'index.html' || page === '';
-    const siteRoot = window.location.pathname.includes('/blog/') ? '../' : '';
-    const blogHref = isIndex ? '#blog' : `${siteRoot}blog.html`;
-    const navLinks = [
-      { name: 'Home', href: isIndex ? '#home' : `${siteRoot}index.html#home`, id: 'home' },
-      { name: 'About', href: isIndex ? '#about' : `${siteRoot}index.html#about`, id: 'about' },
-      { name: 'Experiences', href: isIndex ? '#experience' : `${siteRoot}index.html#experience`, id: 'experience' },
-      { name: 'Portfolio', href: isIndex ? '#portfolio' : `${siteRoot}index.html#portfolio`, id: 'portfolio' },
-      { name: 'Blog', href: blogHref, id: 'blog' },
-      { name: 'Contact', href: isIndex ? '#contact' : `${siteRoot}index.html#contact`, id: 'contact' },
-    ];
-    let active = window.location.hash.replace('#', '') || (isIndex ? 'home' : 'blog');
-    if (!isIndex) active = 'blog';
-    return `
-        <nav class="primary-navigation" aria-label="Primary">
-        <div class="container">
-          <div class="row">
-            <div class="col-sm-3">
-              <div class="logo">
-                <a href="${siteRoot}index.html">Joshua Mobley</a>
-              </div>
-            </div>
-            <div class="col-sm-9">
-              <div class="navigation-menu">
-                <div class="navbar">
-                  <div class="navbar-header">
-                    <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse" aria-controls="site-navigation" aria-expanded="false">
-                      <span class="sr-only">Toggle navigation</span>
-                      <span class="icon-bar"></span>
-                      <span class="icon-bar"></span>
-                      <span class="icon-bar"></span>
-                    </button>
-                  </div>
-                  <div id="site-navigation" class="navbar-collapse collapse">
-                    <ul class="nav navbar-nav navbar-right">
-                      ${navLinks.map(link => `<li><a class="smooth-scroll${active === link.id ? ' active' : ''}" href="${link.href}">${link.name}</a></li>`).join('')}
-                    </ul>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        </nav>
-      `;
-  }
-
-  document.addEventListener('DOMContentLoaded', function () {
-    var nav = document.getElementById('navigation');
-    if (nav) nav.innerHTML = getNavbarHtml();
-    $(document).on('click', 'a.smooth-scroll[href^="#"]', function (e) {
-      var anchor = $(this);
-      var href = anchor.attr('href');
-      if (href && href.startsWith('#') && $(href).length) {
-        $('html, body').stop().animate({
-          scrollTop: $(href).offset().top - ($('#navigation').outerHeight() || 80)
-        }, 1000);
-        e.preventDefault();
-      }
-    });
-    $(document).on('click', '.navbar-collapse.in', function (e) {
-      if ($(e.target).is('a') && $(e.target).attr('class') != 'dropdown-toggle') {
-        $(this).collapse('hide');
-      }
-    });
-    if (window.location.hash && $(window.location.hash).length) {
-      setTimeout(function () {
-        $('html, body').stop().animate({
-          scrollTop: $(window.location.hash).offset().top - ($('#navigation').outerHeight() || 80)
-        }, 800);
-      }, 200);
-    }
   });
 
 })(jQuery);

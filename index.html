@@ -8,8 +8,8 @@
 	<title>Joshua Mobley | Game Networking &amp; C++ Engineer</title>
 	<link rel="canonical" href="https://joshmobley.dev/">
 	<link rel="preload" as="image" href="assets/img/optimized/fable.jpg" fetchpriority="high">
-	<link rel="preconnect" href="https://fonts.googleapis.com">
-	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link rel="preload" as="font" type="font/woff2" href="assets/fonts/lato-400.woff2" crossorigin>
+	<link rel="preload" as="font" type="font/woff2" href="assets/fonts/lato-700.woff2" crossorigin>
 	<meta property="og:title" content="Joshua Mobley | Game Networking &amp; C++ Engineer">
 	<meta property="og:description" content="Josh Mobley (deadmonstor) is a UK game programmer working on multiplayer networking and performance in C++ and C#. Sea of Thieves, PowerWash Simulator 2, Fable and s&amp;box.">
 	<meta property="og:type" content="profile">
@@ -26,33 +26,10 @@
 		gtag('config', 'G-QPWGYQJDTC');
 	</script>
 	<link rel="icon" href="assets/img/favicon.ico" type="image/x-icon">
-	<style>
-		body { margin: 0; background: #121212; color: #e0e0e0; font-family: 'Lato', sans-serif; }
-		#navigation { position: fixed; inset: 0 0 auto; min-height: 72px; z-index: 1000; background: #1e1e1e; border-bottom: 1px solid #333; }
-		#home { position: relative; height: 100vh; min-height: 560px; overflow: hidden; }
-		.home-bg-container, .home-bg { position: absolute; inset: 0; width: 100%; height: 100%; }
-		.home-bg { background-size: cover; background-position: center; background-repeat: no-repeat; }
-		.home-bg-container { z-index: 0; overflow: hidden; }
-		.bg-1 { opacity: 1; z-index: 1; }
-		.overlay { position: relative; z-index: 2; height: 100%; }
-		.home-text { position: absolute; top: 50%; left: 50%; width: 80%; transform: translate(-50%, -50%); text-align: center; }
-		.profile-pic img { width: 170px; height: 170px; border-radius: 50%; border: 3px solid #fff; }
-		.home-text h1 { color: #fff; font-size: clamp(2.2rem, 8vw, 4rem); line-height: 1.2; }
-		.home-text h2 { color: #e0e0e0; }
-		#text-rotator > div { display: none; }
-		#text-rotator > div:first-child { display: block; }
-	</style>
-	<link rel="preload" href="assets/css/bootstrap.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-	<link rel="preload" href="assets/css/font-awesome.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-	<link rel="preload" href="assets/css/style.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-	<link rel="preload" href="assets/css/style-responsives.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-	<noscript>
-		<link rel="stylesheet" href="assets/css/bootstrap.min.css">
-		<link rel="stylesheet" href="assets/css/font-awesome.min.css">
-		<link rel="stylesheet" href="assets/css/style.css">
-		<link rel="stylesheet" href="assets/css/style-responsives.css">
-	</noscript>
-	<link rel="preload" href="https://fonts.googleapis.com/css?family=Lato:300,400,700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+	<link rel="stylesheet" href="assets/css/bootstrap.min.css">
+	<link rel="stylesheet" href="assets/css/font-awesome.min.css">
+	<link rel="stylesheet" href="assets/css/style.css">
+	<link rel="stylesheet" href="assets/css/style-responsives.css">
 	<meta name="description"
 		content="Josh Mobley (deadmonstor) is a UK game programmer working on multiplayer networking and performance in C++ and C#. Sea of Thieves, PowerWash Simulator 2, Fable and s&amp;box.">
 	<script type="application/ld+json">{
@@ -81,14 +58,9 @@
 </head>
 
 <body>
-	<div id="preloader">
-		<div id="status">
-			<div class="loader-revolve center">
-				<span></span>
-			</div>
-		</div>
-	</div>
-	<header id="navigation"></header>
+	<header id="navigation">
+		<!-- build:nav -->
+	</header>
 	<main id="main-content">
 	<div id="home">
 		<div class="home-bg-container">
@@ -101,7 +73,7 @@
 					<div class="col-md-12 text-center">
 						<div class="home-text">
 							<div class="profile-pic">
-								<img src="assets/img/me.jpg" width="170" height="170" alt="Joshua Mobley's profile picture" decoding="async" />
+								<img src="assets/img/me.jpg" data-max-width="340" width="170" height="170" alt="Joshua Mobley's profile picture" decoding="async" />
 							</div>
 
 							<div>
@@ -114,7 +86,7 @@
 							</h2>
 							<p class="hero-intro">I work on multiplayer, performance and tools for games.</p>
 							<div class="hero-actions">
-								<a href="#portfolio" class="btn btn-light smooth-scroll">View selected work</a>
+								<a href="#portfolio" class="btn btn-light">View selected work</a>
 								<a href="assets/CV.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-dark">Download CV</a>
 							</div>
 						</div>
@@ -227,7 +199,7 @@
 
 				<div class="col-md-3 col-sm-6 col-xs-12">
 					<p>
-						<a href="#contact" class="btn btn-dark btn-lg smooth-scroll">Get in Touch</a>
+						<a href="#contact" class="btn btn-dark btn-lg">Get in Touch</a>
 					</p>
 				</div>
 			</div>

@@ -65,7 +65,7 @@ internal void EnsureCreateMessageSent( Connection target )
 }
 ```
 
-EDIT: The [dormant objects](https://github.com/Facepunch/sbox-public/pull/12147) I was working on when I wrote this are in the engine now as well.
+EDIT: The [dormant objects](network-dormancy-in-s-and-box.html) I was working on when I wrote this are in the engine now as well.
 
 ## Links
 

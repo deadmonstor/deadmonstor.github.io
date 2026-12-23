@@ -13,18 +13,21 @@ const types = {
   '.txt': 'text/plain; charset=utf-8',
   '.jpg': 'image/jpeg',
   '.png': 'image/png',
+  '.webp': 'image/webp',
+  '.woff2': 'font/woff2',
   '.svg': 'image/svg+xml',
   '.ico': 'image/x-icon',
   '.pdf': 'application/pdf'
 };
 const browsers = new Set();
 let version = 0;
+let building = Promise.resolve();
 
-function rebuild() {
+async function rebuild() {
   try {
     // home.js is loaded with require, so forget the old copy
     delete require.cache[require.resolve('./home')];
-    build({ includeDrafts: true });
+    await build({ includeDrafts: true });
     version = Date.now();
     console.log(`${new Date().toLocaleTimeString()} updated`);
     browsers.forEach(browser => browser.write('data: reload\n\n'));
@@ -62,12 +65,13 @@ server.on('error', error => {
 });
 
 server.listen(port, '127.0.0.1', () => {
-  rebuild();
   let timer;
+  const queueBuild = () => { building = building.then(rebuild); };
   const queue = () => {
     clearTimeout(timer);
-    timer = setTimeout(rebuild, 150);
+    timer = setTimeout(queueBuild, 150);
   };
+  queueBuild();
   fs.watch(path.join(root, 'posts'), queue);
   fs.watch(path.join(root, 'assets'), { recursive: true }, queue);
   fs.watch(root, (event, file) => file === 'index.html' && queue());

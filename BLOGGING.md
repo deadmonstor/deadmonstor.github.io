@@ -17,7 +17,7 @@ It's normal Markdown.
 
 - Sections: `## Heading`. More than two of them gets an "On this page" list.
 - Code: three backticks with `csharp`, `cpp`, `c`, `lua` or `protobuf` after them.
-- Pictures: put the file in `assets/img/blog/`, then `![What the picture shows](../assets/img/blog/my-picture.png)`.
+- Pictures: put the file in `assets/img/blog/`, then `![What the picture shows](../assets/img/blog/my-picture.png)`. They get shrunk for you, so big ones are fine.
 - YouTube: `![What the video shows](https://youtu.be/VIDEO_ID)` on its own line.
 - Another post: `[link text](file-name-of-the-post.html)`.
 

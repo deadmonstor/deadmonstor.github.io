@@ -3,11 +3,13 @@
  * - posts/*.md becomes the blog
  * - index.html gets its jobs, projects and latest posts filled in
  * - everything in assets is copied over
+ * - pictures get swapped for small WebP copies
  */
 const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
 const { marked } = require('marked');
+const { optimiseImages } = require('./images');
 
 const root = path.resolve(__dirname, '..');
 const postsDir = path.join(root, 'posts');
@@ -110,7 +112,7 @@ function renderMarkdown(markdown) {
 function renderCards(posts, { rootPath, linkPath }) {
   return `<div class="blog-grid">${posts.map(post => `
 				<a class="blog-item" href="${linkPath}${post.slug}.html">
-					<div class="blog-img"><img src="${rootPath}${post.image}" alt="" loading="lazy" decoding="async"></div>
+					<div class="blog-img"><img src="${rootPath}${post.image}" data-max-width="800" alt="" loading="lazy" decoding="async"></div>
 					<div class="blog-desc">
 						<span class="blog-date">${post.month}${post.draft ? ' (draft)' : ''}</span>
 						<h3>${escapeHtml(post.title)}</h3>
@@ -129,6 +131,50 @@ function renderSocialMeta({ title, description, type, url, image }) {
     `<meta property="og:image" content="${image}">`,
     '<meta name="twitter:card" content="summary_large_image">'
   ].map(tag => `\t${tag}`).join('\n');
+}
+
+function renderNav(rootPath, activeId) {
+  const isHome = activeId === 'home';
+  const links = [
+    ['Home', 'home'],
+    ['About', 'about'],
+    ['Experiences', 'experience'],
+    ['Portfolio', 'portfolio'],
+    ['Blog', 'blog'],
+    ['Contact', 'contact']
+  ].map(([name, id]) => {
+    const href = isHome ? `#${id}` : id === 'blog' ? `${rootPath}blog.html` : `${rootPath}index.html#${id}`;
+    return `<li><a${id === activeId ? ' class="active"' : ''} href="${href}">${name}</a></li>`;
+  }).join('');
+
+  return `<nav class="primary-navigation" aria-label="Primary">
+			<div class="container">
+				<div class="row">
+					<div class="col-sm-3">
+						<div class="logo">
+							<a href="${rootPath}index.html">Joshua Mobley</a>
+						</div>
+					</div>
+					<div class="col-sm-9">
+						<div class="navigation-menu">
+							<div class="navbar">
+								<div class="navbar-header">
+									<button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse" aria-controls="site-navigation" aria-expanded="false">
+										<span class="sr-only">Toggle navigation</span>
+										<span class="icon-bar"></span>
+										<span class="icon-bar"></span>
+										<span class="icon-bar"></span>
+									</button>
+								</div>
+								<div id="site-navigation" class="navbar-collapse collapse">
+									<ul class="nav navbar-nav navbar-right">${links}</ul>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</nav>`;
 }
 
 function renderHeader(title, subtitle, image) {
@@ -171,6 +217,8 @@ function renderPost(post, posts) {
 
   return fillTemplate({
     root: '../',
+    nav: renderNav('../', 'blog'),
+    headerImage: `../${post.image}`,
     title,
     description,
     canonical,
@@ -198,6 +246,8 @@ function renderBlogIndex(posts) {
 
   return fillTemplate({
     root: '',
+    nav: renderNav('', 'blog'),
+    headerImage: 'assets/img/optimized/code.jpg',
     title,
     description,
     canonical,
@@ -220,6 +270,7 @@ function renderBlogIndex(posts) {
 function renderHomePage(posts) {
   const { renderExperience, renderProjects } = require('./home');
   const sections = {
+    nav: renderNav('', 'home'),
     experience: renderExperience(),
     projects: renderProjects(),
     posts: renderCards(posts.slice(0, 3), { rootPath: '', linkPath: 'blog/' })
@@ -231,8 +282,8 @@ function renderHomePage(posts) {
     });
 }
 
-function writePage(name, html) {
-  const versioned = html.replace(/((?:href|src)="(?:\.\.\/)?)(assets\/[^"?]+\.(?:css|js))"/g, (match, start, file) => {
+async function writePage(name, html) {
+  const versioned = (await optimiseImages(html, outputDir)).replace(/((?:href|src)="(?:\.\.\/)?)(assets\/[^"?]+\.(?:css|js))"/g, (match, start, file) => {
     const hash = crypto.createHash('md5').update(fs.readFileSync(path.join(root, file))).digest('hex').slice(0, 8);
     return `${start}${file}?v=${hash}"`;
   });
@@ -241,7 +292,7 @@ function writePage(name, html) {
   fs.writeFileSync(file, versioned);
 }
 
-function build({ includeDrafts = false } = {}) {
+async function build({ includeDrafts = false } = {}) {
   const posts = loadPosts(includeDrafts);
   const listed = posts.filter(post => !post.unlisted);
   const pages = {
@@ -255,7 +306,7 @@ function build({ includeDrafts = false } = {}) {
   for (const file of fs.readdirSync(root)) {
     if (/^google\w+\.html$/.test(file)) fs.copyFileSync(path.join(root, file), path.join(outputDir, file));
   }
-  for (const [name, html] of Object.entries(pages)) writePage(name, html);
+  for (const [name, html] of Object.entries(pages)) await writePage(name, html);
 
   const urls = [`${siteUrl}/`, `${siteUrl}/blog.html`, ...listed.map(post => `${siteUrl}/blog/${post.slug}.html`)];
   fs.writeFileSync(path.join(outputDir, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(url => `  <url><loc>${url}</loc></url>`).join('\n')}\n</urlset>\n`);
@@ -266,11 +317,11 @@ function build({ includeDrafts = false } = {}) {
 module.exports = { build, slugify, outputDir, postsDir, root };
 
 if (require.main === module) {
-  try {
-    const posts = build();
-    console.log(`Built the site with ${posts.length} posts into _site.`);
-  } catch (error) {
-    console.error(error.message);
-    process.exitCode = 1;
-  }
+  build().then(
+    posts => console.log(`Built the site with ${posts.length} posts into _site.`),
+    error => {
+      console.error(error.message);
+      process.exitCode = 1;
+    }
+  );
 }
