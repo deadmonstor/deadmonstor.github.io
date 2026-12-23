@@ -108,8 +108,8 @@ const projectList = [
   {
     title: "s&box",
     classes: "personalprojects csharp custom-engine ",
-    image: "assets/img/blog/dormancy-preview.png",
-    alt: "Drawing of a sweating server asking crates if they have changed",
+    image: "assets/img/sbox.jpg",
+    alt: "s&box",
     summary: "Networking, rendering, editor and memory fixes in Facepunch's game engine, with 56 pull requests accepted.",
     date: "2026 - Present",
     links: [

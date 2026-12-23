@@ -2,7 +2,7 @@
 title: The s&box sync var bug that only showed up when you lagged
 date: 2026-07-04
 description: Fixing late acks in the DeltaSnapshot system.
-image: assets/img/blog/sbox_2.png
+image: assets/img/blog/sbox_2.jpg
 ---
 
 ## Introduction
