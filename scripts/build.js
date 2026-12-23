@@ -12,7 +12,7 @@ const { marked } = require('marked');
 const root = path.resolve(__dirname, '..');
 const postsDir = path.join(root, 'posts');
 const outputDir = path.join(root, '_site');
-const siteUrl = 'https://deadmonstor.github.io';
+const siteUrl = 'https://joshmobley.dev';
 
 // Old links looked like blog.html?post=<key>
 const oldPostKeys = {
