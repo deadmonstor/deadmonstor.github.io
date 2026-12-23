@@ -15,16 +15,17 @@ const experienceList = [
     company: "s&box",
     companyUrl: "https://github.com/Facepunch/sbox-public",
     title: "Open source contributor",
-    description: "56 accepted pull requests to Facepunch's C# game engine, covering networking, the editor, the scene system, rendering and memory leaks.",
+    description: "56 accepted pull requests to Facepunch's C# game engine, covering networking, the editor, the scene system, rendering and memory leaks. Idle network objects now sleep until something changes, so 10,000 of them went from 6.35 ms to 0.02 ms per tick.",
     links: [
-      { url: "https://github.com/Facepunch/sbox-public/pulls?q=is%3Apr+author%3Adeadmonstor+label%3Aaccepted", text: "Accepted pull requests" }
+      { url: "https://github.com/Facepunch/sbox-public/pulls?q=is%3Apr+author%3Adeadmonstor+label%3Aaccepted", text: "Accepted pull requests" },
+      { url: "blog/network-dormancy-in-s-and-box.html", text: "Network dormancy" }
     ]
   },
   {
     date: "2026 – Present",
     company: "HackerOne",
     title: "Security research",
-    description: "11 reports to Facepunch's bug bounty programme so far, all 11 valid."
+    description: "I look for vulnerabilities in games and game engines. 11 reports so far, all 11 valid."
   },
   {
     date: "May 2026 – December 2026",
@@ -97,8 +98,10 @@ const experienceList = [
     company: "Garry's Mod",
     companyUrl: "https://gmod.facepunch.com/",
     title: "Personal projects",
-    description: "Built Lua scripts and custom content for Garry's Mod, used by thousands of players.",
+    description: "Built Lua scripts and custom content for Garry's Mod, used by thousands of players. Rainbow Physgun still has over 1,700 subscribers on the Workshop.",
     links: [
+      { url: "https://steamcommunity.com/sharedfiles/filedetails/?id=587066456", text: "Rainbow Physgun" },
+      { url: "https://steamcommunity.com/sharedfiles/filedetails/?id=716564019", text: "Levelling System" },
       { url: "blog/how-garry-s-mod-kickstarted-my-game-dev-journey.html", text: "Garry's Mod Content" }
     ]
   }
@@ -107,7 +110,7 @@ const experienceList = [
 const projectList = [
   {
     title: "s&box",
-    classes: "personalprojects csharp custom-engine ",
+    classes: "personalprojects csharp custom-engine sbox ",
     image: "assets/img/sbox.jpg",
     alt: "s&box",
     summary: "Networking, rendering, editor and memory fixes in Facepunch's game engine, with 56 pull requests accepted.",
@@ -115,6 +118,28 @@ const projectList = [
     links: [
       { url: "https://github.com/Facepunch/sbox-public/pulls?q=is%3Apr+author%3Adeadmonstor+label%3Aaccepted", text: "Accepted PRs" },
       { url: "blog/network-dormancy-in-s-and-box.html", text: "Read dormancy article" }
+    ]
+  },
+  {
+    title: "Spoils or Soil",
+    classes: "personalprojects csharp sbox ",
+    image: "assets/img/optimized/portfolio/spoils-or-soil.jpg",
+    alt: "Spoils or Soil",
+    summary: "A 1-4 player fantasy extraction game in s&box, made with Attempted Games for Game Jam III. I wrote most of the code and networking.",
+    date: "2026",
+    links: [
+      { url: "https://sbox.game/attemptedgames/projectironencore", text: "Play on s&box" }
+    ]
+  },
+  {
+    title: "Deposit Not Included",
+    classes: "personalprojects csharp sbox ",
+    image: "assets/img/optimized/portfolio/deposit-not-included.jpg",
+    alt: "Deposit Not Included",
+    summary: "A co-op s&box game about repairing a house before the landlord turns up, made with Attempted Games. I wrote most of the code and networking.",
+    date: "2026",
+    links: [
+      { url: "https://sbox.game/attemptedgames/sboxgamejam2", text: "Play on s&box" }
     ]
   },
   {
@@ -231,6 +256,7 @@ const projectList = [
     summary: "Lua scripts and addons, played by thousands of people.",
     date: "2015",
     links: [
+      { url: "https://steamcommunity.com/sharedfiles/filedetails/?id=587066456", text: "Rainbow Physgun" },
       { url: "blog/how-garry-s-mod-kickstarted-my-game-dev-journey.html", text: "Read Garry's Mod article" }
     ]
   }
