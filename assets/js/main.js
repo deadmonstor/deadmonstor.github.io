@@ -646,7 +646,27 @@
 
   const experienceList = [
     {
-      date: "August 2026 – Present",
+      date: "December 2026 – Present",
+      company: "Flix Interactive",
+      companyUrl: "https://www.flixinteractive.com/",
+      title: "Experienced Engineer",
+      description: "Multiplayer networking and performance work in C++ and Unreal Engine.",
+      links: [
+        { url: "https://www.flixinteractive.com/", text: "Flix Interactive" }
+      ]
+    },
+    {
+      date: "2026 – Present",
+      company: "s&box",
+      companyUrl: "https://github.com/Facepunch/sbox-public",
+      title: "Open source contributor",
+      description: "56 accepted pull requests to Facepunch's C# game engine, covering networking, the editor, the scene system, rendering and memory leaks.",
+      links: [
+        { url: "https://github.com/Facepunch/sbox-public/pulls?q=is%3Apr+author%3Adeadmonstor+label%3Aaccepted", text: "Accepted pull requests" }
+      ]
+    },
+    {
+      date: "August 2026 – December 2026",
       company: "Flix Interactive",
       companyUrl: "https://www.flixinteractive.com/",
       title: "Software Engineer Level 2",
