@@ -26,8 +26,8 @@
 		gtag('config', 'G-QPWGYQJDTC');
 	</script>
 	<link rel="icon" href="assets/img/favicon.ico" type="image/x-icon">
-	<link rel="stylesheet" href="assets/css/bootstrap.min.css">
-	<link rel="stylesheet" href="assets/css/font-awesome.min.css">
+	<link rel="stylesheet" href="assets/css/bootstrap-reboot.min.css">
+	<link rel="stylesheet" href="assets/css/bootstrap-grid.min.css">
 	<link rel="stylesheet" href="assets/css/style.css">
 	<link rel="stylesheet" href="assets/css/style-responsives.css">
 	<meta name="description"
@@ -70,7 +70,7 @@
 		<div class="overlay">
 			<div class="container">
 				<div class="row" style="top: 50vh; position: relative;">
-					<div class="col-md-12 text-center">
+					<div class="col-12 text-center">
 						<div class="home-text">
 							<div class="profile-pic">
 								<img src="assets/img/me.jpg" data-max-width="340" width="170" height="170" alt="Joshua Mobley's profile picture" decoding="async" />
@@ -107,42 +107,36 @@
 					<p class="about-actions">
 						<a target="_blank" rel="noopener noreferrer" href="assets/CV.pdf"
 							class="btn btn-dark about-cv"
-							aria-label="Open CV PDF in a new tab"><i class="fa fa-download" aria-hidden="true"></i> Download CV
+							aria-label="Open CV PDF in a new tab"><!-- icon:download --> Download CV
 						</a>
 					</p>
 					<ul class="about-social-icons" aria-label="Social profiles">
 						<li><a target="_blank" href="https://www.linkedin.com/in/joshua-mobley/"
-								rel="noopener noreferrer"><i class="fa fa-linkedin" aria-hidden="true"></i> LinkedIn</a></li>
+								rel="noopener noreferrer"><!-- icon:linkedin --> LinkedIn</a></li>
 						<li><a target="_blank" href="https://twitter.com/deadmonstors" rel="noopener noreferrer"
-								><i class="fa fa-twitter" aria-hidden="true"></i> Twitter</a></li>
+								><!-- icon:twitter --> Twitter</a></li>
 						<li><a target="_blank" href="https://github.com/deadmonstor" rel="noopener noreferrer"
-								><i class="fa fa-github" aria-hidden="true"></i> GitHub</a></li>
+								><!-- icon:github --> GitHub</a></li>
 						<li><a target="_blank" href="https://steamcommunity.com/id/deadmonstor"
-								rel="noopener noreferrer"><i class="fa fa-steam" aria-hidden="true"></i> Steam</a>
+								rel="noopener noreferrer"><!-- icon:steam --> Steam</a>
 						</li>
 					</ul>
 				</div>
-
-			</div>
 		</div>
-
 	</section>
 	<section id="skills">
 		<div class="container">
-			<div class="row">
 			<div class="mySkills text-center">
 				<h2>Core skills</h2>
-		</div>
-
-			<div class="row text-center">
-				<div class="col-sm-4 curSkills"><strong>C++ / C#</strong><span>Game and tools programming</span></div>
-				<div class="col-sm-4 curSkills"><strong>Networking</strong><span>Replication and multiplayer systems</span></div>
-				<div class="col-sm-4 curSkills"><strong>Performance</strong><span>Profiling and optimisation</span></div>
-				<div class="col-sm-4 curSkills"><strong>s&amp;box</strong><span>Engine work and multiplayer games</span></div>
-				<div class="col-sm-4 curSkills"><strong>Unreal / Unity</strong><span>Engine and gameplay systems</span></div>
-				<div class="col-sm-4 curSkills"><strong>Tools / WPF</strong><span>Workflow and editor tooling</span></div>
 			</div>
-
+			<div class="row text-center">
+				<div class="col-md-4 curSkills"><strong>C++ / C#</strong><span>Game and tools programming</span></div>
+				<div class="col-md-4 curSkills"><strong>Networking</strong><span>Replication and multiplayer systems</span></div>
+				<div class="col-md-4 curSkills"><strong>Performance</strong><span>Profiling and optimisation</span></div>
+				<div class="col-md-4 curSkills"><strong>s&amp;box</strong><span>Engine work and multiplayer games</span></div>
+				<div class="col-md-4 curSkills"><strong>Unreal / Unity</strong><span>Engine and gameplay systems</span></div>
+				<div class="col-md-4 curSkills"><strong>Tools / WPF</strong><span>Workflow and editor tooling</span></div>
+			</div>
 		</div>
 	</section>
 	<section id="experience">
@@ -153,53 +147,44 @@
 	</section>
 	<section id="portfolio">
 		<div class="container">
-			<div class="row">
-				<div>
-					<div class="col-md-12 text-center">
-						<h2>Projects</h2>
-					</div>
-
-					<div class="col-md-12 col-sm-12">
-						<div class="filter-btn col-md-12 text-center">
-							<div class="filter-group" role="group" aria-label="Filter by project type">
-								<span class="filter-label">Project type</span>
-								<button class="filter filter-type active" data-filter-group="type" data-filter="all" aria-pressed="true">All</button>
-								<button class="filter filter-type" data-filter-group="type" data-filter=".professional" aria-pressed="false">Professional Games</button>
-								<button class="filter filter-type" data-filter-group="type" data-filter=".universityprojects" aria-pressed="false">University Projects</button>
-								<button class="filter filter-type" data-filter-group="type" data-filter=".personalprojects" aria-pressed="false">Personal Projects</button>
-							</div>
-							<div class="filter-group" role="group" aria-label="Filter by technology">
-								<span class="filter-label">Technology</span>
-								<button class="filter filter-technology active" data-filter-group="technology" data-filter="all" aria-pressed="true">All</button>
-								<button class="filter filter-technology" data-filter-group="technology" data-filter=".sbox" aria-pressed="false">s&amp;box</button>
-								<button class="filter filter-technology" data-filter-group="technology" data-filter=".unity" aria-pressed="false">Unity</button>
-								<button class="filter filter-technology" data-filter-group="technology" data-filter=".unreal" aria-pressed="false">Unreal</button>
-								<button class="filter filter-technology" data-filter-group="technology" data-filter=".custom-engine" aria-pressed="false">Custom</button>
-								<button class="filter filter-technology" data-filter-group="technology" data-filter=".csharp" aria-pressed="false">C#</button>
-								<button class="filter filter-technology" data-filter-group="technology" data-filter=".cplusplus" aria-pressed="false">C++</button>
-								<button class="filter filter-technology" data-filter-group="technology" data-filter=".lua" aria-pressed="false">Lua</button>
-							</div>
-							<div id="project-filter-status" class="sr-only" aria-live="polite"></div>
-						</div>
-
-						<div id="project-list" class="container"><!-- build:projects --></div>
-					</div>
+			<h2 class="text-center">Projects</h2>
+			<div class="filter-btn text-center">
+				<div class="filter-group" role="group" aria-label="Filter by project type">
+					<span class="filter-label">Project type</span>
+					<button class="filter filter-type active" data-filter-group="type" data-filter="all" aria-pressed="true">All</button>
+					<button class="filter filter-type" data-filter-group="type" data-filter=".professional" aria-pressed="false">Professional Games</button>
+					<button class="filter filter-type" data-filter-group="type" data-filter=".universityprojects" aria-pressed="false">University Projects</button>
+					<button class="filter filter-type" data-filter-group="type" data-filter=".personalprojects" aria-pressed="false">Personal Projects</button>
 				</div>
+				<div class="filter-group" role="group" aria-label="Filter by technology">
+					<span class="filter-label">Technology</span>
+					<button class="filter filter-technology active" data-filter-group="technology" data-filter="all" aria-pressed="true">All</button>
+					<button class="filter filter-technology" data-filter-group="technology" data-filter=".sbox" aria-pressed="false">s&amp;box</button>
+					<button class="filter filter-technology" data-filter-group="technology" data-filter=".unity" aria-pressed="false">Unity</button>
+					<button class="filter filter-technology" data-filter-group="technology" data-filter=".unreal" aria-pressed="false">Unreal</button>
+					<button class="filter filter-technology" data-filter-group="technology" data-filter=".custom-engine" aria-pressed="false">Custom</button>
+					<button class="filter filter-technology" data-filter-group="technology" data-filter=".csharp" aria-pressed="false">C#</button>
+					<button class="filter filter-technology" data-filter-group="technology" data-filter=".cplusplus" aria-pressed="false">C++</button>
+					<button class="filter filter-technology" data-filter-group="technology" data-filter=".lua" aria-pressed="false">Lua</button>
+				</div>
+				<div id="project-filter-status" class="sr-only" aria-live="polite"></div>
 			</div>
+
+			<div id="project-list"><!-- build:projects --></div>
 		</div>
 	</section>
 	<section id="testimonial">
 		<div class="testimonial-bg" style="background-image: url('assets/img/optimized/code.jpg');"></div>
 		<div class="container">
 			<div class="row text-center">
-				<div class="col-md-9 col-sm-6 col-xs-12">
+				<div class="col-md-6 col-lg-9">
 					<h2 style="color: white; text-shadow: 2px 2px black;">Let's work together</h2>
 					<p style="color: white; text-shadow: 1.5px 1.5px black;padding-bottom:10px;">
 						Got a job or a project you want to talk about? Send me an email.
 					</p>
 				</div>
 
-				<div class="col-md-3 col-sm-6 col-xs-12">
+				<div class="col-md-6 col-lg-3">
 					<p>
 						<a href="#contact" class="btn btn-dark btn-lg">Get in Touch</a>
 					</p>
@@ -210,7 +195,7 @@
 	<section id="blog">
 		<div class="container text-center">
 			<div class="row">
-				<div class="col-md-12 text-center">
+				<div class="col-12 text-center">
 					<h2>Writing</h2>
 				</div>
 			</div>
@@ -222,7 +207,7 @@
 	<section id="contact">
 		<div class="container text-center">
 			<div class="row">
-				<div class="col-md-12 text-center">
+				<div class="col-12 text-center">
 					<h2>Get in touch</h2>
 					<p class="contact-copy">Email is the easiest way to get hold of me.</p>
 					<p class="contact-actions"><a class="btn btn-light" href="mailto:joshuamobley14@gmail.com">Email Joshua Mobley</a></p>
@@ -233,17 +218,13 @@
 	</main>
 	<footer id="footer">
 		<div class="container">
-			<div class="col-md-12 text-center">
+			<div class="text-center">
 				<h3>Get in Touch</h3>
 				<ul class="social-icons-footer">
-					<li><a target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/joshua-mobley/" aria-label="LinkedIn"><i
-							class="fa fa-linkedin"></i></a></li>
-					<li><a target="_blank" rel="noopener noreferrer" href="https://twitter.com/deadmonstors" aria-label="Twitter"><i
-							class="fa fa-twitter"></i></a></li>
-					<li><a target="_blank" rel="noopener noreferrer" href="https://github.com/deadmonstor" aria-label="GitHub"><i
-							class="fa fa-github"></i><span class="sr-only">GitHub</span></a></li>
-					<li><a target="_blank" rel="noopener noreferrer" href="https://steamcommunity.com/id/deadmonstor" aria-label="Steam"><i
-								class="fa fa-steam"></i></a></li>
+					<li><a target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/joshua-mobley/" aria-label="LinkedIn"><!-- icon:linkedin --></a></li>
+					<li><a target="_blank" rel="noopener noreferrer" href="https://twitter.com/deadmonstors" aria-label="Twitter"><!-- icon:twitter --></a></li>
+					<li><a target="_blank" rel="noopener noreferrer" href="https://github.com/deadmonstor" aria-label="GitHub"><!-- icon:github --></a></li>
+					<li><a target="_blank" rel="noopener noreferrer" href="https://steamcommunity.com/id/deadmonstor" aria-label="Steam"><!-- icon:steam --></a></li>
 				</ul>
 				<p>©
 					<script>document.write(new Date().getFullYear());</script> Joshua Mobley
@@ -251,7 +232,7 @@
 			</div>
 		</div>
 	</footer>
-	<a href="#" id="back-to-top" class="back-to-top" aria-label="Back to top"><i class="fa fa-arrow-up"></i></a>
+	<a href="#" id="back-to-top" class="back-to-top" aria-label="Back to top"><!-- icon:arrow-up --></a>
 
 	<script>
 		window.addEventListener('scroll', function () {

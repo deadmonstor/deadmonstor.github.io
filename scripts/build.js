@@ -9,6 +9,7 @@ const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
 const { marked } = require('marked');
+const { renderIcon } = require('./icons');
 const { optimiseImages } = require('./images');
 
 const root = path.resolve(__dirname, '..');
@@ -149,29 +150,17 @@ function renderNav(rootPath, activeId) {
 
   return `<nav class="primary-navigation" aria-label="Primary">
 			<div class="container">
-				<div class="row">
-					<div class="col-sm-3">
-						<div class="logo">
-							<a href="${rootPath}index.html">Joshua Mobley</a>
-						</div>
-					</div>
-					<div class="col-sm-9">
-						<div class="navigation-menu">
-							<div class="navbar">
-								<div class="navbar-header">
-									<button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse" aria-controls="site-navigation" aria-expanded="false">
-										<span class="sr-only">Toggle navigation</span>
-										<span class="icon-bar"></span>
-										<span class="icon-bar"></span>
-										<span class="icon-bar"></span>
-									</button>
-								</div>
-								<div id="site-navigation" class="navbar-collapse collapse">
-									<ul class="nav navbar-nav navbar-right">${links}</ul>
-								</div>
-							</div>
-						</div>
-					</div>
+				<div class="logo">
+					<a href="${rootPath}index.html">Joshua Mobley</a>
+				</div>
+				<button type="button" class="navbar-toggle" data-bs-toggle="collapse" data-bs-target="#site-navigation" aria-controls="site-navigation" aria-expanded="false">
+					<span class="sr-only">Toggle navigation</span>
+					<span class="icon-bar"></span>
+					<span class="icon-bar"></span>
+					<span class="icon-bar"></span>
+				</button>
+				<div id="site-navigation" class="navbar-collapse collapse">
+					<ul class="navbar-nav">${links}</ul>
 				</div>
 			</div>
 		</nav>`;
@@ -283,7 +272,8 @@ function renderHomePage(posts) {
 }
 
 async function writePage(name, html) {
-  const versioned = (await optimiseImages(html, outputDir)).replace(/((?:href|src)="(?:\.\.\/)?)(assets\/[^"?]+\.(?:css|js))"/g, (match, start, file) => {
+  const withIcons = html.replace(/<!-- icon:([\w-]+) -->/g, (match, icon) => renderIcon(icon));
+  const versioned = (await optimiseImages(withIcons, outputDir)).replace(/((?:href|src)="(?:\.\.\/)?)(assets\/[^"?]+\.(?:css|js))"/g, (match, start, file) => {
     const hash = crypto.createHash('md5').update(fs.readFileSync(path.join(root, file))).digest('hex').slice(0, 8);
     return `${start}${file}?v=${hash}"`;
   });

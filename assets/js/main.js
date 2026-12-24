@@ -9,16 +9,18 @@
         $('#navigation').removeClass('nav-bg');
       }
     });
-    $(document).on('click', '.navbar-collapse.in', function (e) {
-      if ($(e.target).is('a') && $(e.target).attr('class') != 'dropdown-toggle') {
-        $(this).collapse('hide');
-      }
+    const menu = document.getElementById('site-navigation');
+    menu.addEventListener('click', function (e) {
+      if (e.target.closest('a')) bootstrap.Collapse.getInstance(menu)?.hide();
     });
 
-    $('body').scrollspy({
-      target: '.navbar-collapse',
-      offset: 195
-    });
+    if (document.getElementById('home')) {
+      new bootstrap.ScrollSpy(document.body, {
+        target: '#site-navigation',
+        rootMargin: '-25% 0px -70%',
+        threshold: [0]
+      });
+    }
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!prefersReducedMotion && $('#text-rotator').length) {
       $('#text-rotator').rotatetext({

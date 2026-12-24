@@ -40,11 +40,6 @@
 	padding-bottom: 60px;
 }
 
-.post-layout::before,
-.post-layout::after {
-	content: none;
-}
-
 .blog-sidebar {
 	display: none;
 }
