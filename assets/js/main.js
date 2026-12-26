@@ -43,7 +43,7 @@
     'assets/img/optimized/fable.jpg',
     'assets/img/optimized/forza.jpg',
     'assets/img/optimized/portfolio/seaofthieves.jpg',
-    'assets/img/optimized/portfolio/portfolio-0.jpg',
+    'assets/img/optimized/spoils-or-soil-arena.jpg',
     'assets/img/optimized/portfolio/portfolio-14.png',
   ];
 
