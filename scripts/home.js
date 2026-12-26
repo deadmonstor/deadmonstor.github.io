@@ -15,7 +15,7 @@ const experienceList = [
     company: "s&box",
     companyUrl: "https://github.com/Facepunch/sbox-public",
     title: "Open source contributor",
-    description: "56 accepted pull requests to Facepunch's C# game engine, covering networking, the editor, the scene system, rendering and memory leaks. Idle network objects now sleep until something changes, so 10,000 of them went from 6.35 ms to 0.02 ms per tick.",
+    description: "Over 50 accepted pull requests to Facepunch's C# game engine, covering networking, the editor, the scene system, rendering and memory leaks. Idle network objects now sleep until something changes, so 10,000 of them went from 6.35 ms to 0.02 ms per tick.",
     links: [
       { url: "https://github.com/Facepunch/sbox-public/pulls?q=is%3Apr+author%3Adeadmonstor+label%3Aaccepted", text: "Accepted pull requests" },
       { url: "blog/network-dormancy-in-s-and-box.html", text: "Network dormancy" }
@@ -113,7 +113,7 @@ const projectList = [
     classes: "personalprojects csharp custom-engine sbox ",
     image: "assets/img/sbox.jpg",
     alt: "s&box",
-    summary: "Networking, rendering, editor and memory fixes in Facepunch's game engine, with 56 pull requests accepted.",
+    summary: "Networking, rendering, editor and memory fixes in Facepunch's game engine, with over 50 pull requests accepted.",
     date: "2026 - Present",
     links: [
       { url: "https://github.com/Facepunch/sbox-public/pulls?q=is%3Apr+author%3Adeadmonstor+label%3Aaccepted", text: "Accepted PRs" },
@@ -218,15 +218,6 @@ const projectList = [
     ]
   },
   {
-    title: "Into the Crypt",
-    classes: "universityprojects cplusplus custom-engine ",
-    image: "assets/img/optimized/portfolio/portfolio-7.jpg",
-    alt: "Into the Crypt",
-    summary: "A game and engine made by a team of 9 in C++ and OpenGL.",
-    date: "2023",
-    links: []
-  },
-  {
     title: "Pinecone Networking",
     classes: "personalprojects unity csharp ",
     image: "assets/img/optimized/portfolio/portfolio-14.png",
@@ -235,17 +226,6 @@ const projectList = [
     date: "2022",
     links: [
       { url: "blog/using-roslyn-source-generators-to-create-a-networking-library.html", text: "Read Roslyn article" }
-    ]
-  },
-  {
-    title: "Online Multiplayer Tower Defence",
-    classes: "universityprojects unity csharp ",
-    image: "assets/img/optimized/portfolio/portfolio-0.jpg",
-    alt: "Online Multiplayer Tower Defence",
-    summary: "An online co-op tower defence game in Unity and C#.",
-    date: "2020",
-    links: [
-      { url: "blog/online-co-op-tower-defence-multiplayer-and-optimization.html", text: "Read tower defence article" }
     ]
   },
   {
