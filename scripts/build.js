@@ -144,14 +144,14 @@ function renderNav(rootPath, activeId) {
     ['Blog', 'blog'],
     ['Contact', 'contact']
   ].map(([name, id]) => {
-    const href = isHome ? `#${id}` : id === 'blog' ? `${rootPath}blog.html` : `${rootPath}index.html#${id}`;
+    const href = isHome ? `#${id}` : id === 'blog' ? `${rootPath}blog.html` : `/#${id}`;
     return `<li><a${id === activeId ? ' class="active"' : ''} href="${href}">${name}</a></li>`;
   }).join('');
 
   return `<nav class="primary-navigation" aria-label="Primary">
 			<div class="container">
 				<div class="logo">
-					<a href="${rootPath}index.html">Joshua Mobley</a>
+					<a href="/">Joshua Mobley</a>
 				</div>
 				<button type="button" class="navbar-toggle" data-bs-toggle="collapse" data-bs-target="#site-navigation" aria-controls="site-navigation" aria-expanded="false">
 					<span class="sr-only">Toggle navigation</span>

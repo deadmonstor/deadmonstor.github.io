@@ -13,7 +13,9 @@ for (const [file, html] of pages) {
     if (/^(?:[a-z]+:|\/\/|#$)/i.test(reference)) continue;
 
     const [, target, hash] = reference.match(/^([^?#]*)(?:\?[^#]*)?(?:#(.*))?$/);
-    const targetFile = target ? path.resolve(path.dirname(file), decodeURIComponent(target)) : file;
+    const targetPath = decodeURIComponent(target).replace(/\/$/, '/index.html');
+    const targetFile = targetPath.startsWith('/') ? path.join(outputDir, targetPath)
+      : targetPath ? path.resolve(path.dirname(file), targetPath) : file;
     const missing = !targetFile.startsWith(outputDir + path.sep) || !fs.existsSync(targetFile);
     const missingSection = hash && pages.has(targetFile) && !pages.get(targetFile).includes(`id="${hash}"`);
     if (missing || missingSection) issues.push(`${path.relative(outputDir, file)} -> ${reference}`);
