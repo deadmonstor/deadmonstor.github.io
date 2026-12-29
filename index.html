@@ -7,7 +7,7 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>Joshua Mobley | Game Networking &amp; C++ Engineer</title>
 	<link rel="canonical" href="https://joshmobley.dev/">
-	<link rel="preload" as="image" href="assets/img/optimized/fable.jpg" fetchpriority="high">
+	<link rel="preload" as="image" href="assets/img/optimized/fable-town.jpg" fetchpriority="high">
 	<link rel="preload" as="font" type="font/woff2" href="assets/fonts/lato-400.woff2" crossorigin>
 	<link rel="preload" as="font" type="font/woff2" href="assets/fonts/lato-700.woff2" crossorigin>
 	<meta property="og:title" content="Joshua Mobley | Game Networking &amp; C++ Engineer">
@@ -64,8 +64,7 @@
 	<main id="main-content">
 	<div id="home">
 		<div class="home-bg-container">
-			<div class="home-bg bg-1" style="background-image: url('assets/img/optimized/fable.jpg');"></div>
-			<div class="home-bg bg-2"></div>
+			<div class="home-bg" style="background-image: url('assets/img/optimized/fable-town.jpg');"></div>
 		</div>
 		<div class="overlay">
 			<div class="container">
@@ -78,15 +77,10 @@
 
 							<div>
 							<h1>Hi, I'm Joshua Mobley</h1>
-							<h2 id="text-rotator" aria-label="Game Networking and Performance Engineer" aria-live="polite">
-								<div>Game Networking &amp; Performance Engineer</div>
-								<div>C++ Programmer</div>
-								<div>C# Programmer</div>
-								<div>Tools Engineer</div>
-							</h2>
+							<h2>Game Networking &amp; Performance Engineer</h2>
 							<p class="hero-intro">I work on multiplayer and performance for games, and contribute to Facepunch's s&amp;box engine.</p>
 							<div class="hero-actions">
-								<a href="#portfolio" class="btn btn-light">View selected work</a>
+								<a href="#work" class="btn btn-light">View selected work</a>
 								<a href="assets/CV.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-dark">Download CV</a>
 							</div>
 						</div>
@@ -106,8 +100,7 @@
 					<p class="about-summary">I started out making Garry's Mod addons, and I now have two multiplayer games on s&amp;box, <a href="https://sbox.game/attemptedgames/projectironencore" target="_blank" rel="noopener noreferrer">Spoils or Soil</a> and <a href="https://sbox.game/attemptedgames/sboxgamejam2" target="_blank" rel="noopener noreferrer">Deposit Not Included</a>.</p>
 					<p class="about-actions">
 						<a target="_blank" rel="noopener noreferrer" href="assets/CV.pdf"
-							class="btn btn-dark about-cv"
-							aria-label="Open CV PDF in a new tab"><!-- icon:download --> Download CV
+							class="btn btn-dark about-cv"><!-- icon:download --> Download CV
 						</a>
 					</p>
 					<ul class="about-social-icons" aria-label="Social profiles">
@@ -124,19 +117,21 @@
 				</div>
 		</div>
 	</section>
-	<section id="skills">
+	<section id="work">
 		<div class="container">
-			<div class="mySkills text-center">
-				<h2>Core skills</h2>
+			<h2 class="text-center">Selected work</h2>
+			<!-- build:work -->
+		</div>
+	</section>
+	<section id="blog">
+		<div class="container text-center">
+			<div class="row">
+				<div class="col-12 text-center">
+					<h2>Blog</h2>
+				</div>
 			</div>
-			<div class="row text-center">
-				<div class="col-md-4 curSkills"><strong>C++ / C#</strong><span>Game and tools programming</span></div>
-				<div class="col-md-4 curSkills"><strong>Networking</strong><span>Replication and multiplayer systems</span></div>
-				<div class="col-md-4 curSkills"><strong>Performance</strong><span>Profiling and optimisation</span></div>
-				<div class="col-md-4 curSkills"><strong>s&amp;box</strong><span>Engine work and multiplayer games</span></div>
-				<div class="col-md-4 curSkills"><strong>Unreal / Unity</strong><span>Engine and gameplay systems</span></div>
-				<div class="col-md-4 curSkills"><strong>Tools / WPF</strong><span>Workflow and editor tooling</span></div>
-			</div>
+			<!-- build:posts -->
+			<p class="blog-more"><a href="blog.html" class="btn btn-dark blog-removeunderline">View all posts</a></p>
 		</div>
 	</section>
 	<section id="experience">
@@ -147,61 +142,8 @@
 	</section>
 	<section id="portfolio">
 		<div class="container">
-			<h2 class="text-center">Projects</h2>
-			<div class="filter-btn text-center">
-				<div class="filter-group" role="group" aria-label="Filter by project type">
-					<span class="filter-label">Project type</span>
-					<button class="filter filter-type active" data-filter-group="type" data-filter="all" aria-pressed="true">All</button>
-					<button class="filter filter-type" data-filter-group="type" data-filter=".professional" aria-pressed="false">Professional Games</button>
-					<button class="filter filter-type" data-filter-group="type" data-filter=".universityprojects" aria-pressed="false">University Projects</button>
-					<button class="filter filter-type" data-filter-group="type" data-filter=".personalprojects" aria-pressed="false">Personal Projects</button>
-				</div>
-				<div class="filter-group" role="group" aria-label="Filter by technology">
-					<span class="filter-label">Technology</span>
-					<button class="filter filter-technology active" data-filter-group="technology" data-filter="all" aria-pressed="true">All</button>
-					<button class="filter filter-technology" data-filter-group="technology" data-filter=".sbox" aria-pressed="false">s&amp;box</button>
-					<button class="filter filter-technology" data-filter-group="technology" data-filter=".unity" aria-pressed="false">Unity</button>
-					<button class="filter filter-technology" data-filter-group="technology" data-filter=".unreal" aria-pressed="false">Unreal</button>
-					<button class="filter filter-technology" data-filter-group="technology" data-filter=".custom-engine" aria-pressed="false">Custom</button>
-					<button class="filter filter-technology" data-filter-group="technology" data-filter=".csharp" aria-pressed="false">C#</button>
-					<button class="filter filter-technology" data-filter-group="technology" data-filter=".cplusplus" aria-pressed="false">C++</button>
-					<button class="filter filter-technology" data-filter-group="technology" data-filter=".lua" aria-pressed="false">Lua</button>
-				</div>
-				<div id="project-filter-status" class="sr-only" aria-live="polite"></div>
-			</div>
-
-			<div id="project-list"><!-- build:projects --></div>
-		</div>
-	</section>
-	<section id="testimonial">
-		<div class="testimonial-bg" style="background-image: url('assets/img/optimized/code.jpg');"></div>
-		<div class="container">
-			<div class="row text-center">
-				<div class="col-md-6 col-lg-9">
-					<h2 style="color: white; text-shadow: 2px 2px black;">Let's work together</h2>
-					<p style="color: white; text-shadow: 1.5px 1.5px black;padding-bottom:10px;">
-						Got a job or a project you want to talk about? Send me an email.
-					</p>
-				</div>
-
-				<div class="col-md-6 col-lg-3">
-					<p>
-						<a href="#contact" class="btn btn-dark btn-lg">Get in Touch</a>
-					</p>
-				</div>
-			</div>
-		</div>
-	</section>
-	<section id="blog">
-		<div class="container text-center">
-			<div class="row">
-				<div class="col-12 text-center">
-					<h2>Writing</h2>
-				</div>
-			</div>
-			<br>
-			<!-- build:posts -->
-			<p class="blog-more"><a href="blog.html" class="btn btn-dark blog-removeunderline">View all posts</a></p>
+			<h2 class="text-center">More projects</h2>
+			<!-- build:projects -->
 		</div>
 	</section>
 	<section id="contact">
@@ -210,7 +152,7 @@
 				<div class="col-12 text-center">
 					<h2>Get in touch</h2>
 					<p class="contact-copy">Email is the easiest way to get hold of me.</p>
-					<p class="contact-actions"><a class="btn btn-light" href="mailto:joshuamobley14@gmail.com">Email Joshua Mobley</a></p>
+					<p class="contact-actions"><a class="btn btn-light" href="mailto:joshuamobley14@gmail.com">joshuamobley14@gmail.com</a></p>
 				</div>
 			</div>
 		</div>
@@ -219,7 +161,6 @@
 	<footer id="footer">
 		<div class="container">
 			<div class="text-center">
-				<h3>Get in Touch</h3>
 				<ul class="social-icons-footer">
 					<li><a target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/joshua-mobley/" aria-label="LinkedIn"><!-- icon:linkedin --></a></li>
 					<li><a target="_blank" rel="noopener noreferrer" href="https://twitter.com/deadmonstors" aria-label="Twitter"><!-- icon:twitter --></a></li>
@@ -254,7 +195,6 @@
 	</script>
 	<script defer src="assets/js/jquery.js"></script>
 	<script defer src="assets/js/bootstrap.min.js"></script>
-	<script defer src="assets/js/text-rotate.js"></script>
 	<script defer src="assets/js/app.js"></script>
 	<script defer src="assets/js/main.js"></script>
 </body>

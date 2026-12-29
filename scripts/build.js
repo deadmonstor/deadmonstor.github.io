@@ -140,9 +140,10 @@ function renderNav(rootPath, activeId) {
   const links = [
     ['Home', 'home'],
     ['About', 'about'],
-    ['Experiences', 'experience'],
-    ['Portfolio', 'portfolio'],
+    ['Work', 'work'],
     ['Blog', 'blog'],
+    ['Experience', 'experience'],
+    ['Projects', 'portfolio'],
     ['Contact', 'contact']
   ].map(([name, id]) => {
     const href = isHome ? `#${id}` : id === 'blog' ? `${rootPath}blog.html` : `/#${id}`;
@@ -258,10 +259,11 @@ function renderBlogIndex(posts) {
 }
 
 function renderHomePage(posts) {
-  const { renderExperience, renderProjects } = require('./home');
+  const { renderExperience, renderSelectedWork, renderProjects } = require('./home');
   const sections = {
     nav: renderNav('', 'home'),
     experience: renderExperience(),
+    work: renderSelectedWork(),
     projects: renderProjects(),
     posts: renderCards(posts.slice(0, 3), { rootPath: '', linkPath: 'blog/' })
   };

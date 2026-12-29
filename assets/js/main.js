@@ -22,12 +22,6 @@
       });
     }
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!prefersReducedMotion && $('#text-rotator').length) {
-      $('#text-rotator').rotatetext({
-        fadeSpeed: 500,
-        pauseSpeed: 2000
-      });
-    }
     var arrowBounce = function () {
       var arrow = $(".arrow");
       if (arrow.hasClass("lift")) {
@@ -39,61 +33,37 @@
 
     if (!prefersReducedMotion) setInterval(arrowBounce, 800);
   });
-  const portfolioImages = [
-    'assets/img/optimized/fable.jpg',
-    'assets/img/optimized/forza.jpg',
-    'assets/img/optimized/portfolio/seaofthieves.jpg',
-    'assets/img/optimized/spoils-or-soil-arena.jpg',
-    'assets/img/optimized/portfolio/portfolio-14.png',
-  ];
+  document.querySelectorAll('[data-video]').forEach(link => {
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+      event.preventDefault();
 
-  function startBackgroundRotation() {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const dialog = document.createElement('dialog');
+      dialog.className = 'video-dialog';
+      dialog.setAttribute('aria-label', link.dataset.videoTitle);
 
-    let current = 0;
-    let next = 1;
-    let $bg1 = $('.bg-1');
-    let $bg2 = $('.bg-2');
-    $bg1.css({
-      'opacity': 1,
-      'z-index': 1
+      const close = document.createElement('button');
+      close.type = 'button';
+      close.className = 'btn btn-dark';
+      close.textContent = 'Close';
+      close.addEventListener('click', () => dialog.close());
+
+      const player = document.createElement('iframe');
+      player.src = `https://www.youtube-nocookie.com/embed/${link.dataset.video}?autoplay=1`;
+      player.title = link.dataset.videoTitle;
+      player.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
+      player.referrerPolicy = 'strict-origin-when-cross-origin';
+
+      dialog.append(close, player);
+      dialog.addEventListener('click', e => {
+        if (e.target === dialog) dialog.close();
+      });
+      dialog.addEventListener('close', () => dialog.remove());
+      document.body.append(dialog);
+      dialog.showModal();
     });
-    $bg2.css({
-      'opacity': 0,
-      'z-index': 0
-    });
-
-    setInterval(() => {
-      let $visible = ($bg1.css('opacity') == 1) ? $bg1 : $bg2;
-      let $hidden = ($bg1.css('opacity') == 0) ? $bg1 : $bg2;
-
-      current = (current + 1) % portfolioImages.length;
-      next = (current + 1) % portfolioImages.length;
-
-      $hidden.css({
-        'background-image': `url('${portfolioImages[next]}')`
-      });
-
-      $hidden.css({
-        'z-index': 1,
-        'opacity': 1
-      });
-      $visible.css({
-        'z-index': 0
-      });
-
-      setTimeout(() => {
-        $visible.css({
-          'opacity': 0
-        });
-      }, 1500);
-
-    }, 5000);
-  }
-
-  $(window).on('load', function () {
-    startBackgroundRotation();
   });
+
   (function () {
     let memeActive = false;
     const memeImages = {
@@ -114,7 +84,7 @@
           profileImg.src = originalProfile;
         }
       }
-      const homeBg = document.querySelector('.home-bg.bg-1');
+      const homeBg = document.querySelector('.home-bg');
       if (homeBg) {
         if (memeActive) {
           if (!originalBackground) originalBackground = homeBg.style.backgroundImage;
@@ -358,46 +328,4 @@
       };
     })(window.toggleMemeMode);
   })();
-
-  document.addEventListener('DOMContentLoaded', function () {
-    const filterButtons = document.querySelectorAll('.filter');
-    const projectItems = document.querySelectorAll('#port-image .mix');
-    const filterStatus = document.getElementById('project-filter-status');
-    const activeFilters = {
-      type: 'all',
-      technology: 'all'
-    };
-
-    function updateProjectFilters() {
-      let visibleCount = 0;
-      projectItems.forEach(item => {
-        const matchesType = activeFilters.type === 'all' || item.matches(activeFilters.type);
-        const matchesTechnology = activeFilters.technology === 'all' || item.matches(activeFilters.technology);
-        const visible = matchesType && matchesTechnology;
-        item.style.display = visible ? 'block' : 'none';
-        if (visible) visibleCount += 1;
-      });
-      if (filterStatus) {
-        filterStatus.textContent = `${visibleCount} project${visibleCount === 1 ? '' : 's'} shown`;
-      }
-    }
-
-    filterButtons.forEach(button => {
-      button.addEventListener('click', function () {
-        const filter = button.dataset.filter || 'all';
-        const group = button.dataset.filterGroup || 'type';
-        activeFilters[group] = filter;
-        filterButtons.forEach(item => {
-          if (item.dataset.filterGroup === group) {
-            const active = item === button;
-            item.classList.toggle('active', active);
-            item.setAttribute('aria-pressed', active ? 'true' : 'false');
-          }
-        });
-        updateProjectFilters();
-      });
-    });
-    updateProjectFilters();
-  });
-
 })(jQuery);
