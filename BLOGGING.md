@@ -7,6 +7,8 @@ First time on a new PC, run `npm install`.
 3. Write it. Fill in the `description` and `image` at the top.
 4. Delete the `draft: true` line, then commit and push. GitHub builds and publishes it.
 
+To publish it later, set `date` to a day in the future before you push. The site rebuilds every morning at about 7:17 UTC and the post appears on that day. Until then it's only in the preview, but anyone can still read it in the repo on GitHub. GitHub turns the morning rebuild off if the repo has no activity for 60 days, you can turn it back on in the Actions tab.
+
 Drafts show in the preview but never get published. If a post has a mistake in the top block or a broken link, the publish fails and the live site stays as it was. You can see why in the Actions tab on GitHub.
 
 The file name is the web address, so don't rename a post once it's live.

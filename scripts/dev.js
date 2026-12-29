@@ -1,4 +1,4 @@
-/* Previews the site, drafts included, and refreshes the browser when something changes. */
+/* Previews the site, drafts and scheduled posts included, and refreshes the browser when something changes. */
 const fs = require('fs');
 const http = require('http');
 const path = require('path');
@@ -27,7 +27,7 @@ async function rebuild() {
   try {
     // home.js is loaded with require, so forget the old copy
     delete require.cache[require.resolve('./home')];
-    await build({ includeDrafts: true });
+    await build({ includeUnpublished: true });
     version = Date.now();
     console.log(`${new Date().toLocaleTimeString()} updated`);
     browsers.forEach(browser => browser.write('data: reload\n\n'));

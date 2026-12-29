@@ -67,16 +67,17 @@ function loadPost(file) {
   if (!fs.existsSync(path.join(root, post.image))) fail(`can't find the image ${post.image}`);
 
   post.draft = post.draft === 'true';
+  post.scheduled = post.date > new Date().toISOString().slice(0, 10);
   post.unlisted = post.unlisted === 'true';
   post.month = new Date(post.date).toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
   return post;
 }
 
-function loadPosts(includeDrafts) {
+function loadPosts(includeUnpublished) {
   return fs.readdirSync(postsDir)
     .filter(file => file.endsWith('.md'))
     .map(loadPost)
-    .filter(post => includeDrafts || !post.draft)
+    .filter(post => includeUnpublished || !(post.draft || post.scheduled))
     .sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title));
 }
 
@@ -115,7 +116,7 @@ function renderCards(posts, { rootPath, linkPath }) {
 				<a class="blog-item" href="${linkPath}${post.slug}.html">
 					<div class="blog-img"><img src="${rootPath}${post.image}" data-max-width="800" alt="" loading="lazy" decoding="async"></div>
 					<div class="blog-desc">
-						<span class="blog-date">${post.month}${post.draft ? ' (draft)' : ''}</span>
+						<span class="blog-date">${post.month}${post.draft ? ' (draft)' : post.scheduled ? ' (scheduled)' : ''}</span>
 						<h3>${escapeHtml(post.title)}</h3>
 						<p>${escapeHtml(post.description)}</p>
 					</div>
@@ -282,8 +283,8 @@ async function writePage(name, html) {
   fs.writeFileSync(file, versioned);
 }
 
-async function build({ includeDrafts = false } = {}) {
-  const posts = loadPosts(includeDrafts);
+async function build({ includeUnpublished = false } = {}) {
+  const posts = loadPosts(includeUnpublished);
   const listed = posts.filter(post => !post.unlisted);
   const pages = {
     'index.html': renderHomePage(listed),
