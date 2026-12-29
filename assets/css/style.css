@@ -607,20 +607,6 @@ textarea {
 	margin-bottom: 28px;
 }
 
-#about .about-actions {
-	margin-bottom: 0;
-}
-
-#about .about-cv {
-	display: inline-flex;
-	align-items: center;
-	gap: 10px;
-	padding: 12px 20px;
-	border: 1px solid #555;
-	border-radius: 6px;
-	text-decoration: none;
-}
-
 #about .about-social-icons {
 	display: flex;
 	flex-wrap: wrap;
